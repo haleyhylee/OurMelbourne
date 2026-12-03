@@ -204,6 +204,7 @@
 
     /* ---- 보기 전환 (스티커 / 사진) ---- */
     .view-toggle { position: absolute; left: 40px; bottom: 26px; display: flex; gap: 8px; z-index: 4; }
+    .view-toggle.footer-views { display: none; position: static; }
     .view-btn { width: 36px; height: 36px; border: none; background: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #C9B8A6; transition: color .15s, background .15s; }
     .view-btn:hover { background: var(--soft); color: var(--brown); }
     .view-btn.active { color: var(--brown); }
@@ -1108,16 +1109,19 @@
       .map-pane { order: 1; border-bottom: 1px solid var(--line); }
       .sheet-pane { order: 2; border-right: none; }
       .footer-tip, .made-by { display: none; }
-      .footer { justify-content: flex-end; }
+      .footer { justify-content: space-between; }
+      .sheet-pane .view-toggle { display: none; }
+      .view-toggle.footer-views { display: flex; gap: 2px; margin-left: -6px; }
       .footer-right { gap: 10px; justify-content: flex-end; }
       .made-by { margin-right: 0; }
       .pill { height: 40px; padding: 8px 16px; }
       .compass { display: none; }
-      /* 아래 한 줄: [스티커|사진]   ‹ ›   1 / 10 */
-      .page-indicator { bottom: 8px; right: 16px; height: 34px; display: flex; align-items: center; transform: none; }
+      /* 아래 한 줄 가운데: ‹ 1 / 10 › */
+      .page-indicator { bottom: 8px; right: 50%; transform: translateX(50%); height: 34px; display: flex; align-items: center; }
       .chevron { top: auto; bottom: 5px; transform: none; }
-      .chevron.prev { left: calc(50% - 44px); }
-      .chevron.next { right: auto; left: calc(50% + 4px); }
+      .chevron.prev { left: calc(50% - 76px); }
+      .chevron.next { right: auto; left: calc(50% + 36px); }
+      .g-fpager { right: 50%; transform: translateX(50%); bottom: 8px; gap: 10px; }
 
       .place-drawer {
         position: fixed;
@@ -1295,6 +1299,10 @@
     <!-- ============ 푸터 ============ -->
     <footer class="footer">
       <p class="footer-tip" id="footerTip">💡 <span id="footerTipText">Click a sticker to jump to the spot. Leave your recommendations or reviews!</span></p>
+      <div class="view-toggle footer-views" role="group" aria-label="View">
+        <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
+        <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
+      </div>
       <div class="footer-right">
         <a class="made-by" href="https://www.instagram.com/hyeym/" target="_blank" rel="noopener noreferrer">
           <span>Made by hyeym</span>

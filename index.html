@@ -1104,6 +1104,7 @@
       .nav { grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
       .nav::-webkit-scrollbar { display: none; }
       .nav-btn { white-space: nowrap; font-size: 13px; }
+      .legend { left: 168px; }
       .nav-btn:not(:first-child):not(:last-child) { position: relative; left: 5px; } /* All·하트는 그대로, 가운데 넷만 살짝 오른쪽 */
       .nav-btn .nav-label { display: none; } /* 폰에서는 Saved 글자 없이 하트만 */
       .nav-btn .nav-heart { font-size: 1.1em; }
@@ -3440,6 +3441,11 @@
       [444, 164], [160, 228], [236, 266], [350, 258], [464, 257], [168, 315], [174, 396]
     ];
 
+    // 모바일은 아래 장소 목록이 오른쪽으로 튀어나오지 않게 13·14번과 목록을 왼쪽으로 붙여요
+    const MOBILE_SHIFT = { 12: -30, 13: -30 };
+    const slotAt = i => { const [x, y, sz] = SLOTS[i]; return [x + (isMobile() ? MOBILE_SHIFT[i] || 0 : 0), y, sz]; };
+    const badgeAt = i => { const [x, y] = BADGES[i]; return [x + (isMobile() ? MOBILE_SHIFT[i] || 0 : 0), y]; };
+
     const sheetPane = document.getElementById("sheetPane");
     const sheetEl = document.getElementById("sheet");
     const pageIndicator = document.getElementById("pageIndicator");
@@ -3471,8 +3477,8 @@
         sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : t("emptySearch")}</div>`;
       } else {
         const stickers = pagePlaces.map((place, i) => {
-          const [x, y, size] = SLOTS[i];
-          const [bx, by] = BADGES[i];
+          const [x, y, size] = slotAt(i);
+          const [bx, by] = badgeAt(i);
           const active = state.selectedPlaceId === place.id;
           return `
             <button class="sticker ${active ? "active" : ""} ${state.bookmarks.has(place.id) ? "saved" : ""} ${isHot(place.id) ? "hot" : ""}" data-id="${place.id}" data-slot="${i}"
@@ -3585,7 +3591,7 @@
       if (!previewBubble) return;
       const index = pagePlaces.findIndex(p => p.id === placeId);
       if (index === -1) return hidePreview();
-      const [x, y, size] = SLOTS[index];
+      const [x, y, size] = slotAt(index);
       previewBubble.textContent = displayName(pagePlaces[index]);
       // 오른쪽에 자리가 없으면 왼쪽에 띄워요
       const right = x + size / 2 + 4;
@@ -3660,6 +3666,7 @@
     }
 
     window.addEventListener("resize", () => { fitSheet(); fitGallery(); });
+    window.matchMedia("(max-width: 820px)").addEventListener("change", () => renderSheet());
 
     // =========================================================================
     // [4-2] 사진으로 보기 (위: 사람들이 올린 사진 / 아래: 멜버른 대표 명소 랜덤)

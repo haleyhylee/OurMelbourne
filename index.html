@@ -748,6 +748,13 @@
     }
 
     .mini-btn:hover { background: var(--brown); color: var(--bg); }
+    .home-row { margin: 0 14px 8px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; background: #FFFFFF; border: 1px dashed var(--line); border-radius: 12px; padding: 7px 10px; }
+    .home-row .home-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .home-row button { border: none; background: none; padding: 0; font-size: 12px; color: var(--ink-sub); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .home-row button:hover { color: var(--brown); }
+    .home-row .home-set { color: var(--brown); text-decoration: none; font-size: 12.5px; }
+    .home-pin { width: 26px; height: 26px; z-index: 4; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(101, 45, 23, 0.25)); }
+    .place-home { font-size: 12px; color: var(--ink-sub); margin-top: 4px; display: flex; align-items: center; gap: 6px; }
     .course-footer { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
 
     /* ================= 푸터 ================= */
@@ -1113,6 +1120,7 @@
             </div>
             <button class="mini-btn" id="closeCourseBtn" data-i18n-title="close" title="Close">✕</button>
           </div>
+          <div class="home-row" id="homeRow"></div>
           <div class="course-list" id="courseList"></div>
           <div class="course-footer">
             <button class="btn on" id="shareCourseBtn" data-i18n="shareCourse">Copy course link</button>
@@ -2171,7 +2179,7 @@
         up: "Up", down: "Down", remove: "Remove",
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
-        tPinned: "Location pinned", tNeedNameDesc: "Please add a name and a one-line intro",
+        tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "Saved only on this device, never shared", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
         tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added",
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
@@ -2199,7 +2207,7 @@
         up: "위로", down: "아래로", remove: "빼기",
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
-        tPinned: "위치를 찍었어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
+        tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장되고 다른 사람에게 보이지 않아요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
         tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tAdded: "새 장소를 등록했어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
@@ -2877,6 +2885,7 @@
       state.places = sortPlaces([...builtIn, ...customPlaces].map(p => ({ tags: [], ...p })));
 
       state.bookmarks = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS), []));
+      state.home = safeJsonParse(localStorage.getItem("melb_home_v1"), null);
       state.comments = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COMMENTS), null) || JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
 
       const courseParam = new URLSearchParams(window.location.search).get("course");
@@ -3812,6 +3821,7 @@
         ${place.engName && lang === "ko" ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}
         <div class="place-hours" id="placeHours"></div>
+        ${state.home ? (() => { const leg = estimateLeg(state.home, place); return `<div class="place-home"><span style="width:14px;text-align:center">🏠</span>${t("fromHome")} · ${leg.icon} ${t("legTime", leg.min)}</div>`; })() : ""}
 
         <p class="place-desc">${escapeHtml(descFor(place))}</p>
         ${tipFor(place) ? `<div class="place-tip"><strong>${t("tip")}</strong> · ${escapeHtml(tipFor(place))}</div>` : ""}
@@ -4111,7 +4121,53 @@
       afterCourseChange();
     }
 
+    // ---- 집: 이 브라우저에만 저장해요 (서버로 보내지 않아요) ----
+    const HOME_KEY = "melb_home_v1";
+    let homeMarker = null;
+    const HOME_SVG = `<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#652D17" stroke="#FEFCF0" stroke-width="2"/><path d="M7.5 12.5L13 8l5.5 4.5V18a.8.8 0 0 1-.8.8h-2.9v-3.6h-3.6v3.6H8.3a.8.8 0 0 1-.8-.8z" fill="#FEFCF0"/></svg>`;
+
+    function renderHomeMarker() {
+      if (!map) return;
+      homeMarker?.remove();
+      homeMarker = null;
+      if (!state.home) return;
+      const el = document.createElement("div");
+      el.className = "home-pin";
+      el.innerHTML = HOME_SVG;
+      homeMarker = new maplibregl.Marker({ element: el }).setLngLat([state.home.lng, state.home.lat]).addTo(map);
+    }
+
+    function setHome(lat, lng) {
+      state.home = { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
+      localStorage.setItem(HOME_KEY, JSON.stringify(state.home));
+      renderHomeMarker();
+      renderCourseUI();
+      refreshDrawer();
+      setCoursePanel(true);
+      showToast(t("tHomeSet"));
+    }
+
+    function clearHome() {
+      state.home = null;
+      localStorage.removeItem(HOME_KEY);
+      renderHomeMarker();
+      renderCourseUI();
+      refreshDrawer();
+    }
+
+    function renderHomeRow() {
+      const row = document.getElementById("homeRow");
+      if (!state.home) {
+        row.innerHTML = `<button type="button" class="home-set" id="setHomeBtn">🏠 ${t("setHome")}</button>`;
+      } else {
+        row.innerHTML = `<span class="home-label" title="${t("homeNote")}">🏠 ${t("homeLabel")}</span><button type="button" id="setHomeBtn">${t("change")}</button><button type="button" id="clearHomeBtn">${t("remove")}</button>`;
+        document.getElementById("clearHomeBtn").onclick = clearHome;
+      }
+      document.getElementById("setHomeBtn").onclick = () => { setCoursePanel(false); startMapPickMode("home"); };
+    }
+
     function renderCourseUI() {
+      renderHomeRow();
       courseCountBadge.textContent = state.course.length;
 
       if (!state.course.length) {
@@ -4122,9 +4178,10 @@
 
       const pts = state.course.map(placeById).filter(Boolean);
       const legs = pts.slice(0, -1).map((p, i) => estimateLeg(p, pts[i + 1]));
-      const totalMin = legs.reduce((sum, l) => sum + l.min, 0);
-      courseStatsEl.textContent = legs.length ? t("courseStatsTime", pts.length, totalMin) : t("courseStats", pts.length, "0");
-      courseListEl.innerHTML = state.course.map((id, idx) => {
+      const homeLeg = state.home && pts.length ? estimateLeg(state.home, pts[0]) : null;
+      const totalMin = legs.reduce((sum, l) => sum + l.min, 0) + (homeLeg ? homeLeg.min : 0);
+      courseStatsEl.textContent = legs.length || homeLeg ? t("courseStatsTime", pts.length, totalMin) : t("courseStats", pts.length, "0");
+      courseListEl.innerHTML = (homeLeg ? `<div class="course-leg">🏠 → ${homeLeg.icon} ${t("legTime", homeLeg.min)}</div>` : "") + state.course.map((id, idx) => {
         const place = placeById(id);
         if (!place) return "";
         const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
@@ -4377,19 +4434,29 @@
       renderDraftTags();
     }
 
-    function startMapPickMode() {
+    let pickPurpose = "add"; // "add": 장소 추가 / "home": 집 위치
+    function startMapPickMode(purpose = "add") {
       if (!map) return;
+      pickPurpose = typeof purpose === "string" ? purpose : "add";
       state.isPickMode = true;
       closeAddModal();
+      pickBanner.querySelector("[data-i18n]").textContent = t(pickPurpose === "home" ? "pickHome" : "pickHint");
       pickBanner.classList.add("active");
       map.getCanvas().style.cursor = "crosshair";
       map.once("click", e => {
         if (!state.isPickMode) return;
-        applyMapPin(e.lngLat.lat, e.lngLat.lng);
         stopMapPickMode();
+        if (pickPurpose === "home") return setHome(e.lngLat.lat, e.lngLat.lng);
+        applyMapPin(e.lngLat.lat, e.lngLat.lng);
         openAddModal();
         showToast(t("tPinned"));
       });
+    }
+
+    function cancelPick() {
+      stopMapPickMode();
+      if (pickPurpose === "home") setCoursePanel(true);
+      else openAddModal();
     }
 
     // 지도에서 직접 찍은 위치: 표시해 주고, 주소 칸이 비어 있으면 주소도 찾아 채워요
@@ -4529,10 +4596,7 @@
     addPlaceModal.addEventListener("click", e => { if (e.target === addPlaceModal) closeAddModal(); });
     document.getElementById("pickOnMapBtn").addEventListener("click", startMapPickMode);
     document.getElementById("pickDirectBtn").addEventListener("click", startMapPickMode);
-    document.getElementById("cancelPickBtn").addEventListener("click", () => {
-      stopMapPickMode();
-      openAddModal();
-    });
+    document.getElementById("cancelPickBtn").addEventListener("click", cancelPick);
 
     document.addEventListener("keydown", e => {
       if (e.target.matches("input, textarea")) {
@@ -4543,7 +4607,7 @@
       if (e.key === "ArrowRight" && !addPlaceModal.classList.contains("open")) goToPage(state.page + 1);
       if (e.key !== "Escape") return;
       if (addPlaceModal.classList.contains("open")) closeAddModal();
-      else if (state.isPickMode) { stopMapPickMode(); openAddModal(); }
+      else if (state.isPickMode) cancelPick();
       else if (state.selectedPlaceId) deselectPlace();
     });
 
@@ -4568,6 +4632,7 @@
     renderCourseUI();
     updateZoomClass();
     if (map) map.on("load", renderCourseLine);
+    renderHomeMarker();
     syncFromServer();
 
     // 공유받은 코스(?course=1,2,3) 열기

@@ -3790,6 +3790,7 @@
       if (!isMobile() && pager.parentNode === slot) galleryWrap.after(pager);
       const h = galleryWrap.clientHeight || sheetPane.clientHeight;
       const gh = isMobile() ? galleryEl.offsetHeight : 660;
+      if (!gh || !galleryWrap.clientHeight) return; // 방명록 등으로 가려져 있을 땐 재지 않아요
       const scale = Math.max(Math.min((sheetPane.clientWidth - (isMobile() ? 20 : 150)) / 600, (h - (isMobile() ? 16 : 60)) / gh, 1.3), 0.4);
       galleryEl.style.transform = `scale(${scale})`;
       // 위쪽 "1 / 1"도 아래 페이지 표시와 같은 글자 크기로 보이게
@@ -5408,8 +5409,9 @@
             .catch(err => { gbLoaded = false; console.warn("방명록 불러오기 실패", err); })
             .finally(renderGuestbook);
         }
-      } else if (map) {
-        setTimeout(() => map.resize(), 0);
+      } else {
+        if (map) setTimeout(() => map.resize(), 0);
+        if (galleryOn()) requestAnimationFrame(fitGallery);
       }
     }
 

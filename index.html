@@ -212,6 +212,14 @@
     .sheet-pane.gallery-mode .chevron,
     .sheet-pane.gallery-mode .page-indicator,
     .sheet-pane.gallery-mode .filter-note { display: none !important; }
+    .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
+    .sheet-pane.gallery-mode .g-fpager { display: flex; }
+    .g-farrow { width: 26px; height: 26px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .g-farrow:hover { background: var(--soft); }
+    .g-farrow:disabled { opacity: .2; cursor: default; background: none; }
+    .g-photo.g-art { display: flex; align-items: center; justify-content: center; background: var(--soft); }
+    .g-photo.g-art svg { width: 72%; height: 72%; }
+    .g-photo.g-art::after { inset: 65% 0 0; background: linear-gradient(transparent, rgba(101,45,23,.35)); }
     .gallery-wrap { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
     .sheet-pane.gallery-mode .gallery-wrap { display: flex; }
     .gallery { width: 600px; height: 660px; flex: none; position: relative; transform-origin: center; }
@@ -866,6 +874,7 @@
     }
 
     .made-by:hover { text-decoration: underline; }
+    .visit-count { font-size: 11px; color: var(--ink-sub); white-space: nowrap; margin-right: -8px; }
 
     .pill {
       height: 44px;
@@ -1063,6 +1072,7 @@
       .footer-tip { font-size: 12.5px; }
       .chevron.prev { left: 10px; }
       .view-toggle { left: 10px; bottom: 10px; }
+      .g-fpager { right: 12px; bottom: 12px; }
       .chevron.next { right: 10px; }
     }
 
@@ -1089,7 +1099,7 @@
       .main { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
       .map-pane { order: 1; border-bottom: 1px solid var(--line); }
       .sheet-pane { order: 2; border-right: none; }
-      .footer-tip, .made-by span { display: none; }
+      .footer-tip, .made-by span, .visit-count { display: none; }
       .footer { justify-content: flex-end; }
       .footer-right { gap: 8px; width: 100%; justify-content: space-between; }
       .made-by { margin-right: 0; }
@@ -1195,13 +1205,18 @@
             <form class="gb-form" id="gbForm">
               <div class="comment-form-row">
                 <input class="input" name="author" type="text" maxlength="30" data-i18n-ph="nickname" placeholder="Nickname" required />
-                <input class="input" name="pw" type="password" minlength="4" maxlength="40" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="Password" required />
+                <input class="input" name="pw" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" required />
               </div>
               <textarea class="input" name="text" rows="5" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea>
               <button type="submit" class="btn dark" data-i18n="gbPost">Post note</button>
             </form>
             <button type="button" class="gb-back" id="gbBack" data-i18n="gbBack">← Back to the map</button>
           </div>
+        </div>
+        <div class="g-fpager" id="gFamousPager">
+          <button type="button" class="g-farrow" id="gfPrev" data-i18n-title="prev" title="Previous"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span id="gfText"></span>
+          <button type="button" class="g-farrow" id="gfNext" data-i18n-title="next" title="Next"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="view-toggle" role="group" aria-label="View">
           <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
@@ -1268,6 +1283,7 @@
     <footer class="footer">
       <p class="footer-tip" id="footerTip">💡 <span id="footerTipText">Click a sticker to jump to the spot. Leave your recommendations or reviews!</span></p>
       <div class="footer-right">
+        <span class="visit-count" id="visitCount" hidden></span>
         <a class="made-by" href="https://www.instagram.com/hyeym/" target="_blank" rel="noopener noreferrer">
           <span>Made by hyeym</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#652D17" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#652D17" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="#652D17"/></svg>
@@ -1418,8 +1434,6 @@
           <ellipse cx="60" cy="78" rx="5" ry="1.8" fill="#FFFFFF"/>
           <path d="M54 86q-4 4-6 11M66 86q4 4 6 11" stroke="#BFDCE6" stroke-width="1.6" fill="none"/></svg>`,
       ngv: `<svg viewBox="0 0 120 120">
-          <circle cx="8" cy="58" r="7" fill="#7FA06A"/><rect x="7" y="62" width="2.4" height="32" fill="#8A6E50"/>
-          <circle cx="112" cy="60" r="6" fill="#93B27C"/><rect x="111" y="63" width="2.4" height="31" fill="#8A6E50"/>
           <rect x="18" y="50" width="84" height="44" fill="#8E969C"/>
           <path d="M18 64h84M18 78h84" stroke="#7E868C" stroke-width="1"/>
           <path d="M30 54v40M90 54v40" stroke="#7E868C" stroke-width="1"/>
@@ -2337,7 +2351,7 @@
     const STRINGS = {
       en: {
         footerTip: "Click a sticker to jump to the spot. Leave your recommendations or reviews!",
-        home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", guestbook: "Guestbook", gbTitle: "Guestbook", gbSub: "Ideas for the site, places we missed, or just say hi!", gbPh: "Leave a note about OurMelbourne", gbPost: "Post note", gbBack: "← Back to the map", gbEmpty: "No notes yet. Be the first to say hi!", clearSearch: "Clear search",
+        home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", guestbook: "Guestbook", visits: (a, b) => `👀 Today ${a} · Total ${b}`, gbTitle: "Guestbook", gbSub: "Ideas for the site, places we missed, or just say hi!", gbPh: "Leave a note about OurMelbourne", gbPost: "Post note", gbBack: "← Back to the map", gbEmpty: "No notes yet. Be the first to say hi!", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
         shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
@@ -2349,7 +2363,7 @@
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
-        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "Password (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "Password needs 4+ characters", reviewPh: "A recommendation or review",
+        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
@@ -2365,7 +2379,7 @@
       },
       ko: {
         footerTip: "스티커를 누르면 그 장소로 가요. 추천이나 후기도 남겨주세요!",
-        home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
+        home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `👀 오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
         shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
@@ -2377,7 +2391,7 @@
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
-        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 (삭제용)", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 4자 이상이에요", reviewPh: "추천이나 후기 한 줄",
+        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
@@ -2679,6 +2693,8 @@
       document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
       document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
       document.querySelectorAll("[data-i18n-title]").forEach(el => (el.title = t(el.dataset.i18nTitle)));
+      const vc = document.getElementById("visitCount");
+      if (vc?.dataset.total) vc.textContent = t("visits", Number(vc.dataset.today).toLocaleString(), Number(vc.dataset.total).toLocaleString());
       const langSwitch = document.getElementById("langSwitch");
       langSwitch.textContent = lang === "en" ? "KO" : "EN";
       langSwitch.title = lang === "en" ? "한국어로 보기" : "View in English";
@@ -3555,6 +3571,7 @@
     let loadingPhotos = false;
     let famousKey = "";
     let famousPicks = [];
+    let famousPage = 0;
 
     const galleryOn = () => state.view === "gallery";
     const HEART_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="${"M12 21C5.5 16.3 1.5 12.6 1.5 7.8 1.5 4.3 4.1 1.8 7.2 1.8c2 0 3.7 1 4.8 2.7 1.1-1.7 2.8-2.7 4.8-2.7 3.1 0 5.7 2.5 5.7 6 0 4.8-4 8.5-10.5 13.2z"}"/></svg>`;
@@ -3608,7 +3625,8 @@
       const shuffle = arr => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
       let pool = shuffle(FAMOUS_IDS.filter(id => ids.has(id)));
       if (pool.length < 6) pool = pool.concat(shuffle(filtered.map(p => p.id).filter(id => !pool.includes(id))));
-      famousPicks = pool;
+      famousPicks = pool.slice(0, 15); // 3곳씩 최대 5페이지
+      famousPage = 0;
       return famousPicks;
     }
 
@@ -3616,7 +3634,7 @@
       const place = placeById(c.placeId);
       const pos = famous ? "" : `left:${left}px;top:${top}px;z-index:${z};`;
       return `<div class="g-card" role="button" tabindex="0" data-place="${c.placeId}" style="${pos}width:${size}px;height:${size}px;--rot:${rot}deg" aria-label="${escapeHtml(place ? displayName(place) : "")}">
-        <span class="g-photo"><img src="${escapeHtml(c.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+        <span class="g-photo ${c.photo ? "" : "g-art"}">${c.photo ? `<img src="${escapeHtml(c.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : (place ? artFor(place) : "")}
           ${famous ? "" : `<span class="g-place">📍 ${escapeHtml(place ? displayName(place) : "")}</span>`}
           ${heartBtn(c.placeId)}
           <span class="g-meta"><b>${escapeHtml(label)}</b>${date ? `<small>${escapeHtml(date)}</small>` : ""}</span>
@@ -3654,19 +3672,28 @@
 
     // 아래: 대표 명소 3곳 (위키백과 사진), 가운데가 조금 커요
     let famousToken = 0;
+    let lastFamousRender = "";
     async function renderFamous() {
+      pickFamous();
+      const rk = `${famousKey}|${famousPage}`;
+      if (rk === lastFamousRender && gFamous.querySelector(".g-card")) return; // 위쪽만 넘길 땐 그대로 둬요
+      lastFamousRender = rk;
       const token = ++famousToken;
       const sizes = [150, 200, 150], rots = [-3, 2, 4];
       gFamous.innerHTML = sizes.map(sz => `<div class="g-skel" style="width:${sz + 22}px;height:${sz + 22}px"></div>`).join("");
-      const found = [];
-      for (const id of pickFamous()) {
-        if (found.length === 3) break;
+      const pool = pickFamous().filter(id => placeById(id));
+      const pages = Math.max(1, Math.ceil(pool.length / 3));
+      famousPage = Math.min(famousPage, pages - 1);
+      document.getElementById("gfText").textContent = `${famousPage + 1} / ${pages}`;
+      document.getElementById("gfPrev").disabled = famousPage === 0;
+      document.getElementById("gfNext").disabled = famousPage >= pages - 1;
+      const ids = pool.slice(famousPage * 3, famousPage * 3 + 3);
+      // 사진이 없는 곳은 스티커 그림으로 보여줘요
+      const found = await Promise.all(ids.map(async id => {
         const place = placeById(id);
-        if (!place) continue;
         const photo = await fetchWikiPhoto(place);
-        if (token !== famousToken) return;
-        if (photo?.url) found.push({ placeId: id, photo: photo.url, name: displayName(place) });
-      }
+        return { placeId: id, photo: photo?.url || "", name: displayName(place) };
+      }));
       if (token !== famousToken) return;
       if (!found.length) { gFamous.innerHTML = ""; return; }
       gFamous.innerHTML = found.map((c, i) => galleryCard(c, { size: sizes[i] + 22, rot: rots[i], label: c.name, famous: true })).join("");
@@ -3703,6 +3730,8 @@
     galleryWrap.addEventListener("mouseover", e => { const c = e.target.closest("[data-place]"); if (c) setFooterTip(placeById(Number(c.dataset.place))); });
     galleryWrap.addEventListener("mouseout", e => { const c = e.target.closest("[data-place]"); if (c && !c.contains(e.relatedTarget)) setFooterTip(null); });
     gPrev.addEventListener("click", () => { galleryPage--; renderGallery(); });
+    document.getElementById("gfPrev").addEventListener("click", () => { famousPage--; renderFamous(); });
+    document.getElementById("gfNext").addEventListener("click", () => { famousPage++; renderFamous(); });
     gNext.addEventListener("click", () => { galleryPage++; renderGallery(); });
 
     // =========================================================================
@@ -4334,7 +4363,7 @@
           <form class="comment-form" id="commentForm">
             <div class="comment-form-row">
               <input class="input" id="commentAuthor" type="text" placeholder="${t("nickname")}" maxlength="30" required />
-              <input class="input" id="commentPw" type="password" placeholder="${t("pwPh")}" minlength="4" maxlength="40" autocomplete="new-password" required />
+              <input class="input" id="commentPw" type="password" placeholder="${t("pwPh")}" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required />
             </div>
             <div class="comment-form-row">
               <input class="input" id="commentText" type="text" placeholder="${t("reviewPh")}" maxlength="300" required />
@@ -4386,7 +4415,7 @@
         const text = document.getElementById("commentText").value.trim();
         const pw = document.getElementById("commentPw").value;
         if (!author || !text) return;
-        if (pw.length < 4) return showToast(t("tPwShort"));
+        if (!/^\d{4}$/.test(pw)) return showToast(t("tPwShort"));
         // 사진은 1분에 1장까지
         const last = Number(localStorage.getItem("melb_last_photo_v1") || 0);
         if (draftPhoto && Date.now() - last < 60000) return showToast(t("tPhotoWait"));
@@ -4487,6 +4516,9 @@
     }
 
     // ---- 후기 지우기: 남길 때 쓴 닉네임 + 비밀번호가 맞아야 지워져요 ----
+    document.addEventListener("input", e => {
+      if (e.target.matches('input[type=password][inputmode=numeric]')) e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4);
+    });
     async function pwHash(pw) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`melb:${pw}`));
       return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -4499,7 +4531,7 @@
     }
     const delFormHtml = key => `<form class="del-form" data-key="${key}" hidden>
         <input class="input" name="author" type="text" placeholder="${t("nickname")}" required />
-        <input class="input" name="pw" type="password" placeholder="${t("pwPh")}" autocomplete="current-password" required />
+        <input class="input" name="pw" type="password" placeholder="${t("pwPh")}" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required />
         <button type="submit" class="btn">${t("del")}</button>
       </form>`;
     function bindDeleteForms(root, after) {
@@ -5223,7 +5255,7 @@
       e.preventDefault();
       const author = gbForm.author.value.trim(), text = gbForm.text.value.trim(), pw = gbForm.pw.value;
       if (!author || !text) return;
-      if (pw.length < 4) return showToast(t("tPwShort"));
+      if (!/^\d{4}$/.test(pw)) return showToast(t("tPwShort"));
       await addComment(GB_ID, author, text, null, pw, renderGuestbook);
       gbForm.text.value = "";
       gbList.scrollTop = 0;
@@ -5286,6 +5318,20 @@
     renderHomeMarker();
     syncFromServer();
     setView(localStorage.getItem(VIEW_KEY) || "sticker");
+
+    // 방문자 수: 하루에 한 사람(브라우저)당 1번만 세요 (멜버른 날짜 기준)
+    if (SERVER_ON) {
+      sb("/rest/v1/rpc/log_visit", { method: "POST", body: { p_client: clientId } })
+        .then(r => {
+          if (!r || r.total == null) return;
+          const el = document.getElementById("visitCount");
+          el.dataset.today = r.today;
+          el.dataset.total = r.total;
+          el.textContent = t("visits", Number(r.today).toLocaleString(), Number(r.total).toLocaleString());
+          el.hidden = false;
+        })
+        .catch(() => {}); // 서버에 아직 log_visit 이 없으면 조용히 넘어가요
+    }
 
     // 공유받은 장소(?place=12) 열기
     {

@@ -1227,6 +1227,7 @@
         transform: translateY(calc(100% + 90px));
       }
       .course-panel.open { transform: translateY(0); }
+      .course-panel.front { z-index: 52; }
       .course-panel.open.picking { transform: translateY(calc(100% + 90px)); } /* 지도에서 집 위치 고르는 동안은 내려가요 */
       .course-list { min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
       .drawer-banner { height: 84px; }
@@ -4910,6 +4911,7 @@
       if (drawerBody.dataset.pid !== String(place.id)) { drawerBody.scrollTop = 0; drawerBody.dataset.pid = place.id; }
 
       placeDrawer.classList.add("open");
+      document.getElementById("coursePanel").classList.remove("front");
       placeDrawer.setAttribute("aria-hidden", "false");
     }
 
@@ -5420,6 +5422,7 @@
 
     function setCoursePanel(open) {
       coursePanel.classList.toggle("open", open);
+      coursePanel.classList.toggle("front", !!open); // 나중에 연 창이 위로: 장소 창이 열려 있어도 코스가 보이게
       coursePanel.setAttribute("aria-hidden", String(!open));
     }
 

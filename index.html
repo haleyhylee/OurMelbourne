@@ -2777,6 +2777,125 @@
       localStorage.setItem(STORAGE_KEYS.CUSTOM_PLACES, JSON.stringify(list));
     }
 
+    // =========================================================================
+    // [S] 공유 서버 (Supabase): Save 수 · 후기/사진 · 사람들이 추가한 장소
+    //     publishable 키는 공개돼도 되는 키예요. 권한은 Supabase 쪽 규칙(RLS)이 막아줘요.
+    // =========================================================================
+    const SUPABASE_URL = "https://khtiegrloqspyyiydtoj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ixN29jlqFOOH5kSARmEs5g_RI5MfyiT";
+    const SERVER_ON = Boolean(SUPABASE_URL && SUPABASE_KEY);
+    const SERVER_ID_START = 100000; // 서버에 올라간 장소 번호는 100000번부터
+
+    async function sb(path, { method = "GET", body, headers = {} } = {}) {
+      const isBlob = body instanceof Blob;
+      const res = await fetch(SUPABASE_URL + path, {
+        method,
+        headers: { apikey: SUPABASE_KEY, ...(body && !isBlob ? { "Content-Type": "application/json" } : {}), ...headers },
+        body: isBlob ? body : body ? JSON.stringify(body) : undefined
+      });
+      if (!res.ok) throw new Error(`server ${res.status} ${await res.text()}`);
+      const txt = await res.text();
+      return txt ? JSON.parse(txt) : null;
+    }
+
+    // 이 브라우저를 구분하는 무작위 번호 (Save 를 한 장소에 한 번만 세려고)
+    const clientId = (() => {
+      let id = localStorage.getItem("melb_client_id_v1");
+      if (!id) {
+        id = window.crypto?.randomUUID ? crypto.randomUUID() : `c${Date.now()}${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem("melb_client_id_v1", id);
+      }
+      return id;
+    })();
+
+    const fmtDate = iso => {
+      const d = new Date(iso);
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+    };
+
+    const serverComments = {}; // 장소 id → 서버 후기 목록 (불러오는 중이면 null)
+
+    function loadServerComments(placeId) {
+      if (!SERVER_ON || placeId in serverComments) return;
+      serverComments[placeId] = null;
+      sb(`/rest/v1/comments?place_id=eq.${placeId}&select=author,body,photo_url,created_at&order=created_at.desc&limit=50`)
+        .then(rows => {
+          serverComments[placeId] = rows.map(r => ({ author: r.author, text: r.body, date: fmtDate(r.created_at), photo: r.photo_url || undefined }));
+          if (state.selectedPlaceId === placeId) refreshDrawer();
+        })
+        .catch(err => { serverComments[placeId] = []; console.warn("후기 불러오기 실패", err); });
+    }
+
+    // 서버 후기(최신순) + 이 브라우저에만 있는 후기(기본 후기 포함)
+    const allComments = placeId => [...(serverComments[placeId] || []), ...(state.comments[placeId] || [])];
+
+    async function uploadPhoto(dataUrl) {
+      const blob = await (await fetch(dataUrl)).blob();
+      const name = `${Date.now()}-${Math.random().toString(36).slice(2, 10)}.jpg`;
+      await sb(`/storage/v1/object/photos/${name}`, { method: "POST", body: blob, headers: { "Content-Type": "image/jpeg" } });
+      return `${SUPABASE_URL}/storage/v1/object/public/photos/${name}`;
+    }
+
+    async function postServerComment(placeId, author, text, photo) {
+      const photo_url = photo ? await uploadPhoto(photo) : null;
+      const [row] = await sb("/rest/v1/comments", {
+        method: "POST",
+        body: { place_id: placeId, author, body: text, photo_url },
+        headers: { Prefer: "return=representation" }
+      });
+      (serverComments[placeId] ||= []).unshift({ author: row.author, text: row.body, date: fmtDate(row.created_at), photo: row.photo_url || undefined });
+    }
+
+    async function setServerSave(placeId, on) {
+      const n = await sb("/rest/v1/rpc/set_save", { method: "POST", body: { p_place: placeId, p_client: clientId, p_on: on } });
+      likeCounts[placeId] = Number(n) || 0;
+    }
+
+    const fromServerPlace = r => ({
+      id: Number(r.id), name: r.name, engName: r.eng_name || "", category: r.category,
+      lat: r.lat, lng: r.lng, address: r.address || "", desc: r.descr, tip: "", tags: r.tags || []
+    });
+
+    async function postServerPlace(p) {
+      const [row] = await sb("/rest/v1/places", {
+        method: "POST",
+        body: { name: p.name, eng_name: p.engName || null, category: p.category, lat: p.lat, lng: p.lng, address: p.address || null, descr: p.desc, tags: p.tags },
+        headers: { Prefer: "return=representation" }
+      });
+      return fromServerPlace(row);
+    }
+
+    // 시작할 때: Save 수와 사람들이 추가한 장소를 불러와요
+    async function syncFromServer() {
+      if (!SERVER_ON) return;
+      const [counts, places] = await Promise.all([
+        sb("/rest/v1/rpc/save_counts", { method: "POST", body: {} }).catch(err => (console.warn("Save 수 불러오기 실패", err), null)),
+        sb("/rest/v1/places?select=*&order=id").catch(err => (console.warn("장소 불러오기 실패", err), null))
+      ]);
+      if (counts) likeCounts = Object.fromEntries(counts.map(r => [r.place_id, Number(r.n)]));
+      if (places) {
+        const have = new Set(state.places.map(p => p.id));
+        places.map(fromServerPlace).forEach(p => { if (!have.has(p.id)) state.places.push(p); });
+        // 공유받은 코스에 서버 장소가 있으면 다시 맞춰요
+        const courseParam = new URLSearchParams(window.location.search).get("course");
+        if (courseParam) {
+          const ids = courseParam.split(",").map(x => Number(x.trim())).filter(id => state.places.some(p => p.id === id));
+          if (ids.length > state.course.length) { state.course = [...new Set(ids)]; saveCourse(); renderCourseUI(); }
+        }
+      }
+      state.places = sortPlaces(state.places);
+      renderSheet();
+      renderMarkers();
+      refreshDrawer();
+
+      // 서버 연결 전에 저장해 둔 Save 도 한 번 올려요
+      if (counts && !localStorage.getItem("melb_saves_synced_v1")) {
+        localStorage.setItem("melb_saves_synced_v1", "1");
+        for (const id of state.bookmarks) await setServerSave(id, true).catch(() => {});
+        refreshDrawer();
+      }
+    }
+
     function escapeHtml(str) {
       return String(str ?? "")
         .replace(/&/g, "&amp;")
@@ -3358,7 +3477,8 @@
       const isBookmarked = state.bookmarks.has(place.id);
       const courseOrder = state.course.indexOf(place.id);
       const inCourse = courseOrder !== -1;
-      const comments = state.comments[place.id] || [];
+      loadServerComments(place.id);
+      const comments = allComments(place.id);
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
       drawerIllustration.innerHTML = artFor(place);
@@ -3456,9 +3576,28 @@
       renderMarkers();
       if (state.activeCategory === "bookmark") renderSheet();
       refreshDrawer();
+      if (SERVER_ON) {
+        const on = state.bookmarks.has(placeId);
+        setServerSave(placeId, on).then(refreshDrawer).catch(err => console.warn("Save 수 저장 실패", err));
+      }
     }
 
-    function addComment(placeId, author, text, photo) {
+    let postingComment = false;
+    async function addComment(placeId, author, text, photo) {
+      if (SERVER_ON) {
+        if (postingComment) return;
+        postingComment = true;
+        try {
+          await postServerComment(placeId, author, text, photo);
+          showToast(t("tReview"));
+          refreshDrawer();
+          return;
+        } catch (err) {
+          console.warn("후기 올리기 실패, 이 브라우저에만 저장해요", err);
+        } finally {
+          postingComment = false;
+        }
+      }
       const d = new Date();
       const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       const list = (state.comments[placeId] ||= []);
@@ -3496,7 +3635,7 @@
 
     // 드로어 오른쪽에 최근 후기 4개를 사진과 함께 띄워요 (자리가 모자라면 오래된 것부터 빼요)
     function renderReviewFloat(place) {
-      const items = (state.comments[place.id] || []).slice(0, 4).map(c => commentFor(place.id, c));
+      const items = allComments(place.id).slice(0, 4).map(c => commentFor(place.id, c));
       reviewFloat.innerHTML = items.slice().reverse().map((c, i) => `
         <div class="review-card" style="animation-delay:${0.15 + (items.length - 1 - i) * 0.08}s">
           ${c.photo ? `<div class="rc-photo"><img src="${c.photo}" alt="" /></div>` : ""}
@@ -3878,7 +4017,8 @@
       if (map) map.getCanvas().style.cursor = "";
     }
 
-    addPlaceForm.addEventListener("submit", e => {
+    let savingPlace = false;
+    addPlaceForm.addEventListener("submit", async e => {
       e.preventDefault();
       if (tagEntry.value.trim()) {
         addDraftTag(tagEntry.value);
@@ -3898,7 +4038,8 @@
         return;
       }
 
-      const maxId = state.places.reduce((m, p) => Math.max(m, p.id), CUSTOM_ID_START);
+      if (savingPlace) return;
+      const maxId = state.places.reduce((m, p) => (p.id < SERVER_ID_START ? Math.max(m, p.id) : m), CUSTOM_ID_START);
       const hasLatin = str => /[a-z]/i.test(str || "");
       let engName = hasLatin(foundPlace?.name) ? foundPlace.name : hasLatin(name) ? name : "";
       if (engName === name) engName = "";
@@ -3907,15 +4048,25 @@
         address: addressInput.value.trim(), desc, tip: "", tags: [...draftTags]
       };
 
-      state.places.push(newPlace);
-      saveCustomPlace(newPlace);
+      let added = newPlace;
+      if (SERVER_ON) {
+        savingPlace = true;
+        try {
+          added = await postServerPlace(newPlace);
+        } catch (err) {
+          console.warn("장소 올리기 실패, 이 브라우저에만 저장해요", err);
+        }
+        savingPlace = false;
+      }
+      state.places.push(added);
+      if (added === newPlace) saveCustomPlace(newPlace);
       resetAddForm();
       closeAddModal();
 
       state.activeCategory = "all";
       document.querySelectorAll("#filterBar .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
       setQuery("");
-      selectPlace(newPlace.id, { fromMap: true });
+      selectPlace(added.id, { fromMap: true });
       showToast(t("tAdded"));
     });
 
@@ -4010,6 +4161,7 @@
     renderCourseUI();
     updateZoomClass();
     if (map) map.on("load", renderCourseLine);
+    syncFromServer();
 
     // 공유받은 코스(?course=1,2,3) 열기
     if (new URLSearchParams(window.location.search).get("course") && state.course.length && map) {

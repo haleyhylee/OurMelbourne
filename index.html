@@ -547,14 +547,14 @@
     .place-address { font-size: 12px; color: var(--ink-sub); margin-top: 8px; line-height: 1.45; }
     .place-hours { font-size: 12px; color: var(--ink-sub); margin-top: 6px; line-height: 1.45; }
     .place-hours:empty { display: none; }
-    .place-hours summary { cursor: pointer; list-style: none; }
+    .place-hours summary { cursor: pointer; list-style: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .place-hours summary::-webkit-details-marker { display: none; }
     .place-hours summary::after { content: " ▾"; font-size: 10px; }
     .place-hours details[open] summary::after { content: " ▴"; }
     .hours-state { font-weight: 700; }
     .hours-state.open { color: #4E7C5A; }
     .hours-state.closed { color: #C9504B; }
-    .hours-week { display: grid; grid-template-columns: 34px 1fr; gap: 1px 8px; margin-top: 5px; }
+    .hours-week { display: grid; grid-template-columns: 30px 1fr; gap: 0 8px; margin: 4px 0 0 20px; font-size: 11.5px; }
     .hours-week .today { color: var(--brown); font-weight: 700; }
     .place-hours a { color: inherit; }
 
@@ -720,7 +720,9 @@
     .course-item-info { flex: 1; min-width: 0; }
     .course-item-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .course-item-cat { font-size: 11px; color: var(--ink-sub); font-family: var(--font); }
-    .course-item-controls { display: flex; gap: 3px; }
+    .course-item-controls { display: flex; gap: 3px; color: var(--brown); }
+    .course-item-controls .mini-btn:focus:not(:focus-visible) { outline: none; }
+    .course-leg { font-size: 11.5px; color: var(--ink-sub); padding: 0 0 0 19px; margin: -2px 0; border-left: 1.5px dashed var(--line); margin-left: 19px; line-height: 22px; font-family: var(--font); }
 
     .mini-btn {
       width: 24px;
@@ -2060,11 +2062,11 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
-        courseStats: (n, km) => `${n} ${n === 1 ? "stop" : "stops"} · about ${km} km as the crow flies`,
+        courseStats: (n, km) => `${n} ${n === 1 ? "stop" : "stops"} · about ${km} km as the crow flies`, courseStatsTime: (n, m) => `${n} stops · about ${fmtDuration(m)} of travel (by tram)`, legTime: m => `about ${fmtDuration(m)}`,
         up: "Up", down: "Down", remove: "Remove",
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
@@ -2088,11 +2090,11 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
-        courseStats: (n, km) => `${n}곳 · 직선 거리 약 ${km} km`,
+        courseStats: (n, km) => `${n}곳 · 직선 거리 약 ${km} km`, courseStatsTime: (n, m) => `${n}곳 · 이동 약 ${fmtDurationKo(m)} (트램 기준)`, legTime: m => `약 ${fmtDurationKo(m)}`,
         up: "위로", down: "아래로", remove: "빼기",
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
@@ -2101,6 +2103,9 @@
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
     };
+
+    const fmtDuration = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
+    const fmtDurationKo = m => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ""}` : `${m}분`);
 
     const t = (key, ...args) => {
       const v = STRINGS[lang][key];
@@ -3332,6 +3337,33 @@
       map.easeTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 16), padding, duration: 900 });
     }
 
+    // 선 아이콘 (✕ 와 같은 굵기)
+    const LINE_ICONS = {
+      up: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.8L6 4.2l3.5 3.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      down: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      x: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+    };
+
+    function distKm(a, b) {
+      const R = 6371;
+      const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+      const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+      const h = Math.sin(dLat / 2) ** 2 + Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    }
+
+    // 두 장소 사이 이동 시간 어림 (트램 기준). 실제 길은 직선보다 1.35배쯤 길다고 봐요.
+    //   가까우면 걸어서, 트램 거리면 (정류장까지 걷기 + 기다리기 + 트램 평균 16km/h), 아주 멀면 차로
+    function estimateLeg(a, b) {
+      const road = distKm(a, b) * 1.35;
+      let icon, min;
+      if (road < 0.9) { icon = "🚶"; min = (road / 4.8) * 60; }
+      else if (road <= 18) { icon = "🚋"; min = 10 + (road / 16) * 60; }
+      else { icon = "🚗"; min = (road / 55) * 60; }
+      min = Math.max(1, min > 20 ? Math.round(min / 5) * 5 : Math.round(min));
+      return { icon, min };
+    }
+
     function calcCourseDistanceKm() {
       const pts = state.course.map(placeById).filter(Boolean);
       let total = 0;
@@ -3615,14 +3647,15 @@
       if (!week) { el.innerHTML = `🕒 ${escapeHtml(raw)}`; return; }
       const st = hoursStatus(week);
       const dayNames = t("dayNames").split(",");
+      const today0 = melbourneNow().day;
+      const fmtRanges = ranges => !ranges.length ? t("dayOff") : ranges[0][0] === 0 && ranges[0][1] === 1440 ? "24h" : ranges.map(([a, b]) => `${fmtMin(a)}–${b === 1440 ? "24:00" : fmtMin(b)}`).join(", ");
       let head;
-      if (!st) head = `<span class="hours-state closed">${t("closedNow")}</span>`;
-      else if (st.open) head = `<span class="hours-state open">${t("openNow")}</span> · ${t("until", st.until >= 1440 && st.until % 1440 === 0 ? "24:00" : fmtMin(st.until))}`;
-      else if (st.today) head = `<span class="hours-state closed">${t("closedNow")}</span> · ${t("opensAt", fmtMin(st.opens))}`;
-      else head = `<span class="hours-state closed">${st.closedToday ? t("closedToday") : t("closedNow")}</span> · ${t("opensDay", dayNames[st.day], fmtMin(st.opens))}`;
+      if (st && (st.open || week[today0].length)) head = `<span class="hours-state ${st.open ? "open" : "closed"}">${st.open ? t("openNow") : t("closedNow")}</span> · ${t("today")} ${fmtRanges(week[today0])}`;
+      else if (st) head = `<span class="hours-state closed">${t("closedToday")}</span> · ${t("opensDay", dayNames[st.day], fmtMin(st.opens))}`;
+      else head = `<span class="hours-state closed">${t("closedNow")}</span>`;
       const today = melbourneNow().day;
       const rows = week.map((ranges, d) => {
-        const txt = !ranges.length ? t("dayOff") : ranges[0][0] === 0 && ranges[0][1] === 1440 ? "24h" : ranges.map(([a, b]) => `${fmtMin(a)}–${b === 1440 ? "24:00" : fmtMin(b)}`).join(", ");
+        const txt = fmtRanges(ranges);
         return `<span class="${d === today ? "today" : ""}">${dayNames[d]}</span><span class="${d === today ? "today" : ""}">${txt}</span>`;
       }).join("");
       el.innerHTML = `<details><summary>🕒 ${head}</summary><div class="hours-week">${rows}</div></details>`;
@@ -3977,7 +4010,10 @@
         return;
       }
 
-      courseStatsEl.textContent = t("courseStats", state.course.length, calcCourseDistanceKm().toFixed(2));
+      const pts = state.course.map(placeById).filter(Boolean);
+      const legs = pts.slice(0, -1).map((p, i) => estimateLeg(p, pts[i + 1]));
+      const totalMin = legs.reduce((sum, l) => sum + l.min, 0);
+      courseStatsEl.textContent = legs.length ? t("courseStatsTime", pts.length, totalMin) : t("courseStats", pts.length, "0");
       courseListEl.innerHTML = state.course.map((id, idx) => {
         const place = placeById(id);
         if (!place) return "";
@@ -3990,11 +4026,11 @@
               <div class="course-item-cat">${lang === "ko" ? cat.ko : cat.label}</div>
             </div>
             <div class="course-item-controls">
-              <button class="mini-btn" data-move="${idx},-1" title="${t("up")}">▲</button>
-              <button class="mini-btn" data-move="${idx},1" title="${t("down")}">▼</button>
-              <button class="mini-btn" data-remove="${place.id}" title="${t("remove")}">✕</button>
+              <button class="mini-btn" data-move="${idx},-1" title="${t("up")}" aria-label="${t("up")}">${LINE_ICONS.up}</button>
+              <button class="mini-btn" data-move="${idx},1" title="${t("down")}" aria-label="${t("down")}">${LINE_ICONS.down}</button>
+              <button class="mini-btn" data-remove="${place.id}" title="${t("remove")}" aria-label="${t("remove")}">${LINE_ICONS.x}</button>
             </div>
-          </div>`;
+          </div>${legs[idx] ? `<div class="course-leg">${legs[idx].icon} ${t("legTime", legs[idx].min)}</div>` : ""}`;
       }).join("");
     }
 

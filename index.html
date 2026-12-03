@@ -2976,6 +2976,16 @@
       document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
       document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
       document.querySelectorAll("[data-i18n-title]").forEach(el => (el.title = t(el.dataset.i18nTitle)));
+      // 카테고리 탭: All → 전체, Eats → 맛집 ...
+      document.querySelectorAll("#filterBar .nav-btn[data-cat]").forEach(b => {
+        const c = b.dataset.cat, cat = CATEGORIES[c];
+        if (c === "all") b.textContent = lang === "ko" ? "전체" : "All";
+        else if (cat) b.textContent = lang === "ko" ? cat.ko : cat.label;
+        else if (c === "bookmark") {
+          const lbl = b.querySelector(".nav-label"); if (lbl) lbl.textContent = lang === "ko" ? "저장 " : "Saved ";
+          b.title = b.ariaLabel = lang === "ko" ? "저장한 곳" : "Saved";
+        }
+      });
       const vc = document.getElementById("visitCount");
       if (vc?.dataset.total) vc.textContent = t("visits", Number(vc.dataset.today).toLocaleString(), Number(vc.dataset.total).toLocaleString());
       const langSwitch = document.getElementById("langSwitch");
@@ -4787,7 +4797,7 @@
       renderVisitUI(place); // 버튼은 아래 drawerBody 를 그린 뒤에 다시 채워요
 
       drawerBody.innerHTML = `
-        <span class="cat-tag">${cat.label}</span><button type="button" class="visit-btn" id="drawerVisitBtn"></button>${isHot(place.id) ? `<span class="hot-tag"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="${FLAME_D}" fill="#F08A3C"/></svg>Hot</span>` : ""}
+        <span class="cat-tag">${lang === "ko" ? cat.ko : cat.label}</span><button type="button" class="visit-btn" id="drawerVisitBtn"></button>${isHot(place.id) ? `<span class="hot-tag"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="${FLAME_D}" fill="#F08A3C"/></svg>Hot</span>` : ""}
         <h2 class="place-title">${escapeHtml(displayName(place))}</h2>
         ${place.engName && lang === "ko" ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}

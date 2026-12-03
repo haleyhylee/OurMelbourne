@@ -396,6 +396,7 @@
       overflow: hidden;
     }
 
+    .home-ctrl button { display: flex !important; align-items: center; justify-content: center; }
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
     .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
     .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }
@@ -669,6 +670,9 @@
     .btn.on { background: var(--soft); border-color: var(--brown); font-weight: 700; }
     .btn.dark { grid-column: 1 / -1; background: var(--brown); border-color: var(--brown); color: var(--bg); }
     .btn.dark:hover { background: var(--brown-dark); }
+    .dir-row { grid-column: 1 / -1; display: flex; gap: 8px; }
+    .dir-row .btn.dark:first-child { flex: 1; }
+    .dir-row .share-btn { flex: none; width: 44px; padding: 0; }
 
     .comments-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
     .section-heading { font-size: 15px; margin-bottom: 10px; }
@@ -1451,7 +1455,7 @@
           <circle cx="60" cy="72" r="7" fill="#5A3A28"/><rect x="57" y="74" width="6" height="14" rx="2" fill="#5A3A28"/>
           <path d="M96 30l8-6M100 44h10M94 18l4-8" stroke="#C9504B" stroke-width="3" stroke-linecap="round"/></svg>`,
       lookout: `<svg viewBox="0 0 120 120">
-          <circle cx="92" cy="26" r="10" fill="#F2C14E"/>
+          <circle cx="88" cy="44" r="10" fill="#F2C14E"/>
           <path d="M4 100c20-42 60-50 80-20l32 20z" fill="#A9C28A"/>
           <path d="M80 82c10 0 22 6 36 18H70z" fill="#A9C4CF"/>
           <rect x="40" y="58" width="22" height="5" rx="2" fill="#9C8466"/>
@@ -2248,7 +2252,7 @@
         home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
-        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
+        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
         pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
@@ -2276,7 +2280,7 @@
         home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
-        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
+        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
         pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
@@ -3602,6 +3606,26 @@
       });
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+      // 집으로 가기 버튼 (+ - 위에)
+      map.addControl({
+        onAdd() {
+          const box = document.createElement("div");
+          box.className = "maplibregl-ctrl maplibregl-ctrl-group home-ctrl";
+          box.innerHTML = `<button type="button" title="${t("goHome")}" aria-label="${t("goHome")}"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path d="M9.5 14.2L15 9.6l5.5 4.6v6a.8.8 0 0 1-.8.8h-3v-3.8h-3.4V21h-3a.8.8 0 0 1-.8-.8z" fill="none" stroke="#652D17" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
+          box.querySelector("button").onclick = () => {
+            if (state.home) {
+              map.flyTo({ center: [state.home.lng, state.home.lat], zoom: Math.max(map.getZoom(), 15), duration: 900 });
+            } else {
+              showToast(t("tNoHome"));
+              homeEditing = true;
+              setCoursePanel(true);
+              renderHomeRow();
+            }
+          };
+          return box;
+        },
+        onRemove() {}
+      }, "bottom-right");
 
       // 출처(i) 표시는 접힌 상태로 시작해요
       const collapseAttribution = () => {
@@ -3690,6 +3714,7 @@
 
     function courseGeoJson() {
       const coords = state.course.map(placeById).filter(Boolean).map(p => [p.lng, p.lat]);
+      if (state.home && coords.length) coords.unshift([state.home.lng, state.home.lat]); // 집에서 1번까지도 점선으로
       return {
         type: "FeatureCollection",
         features: coords.length >= 2 ? [{ type: "Feature", geometry: { type: "LineString", coordinates: coords }, properties: {} }] : []
@@ -4091,7 +4116,10 @@
         <div class="actions-grid">
           <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? `<span style="color:#D9415B">♥</span> Saved` : "♡ Save"}${likeCounts[place.id] ? `<span class="save-count">${likeCounts[place.id].toLocaleString()}</span>` : ""}</button>
           <button class="btn ${inCourse ? "on" : ""}" id="drawerCourseBtn">${inCourse ? t("inCourse", courseOrder + 1) : t("addCourse")}</button>
-          <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
+          <div class="dir-row">
+            <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
+            <button type="button" class="btn dark share-btn" id="drawerShareBtn" title="${t("share")}" aria-label="${t("share")}"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="15" cy="4.5" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/><path d="M7 8.9l6-3.3M7 11.1l6 3.3"/></svg></button>
+          </div>
         </div>
 
         <section class="comments-section">
@@ -4124,6 +4152,7 @@
 
       document.getElementById("drawerBookmarkBtn").onclick = () => toggleBookmark(place.id);
       document.getElementById("drawerCourseBtn").onclick = () => toggleCoursePlace(place.id);
+      document.getElementById("drawerShareBtn").onclick = () => sharePlace(place);
       drawerBody.querySelectorAll(".tag-bubble").forEach(b => (b.onclick = () => searchByTag(b.dataset.tag)));
       let draftPhoto = null;
       const photoBtn = document.getElementById("commentPhotoBtn");
@@ -4206,6 +4235,19 @@
           sheetEl.querySelector(`.sticker[data-id="${placeId}"]`)?.classList.toggle("hot", isHot(placeId));
           updateGalleryHearts(placeId);
         }).catch(err => console.warn("Save 수 저장 실패", err));
+      }
+    }
+
+    // 장소 공유: 휴대폰은 공유 창, 컴퓨터는 링크 복사 (링크를 열면 그 장소가 바로 열려요)
+    function sharePlace(place) {
+      const url = `${location.origin}${location.pathname}?place=${place.id}`;
+      const title = `${displayName(place)} · OurMelbourne`;
+      if (navigator.share && isMobile()) {
+        navigator.share({ title, text: descFor(place), url }).catch(() => {});
+      } else if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(t("tPlaceCopied"))).catch(() => window.prompt(t("share"), url));
+      } else {
+        window.prompt(t("share"), url);
       }
     }
 
@@ -4386,7 +4428,7 @@
     // ---- 집: 이 브라우저에만 저장해요 (서버로 보내지 않아요) ----
     const HOME_KEY = "melb_home_v1";
     let homeMarker = null;
-    const HOME_SVG = `<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#652D17" stroke="#FEFCF0" stroke-width="2"/><path d="M7.5 12.5L13 8l5.5 4.5V18a.8.8 0 0 1-.8.8h-2.9v-3.6h-3.6v3.6H8.3a.8.8 0 0 1-.8-.8z" fill="#FEFCF0"/></svg>`;
+    const HOME_SVG = `<svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#652D17" stroke="#FEFCF0" stroke-width="2"/><path transform="translate(0 -0.4)" d="M7.5 12.5L13 8l5.5 4.5V18a.8.8 0 0 1-.8.8h-2.9v-3.6h-3.6v3.6H8.3a.8.8 0 0 1-.8-.8z" fill="#FEFCF0"/></svg>`;
 
     function renderHomeMarker() {
       if (!map) return;
@@ -4403,6 +4445,7 @@
       state.home = { lat: Number(lat.toFixed(5)), lng: Number(lng.toFixed(5)) };
       localStorage.setItem(HOME_KEY, JSON.stringify(state.home));
       renderHomeMarker();
+      renderCourseLine();
       renderCourseUI();
       refreshDrawer();
       setCoursePanel(true);
@@ -4413,6 +4456,7 @@
       state.home = null;
       localStorage.removeItem(HOME_KEY);
       renderHomeMarker();
+      renderCourseLine();
       renderCourseUI();
       refreshDrawer();
     }
@@ -4941,6 +4985,16 @@
     renderHomeMarker();
     syncFromServer();
     setView(localStorage.getItem(VIEW_KEY) || "sticker");
+
+    // 공유받은 장소(?place=12) 열기
+    {
+      const sharedId = Number(new URLSearchParams(window.location.search).get("place"));
+      if (sharedId) {
+        const open = () => { if (placeById(sharedId)) { revealInSheet(sharedId); selectPlace(sharedId); } };
+        if (placeById(sharedId)) setTimeout(open, 300);
+        else setTimeout(open, 2500); // 서버에서 받은 장소면 불러온 뒤에
+      }
+    }
 
     // 공유받은 코스(?course=1,2,3) 열기
     if (new URLSearchParams(window.location.search).get("course") && state.course.length && map) {

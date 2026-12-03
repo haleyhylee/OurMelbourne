@@ -234,7 +234,9 @@
     .g-meta small { font-size: 9.5px; flex: none; opacity: .95; }
     .g-heart { position: absolute; top: 8px; right: 8px; z-index: 2; height: 28px; min-width: 28px; padding: 0 8px; border-radius: 999px; border: none; background: rgba(255,255,255,.88); color: #8A7364; display: flex; align-items: center; gap: 4px; font-size: 11.5px; cursor: pointer; transition: transform .15s; }
     .g-heart:hover { transform: scale(1.1); }
-    .g-heart svg { width: 15px; height: 15px; }
+    .g-heart svg { width: 14px; height: 14px; display: block; }
+    .g-heart .n:empty { display: none; }
+    .g-heart:has(.n:empty) { width: 26px; min-width: 26px; height: 26px; padding: 0; justify-content: center; }
     .g-heart path { fill: none; stroke: currentColor; stroke-width: 2; }
     .g-heart.on { color: #D9415B; }
     .g-heart.on path { fill: #D9415B; stroke: #D9415B; }

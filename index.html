@@ -3034,7 +3034,7 @@
         ${(place.tags || []).length ? `<div class="tag-list">${place.tags.map(tg => `<button class="tag-bubble" data-tag="${escapeHtml(tagLabel(tg))}">#${escapeHtml(tagLabel(tg))}</button>`).join("")}</div>` : ""}
 
         <div class="actions-grid">
-          <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? "♥ Saved" : "♡ Save"}</button>
+          <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? `<span style="color:#D9415B">♥</span> Saved` : "♡ Save"}</button>
           <button class="btn ${inCourse ? "on" : ""}" id="drawerCourseBtn">${inCourse ? t("inCourse", courseOrder + 1) : t("addCourse")}</button>
           <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
         </div>

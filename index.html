@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -117,7 +117,27 @@
       transition: width 0.25s ease, opacity 0.2s ease;
     }
 
-    .search-wrap.open .search-input { width: 160px; opacity: 1; }
+    .search-input { width: 160px; opacity: 1; }
+
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px;
+      font-size: 11px;
+    }
+
+    .lang-toggle button {
+      border: none;
+      background: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+
+    .lang-toggle button.active { background: var(--brown); color: var(--bg); }
     .search-input::placeholder { color: #B79A88; }
 
     /* ================= 본문 2단 ================= */
@@ -805,7 +825,8 @@
       .nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; justify-content: start; gap: 20px; scrollbar-width: none; }
       .nav::-webkit-scrollbar { display: none; }
       .nav-btn { white-space: nowrap; }
-      .header-tools { grid-column: 2; grid-row: 1; }
+      .header-tools { grid-column: 2; grid-row: 1; gap: 8px; }
+      .search-input { width: 110px; }
       .main { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
       .map-pane { order: 1; border-bottom: 1px solid var(--line); }
       .sheet-pane { order: 2; border-right: none; }
@@ -852,7 +873,7 @@
   <div class="app">
     <!-- ============ 헤더 ============ -->
     <header class="header">
-      <a class="logo" id="logoLink" href="./" title="처음 화면으로">OurMelbourne</a>
+      <a class="logo" id="logoLink" href="./" data-i18n-title="home" title="Home">OurMelbourne</a>
 
       <nav class="nav" id="filterBar" aria-label="카테고리">
         <button class="nav-btn active" data-cat="all">All</button>
@@ -865,12 +886,16 @@
 
       <div class="header-tools">
         <div class="search-wrap" id="searchWrap">
-          <input class="search-input" id="searchInput" type="search" placeholder="이름이나 #태그" autocomplete="off" />
-          <button class="icon-btn" id="searchToggle" title="검색">
+          <input class="search-input" id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="Name or #tag" autocomplete="off" />
+          <button class="icon-btn" id="searchToggle" data-i18n-title="search" title="Search">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#652D17" stroke-width="1.8"/><path d="M15.5 15.5L20 20" stroke="#652D17" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <button class="icon-btn" id="fullscreenBtn" title="전체 화면">
+        <div class="lang-toggle" id="langToggle">
+          <button data-lang="en">EN</button>
+          <button data-lang="ko">KO</button>
+        </div>
+        <button class="icon-btn" id="fullscreenBtn" data-i18n-title="fullscreen" title="Full screen">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
@@ -879,12 +904,12 @@
     <!-- ============ 본문 ============ -->
     <div class="main">
       <section class="sheet-pane" id="sheetPane" aria-label="장소 스티커">
-        <div class="filter-note" id="filterNote"><span id="filterNoteText"></span><button id="clearSearchBtn" title="검색 지우기">✕</button></div>
-        <button class="chevron prev" id="prevPageBtn" title="이전">
+        <div class="filter-note" id="filterNote"><span id="filterNoteText"></span><button id="clearSearchBtn" data-i18n-title="clearSearch" title="Clear search">✕</button></div>
+        <button class="chevron prev" id="prevPageBtn" data-i18n-title="prev" title="Previous">
           <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="sheet" id="sheet"></div>
-        <button class="chevron next" id="nextPageBtn" title="다음">
+        <button class="chevron next" id="nextPageBtn" data-i18n-title="next" title="Next">
           <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="page-indicator" id="pageIndicator"></div>
@@ -892,7 +917,7 @@
 
       <section class="map-pane" id="mapFrame">
         <div id="map"></div>
-        <div class="map-error" id="mapError">지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.</div>
+        <div class="map-error" id="mapError" data-i18n-html="mapError">The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.</div>
 
         <svg class="compass" width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
           <g stroke="#652D17" stroke-width="1" stroke-linecap="round" fill="none"><path d="M37 14V60M14 37H60"/><circle cx="37" cy="37" r="5"/></g>
@@ -904,7 +929,7 @@
 
         <aside class="place-drawer" id="placeDrawer" aria-hidden="true">
           <div class="drawer-banner" id="drawerBanner">
-            <button class="close-btn" id="closeDrawerBtn" title="닫기">✕</button>
+            <button class="close-btn" id="closeDrawerBtn" data-i18n-title="close" title="Close">✕</button>
             <div id="drawerIllustration"></div>
           </div>
           <div class="drawer-body" id="drawerBody"></div>
@@ -914,20 +939,20 @@
           <div class="course-header">
             <div>
               <div class="course-title">My Course</div>
-              <div class="course-stats" id="courseStats">장소를 골라 코스에 담아보세요</div>
+              <div class="course-stats" id="courseStats"></div>
             </div>
-            <button class="mini-btn" id="closeCourseBtn" title="닫기">✕</button>
+            <button class="mini-btn" id="closeCourseBtn" data-i18n-title="close" title="Close">✕</button>
           </div>
           <div class="course-list" id="courseList"></div>
           <div class="course-footer">
-            <button class="btn on" id="shareCourseBtn">코스 링크 복사하기</button>
-            <button class="btn" id="clearCourseBtn">코스 비우기</button>
+            <button class="btn on" id="shareCourseBtn" data-i18n="shareCourse">Copy course link</button>
+            <button class="btn" id="clearCourseBtn" data-i18n="clearCourse">Clear course</button>
           </div>
         </aside>
 
         <div class="pick-banner" id="pickBanner">
-          <span>지도에서 위치를 눌러주세요</span>
-          <button class="mini-btn" id="cancelPickBtn">취소</button>
+          <span data-i18n="pickHint">Tap a spot on the map</span>
+          <button class="mini-btn" id="cancelPickBtn" data-i18n="cancel">Cancel</button>
         </div>
       </section>
     </div>
@@ -955,56 +980,56 @@
       </div>
       <form class="modal-body" id="addPlaceForm" autocomplete="off">
         <div class="form-group">
-          <label class="form-label" for="newPlaceName">장소 이름 *</label>
+          <label class="form-label" for="newPlaceName" data-i18n="fName">Place name *</label>
           <div class="name-search">
-            <input class="input" id="newPlaceName" type="text" placeholder="예: Patricia Coffee Brewers" required />
-            <button type="button" class="search-icon-btn" id="placeSearchBtn" title="지도에서 찾기">
+            <input class="input" id="newPlaceName" type="text" data-i18n-ph="fNamePh" placeholder="e.g. Patricia Coffee Brewers" required />
+            <button type="button" class="search-icon-btn" id="placeSearchBtn" data-i18n-title="findOnMap" title="Find on map">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
             </button>
           </div>
           <div class="search-results" id="placeSearchResults"></div>
           <div class="found-location" id="foundLocation" style="display:none;">
             <span id="foundLocationText"></span>
-            <button type="button" id="resetLocationBtn">다시 찾기</button>
+            <button type="button" id="resetLocationBtn" data-i18n="searchAgain">Search again</button>
           </div>
           <div class="manual-location" id="manualLocation">
-            <div class="search-msg">못 찾았어요. 위치를 직접 알려주세요.</div>
+            <div class="search-msg" data-i18n="notFound">Couldn't find it. Please set the location yourself.</div>
             <div class="coord-row">
-              <input class="input" id="newPlaceLat" type="number" step="any" placeholder="위도 -37.8136" />
-              <input class="input" id="newPlaceLng" type="number" step="any" placeholder="경도 144.9631" />
+              <input class="input" id="newPlaceLat" type="number" step="any" data-i18n-ph="latPh" placeholder="Lat -37.8136" />
+              <input class="input" id="newPlaceLng" type="number" step="any" data-i18n-ph="lngPh" placeholder="Lng 144.9631" />
             </div>
-            <button type="button" class="btn" id="pickOnMapBtn">지도에서 핀 찍기</button>
+            <button type="button" class="btn" id="pickOnMapBtn" data-i18n="pickOnMap">Drop a pin on the map</button>
           </div>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="newPlaceCat">카테고리 *</label>
+          <label class="form-label" for="newPlaceCat" data-i18n="fCat">Category *</label>
           <select class="input" id="newPlaceCat">
-            <option value="food">Eats · 맛집</option>
-            <option value="cafe">Cafes · 카페</option>
-            <option value="library">Study · 도서관</option>
-            <option value="attraction">Sights · 명소</option>
+            <option value="food">Eats</option>
+            <option value="cafe">Cafes</option>
+            <option value="library">Study</option>
+            <option value="attraction">Sights</option>
           </select>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="newPlaceAddress">주소</label>
-          <input class="input" id="newPlaceAddress" type="text" placeholder="검색하면 자동으로 채워져요" />
+          <label class="form-label" for="newPlaceAddress" data-i18n="fAddress">Address</label>
+          <input class="input" id="newPlaceAddress" type="text" data-i18n-ph="fAddressPh" placeholder="Filled in automatically when you search" />
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="newPlaceDesc">한 줄 소개 *</label>
-          <textarea class="input" id="newPlaceDesc" rows="2" placeholder="어떤 곳인지 짧게 적어주세요" required></textarea>
+          <label class="form-label" for="newPlaceDesc" data-i18n="fDesc">One-line intro *</label>
+          <textarea class="input" id="newPlaceDesc" rows="2" data-i18n-ph="fDescPh" placeholder="Tell us about it in a line" required></textarea>
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="tagEntry">태그 <span class="form-hint">쉼표(,)나 엔터로 하나씩</span></label>
+          <label class="form-label" for="tagEntry"><span data-i18n="fTags">Tags</span> <span class="form-hint" data-i18n="fTagsHint">one at a time, with a comma or Enter</span></label>
           <div class="tag-input" id="tagInput">
-            <input id="tagEntry" type="text" placeholder="인스타맛집, 존맛, 뷰맛집" />
+            <input id="tagEntry" type="text" />
           </div>
         </div>
 
-        <button type="submit" class="btn dark" style="padding:12px;font-size:14px;">지도에 등록하기</button>
+        <button type="submit" class="btn dark" style="padding:12px;font-size:14px;" data-i18n="submitPlace">Add to the map</button>
       </form>
     </div>
   </div>
@@ -1755,6 +1780,275 @@
           <circle cx="94" cy="88" r="9" fill="#F2C94C"/><path d="M94 82v12" stroke="#E9B44C" stroke-width="2"/></svg>`
     };
 
+
+    // =========================================================================
+    // 언어 (기본 EN, 오른쪽 위 EN/KO 로 바꿔요)
+    // =========================================================================
+    const LANG_KEY = "melb_sketch_lang_v1";
+    let lang = localStorage.getItem(LANG_KEY) === "ko" ? "ko" : "en";
+
+    const STRINGS = {
+      en: {
+        home: "Home", searchPh: "Name or #tag", search: "Search", fullscreen: "Full screen", clearSearch: "Clear search",
+        prev: "Previous", next: "Next", close: "Close",
+        mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
+        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel",
+        fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
+        notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
+        pickOnMap: "Drop a pin on the map", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
+        fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fTagsHint: "one at a time, with a comma or Enter",
+        tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
+        results: n => `${n} ${n === 1 ? "place" : "places"}`,
+        emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
+        tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
+        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", reviewPh: "A recommendation or review",
+        post: "Post", saved: "♥ Saved", save: "♡ Save",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted",
+        tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
+        courseHint: "Pick places to build a course",
+        courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
+        courseStats: (n, km) => `${n} ${n === 1 ? "stop" : "stops"} · about ${km} km as the crow flies`,
+        up: "Up", down: "Down", remove: "Remove",
+        tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
+        searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
+        tPinned: "Location pinned", tNeedNameDesc: "Please add a name and a one-line intro",
+        tNeedLocation: "Tap the magnifier to find the location first", tAdded: "New place added",
+        tCleared: "Course cleared", tShared: "Loaded a shared course"
+      },
+      ko: {
+        home: "처음 화면으로", searchPh: "이름이나 #태그", search: "검색", fullscreen: "전체 화면", clearSearch: "검색 지우기",
+        prev: "이전", next: "다음", close: "닫기",
+        mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
+        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소",
+        fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
+        notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
+        pickOnMap: "지도에서 핀 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
+        fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fTagsHint: "쉼표(,)나 엔터로 하나씩",
+        tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
+        results: n => `${n}곳`,
+        emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
+        tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
+        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", reviewPh: "추천이나 후기 한 줄",
+        post: "남기기", saved: "♥ Saved", save: "♡ Save",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요",
+        tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
+        courseHint: "장소를 골라 코스에 담아보세요",
+        courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
+        courseStats: (n, km) => `${n}곳 · 직선 거리 약 ${km} km`,
+        up: "위로", down: "아래로", remove: "빼기",
+        tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
+        searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
+        tPinned: "위치를 찍었어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
+        tNeedLocation: "돋보기를 눌러 위치를 먼저 찾아주세요", tAdded: "새 장소를 등록했어요",
+        tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
+      }
+    };
+
+    const t = (key, ...args) => {
+      const v = STRINGS[lang][key];
+      return typeof v === "function" ? v(...args) : v;
+    };
+
+    // ---- 영어 소개 / 팁 / 태그 ----
+    const EN_DESC = {
+      1: "Melbourne's landmark library, home to the breathtaking octagonal domed La Trobe Reading Room. The lawn out front is a lovely spot for a coffee break.",
+      2: "The bakery the New York Times called home to 'the finest croissant in the world'. Expect crisp, beautifully laminated layers.",
+      3: "The Southern Hemisphere's largest open-air market, running for over 140 years. Great for bakeries, local produce and handmade souvenirs.",
+      4: "Melbourne's iconic station with its yellow facade and green dome. Famous for 'Meet under the clocks' at the main entrance.",
+      5: "A buzzing modern Thai restaurant on Flinders Lane. Punchy Southeast Asian fusion under pink neon.",
+      6: "A tiny fresh-pasta spot on Little Bourke Street. Known for handmade pasta made daily and its 'Tipomisu' dessert.",
+      7: "The city's central square, made of distinctive angular buildings. Events and performances happen here often.",
+      8: "Melbourne's most famous street-art lane, covered wall to wall in graffiti that changes constantly.",
+      9: "Melbourne's coffee lane, lined on both sides with café tables.",
+      10: "A gorgeous 1890s shopping arcade with mosaic floors and a glass ceiling.",
+      11: "Australia's oldest arcade, watched over by the giant clock figures Gog & Magog.",
+      12: "A pedestrian shopping street with trams gliding through, full of department stores and buskers.",
+      13: "A Gothic cathedral opposite Flinders Street Station with beautiful stained glass inside.",
+      14: "A grand Gothic cathedral built from bluestone. Its spires can be seen from afar.",
+      15: "Australia's largest gallery, famous for its water-wall entrance and stained-glass ceiling.",
+      16: "Botanic gardens next to the city with wide lawns and a lake. Perfect for a picnic.",
+      17: "A war memorial with a top balcony that gives you the whole city skyline.",
+      18: "A natural history and culture museum with everything from dinosaur fossils to an indoor forest.",
+      19: "A UNESCO World Heritage building in the Carlton Gardens. The fountain gardens out front are lovely.",
+      20: "Old-world gardens with Captain Cook's Cottage and a conservatory.",
+      21: "Parliament with its grand steps. Free tours run on weekdays.",
+      22: "One of the oldest Chinatowns in the Western world, lined with red gates and great food.",
+      23: "A giant stadium holding 100,000 people. The atmosphere at cricket and AFL games is unreal.",
+      24: "The 88th-floor observation deck of Eureka Tower. The glass cube 'The Edge' is a thrill.",
+      25: "A riverside walk along the Yarra. At night, fire columns light up outside Crown.",
+      26: "A performing arts centre crowned by an Eiffel-like spire. Catch musicals and ballet here.",
+      27: "A rolling park on the banks of the Yarra that hosts plenty of festivals.",
+      28: "A riverside aquarium where you can see penguins and sharks.",
+      29: "The 19th-century gaol where Ned Kelly was held. Spooky night tours available.",
+      30: "A lane named after AC/DC, with rock-and-roll street art and bars.",
+      31: "A narrow lane joining Degraves St, packed with tiny cafés and graffiti.",
+      32: "The town hall with its clock tower, also a venue for the Comedy Festival.",
+      33: "A beach you can reach by tram. Sunsets here are the best.",
+      34: "A pier where you can spot little penguins at dusk.",
+      35: "A 100+ year-old amusement park famous for its giant smiling-face entrance.",
+      36: "Rows of colourful little bathing boxes along the beach.",
+      37: "Fitzroy's hip strip of vintage shops, bars and cafés.",
+      38: "A market loved by locals, known for its scallop dishes and dim sum.",
+      39: "A lake with a roughly 5km loop that doubles as the F1 Grand Prix circuit.",
+      40: "A campus with charming old stone buildings and gardens.",
+      41: "Melbourne's Little Italy, lined with pasta joints and gelato shops.",
+      42: "An indoor market full of quality produce and delis.",
+      43: "The bridge linking Flinders Street Station and Southbank. A great spot for river and city night views.",
+      44: "A quiet park on the city's west side, great for a post-lunch stroll.",
+      45: "A zoo opened in 1862. The elephant and gorilla areas are favourites.",
+      46: "A museum in the old Customs House telling the story of migration to Australia.",
+      47: "A shopping centre with an old shot tower under a glass cone.",
+      48: "A former convent turned arts precinct, with markets and exhibitions.",
+      49: "A red-brick lane lined with restaurants and outdoor tables.",
+      50: "A cosy city library on Flinders Lane, with a café on the ground floor.",
+      51: "An eco-friendly timber library overlooking the harbour.",
+      52: "The University of Melbourne's main library, which sometimes hosts rare book exhibitions.",
+      53: "A bright, tidy neighbourhood library just off Lygon Street.",
+      54: "A tiny standing coffee bar with no chairs.",
+      55: "A specialty roastery inside Queen Victoria Market.",
+      56: "A little café with chairs hanging from the ceiling. There's always a queue.",
+      57: "A Degraves Street institution where you can soak up the laneway vibe.",
+      58: "A café known for French-inspired brunch. Expect a weekend wait.",
+      59: "A spacious roastery café in a converted warehouse.",
+      60: "A popular Collingwood brunch spot famous for its ricotta hotcakes.",
+      61: "A warehouse roastery with a wide range of coffee options.",
+      62: "A café in a high-ceilinged former power station. The space is stunning.",
+      63: "A brunch café known for its beautiful plating.",
+      64: "A Richmond brunch café famous for its blueberry hotcakes.",
+      65: "A North Melbourne café in a converted old auction house.",
+      66: "An Italian espresso bar running since 1954. Retro through and through.",
+      67: "A classic tea room in the Block Arcade, famous for its window display of cakes.",
+      68: "A small roastery on Flinders Lane, perfect for takeaway.",
+      69: "A roastery café in a South Melbourne laneway warehouse.",
+      70: "A laneway café known for its bagels.",
+      71: "A laneway café in a former carpentry workshop.",
+      72: "A cosy coffee bar in a little lane next to Pellegrini's.",
+      73: "A Brunswick roastery with a striking all-black interior.",
+      74: "A rich hot chocolate specialist, for when you want chocolate instead of coffee.",
+      75: "A South Yarra laneway bakery. The doughnuts and bread sell out early.",
+      76: "A plant-based brunch café hidden down a lane.",
+      77: "A popular gelato shop on Lygon Street. The Nutella tap is legendary.",
+      78: "A gelato shop with unusual flavours that change every week.",
+      79: "A huge café packed with cakes and Italian desserts.",
+      80: "A city specialty coffee bar, handy for a break while shopping.",
+      81: "A Collingwood coffee spot locals visit every day.",
+      82: "A brunch café in an old telephone exchange building.",
+      83: "A doughnut van that's been outside the market since 1950. Famous for hot jam doughnuts.",
+      84: "Melbourne's finest Cantonese restaurant, known for Peking duck.",
+      85: "A Spanish tapas bar at the entrance of Hosier Lane.",
+      86: "An Asian fusion restaurant whose signature is the lobster roll.",
+      87: "A classic Italian restaurant running since 1928.",
+      88: "A rich tonkotsu ramen shop. The queue is always long.",
+      89: "A 24-hour ramen shop, perfect late at night.",
+      90: "A tiny dumpling shop inside an arcade, known for its fish dumplings.",
+      91: "A Chinatown dumpling house famous for xiao long bao.",
+      92: "An elegant restaurant and bar in a 1920s building.",
+      93: "A wine bar loved for wood-fired cooking and natural wine.",
+      94: "A stylish all-day dining spot open from breakfast to dinner.",
+      95: "A cosy bar serving Portuguese and Spanish-style tapas.",
+      96: "A modern Indian restaurant tucked down a laneway.",
+      97: "A basement restaurant blending French and Vietnamese cooking.",
+      98: "A neon-lit pan-Asian restaurant, great for groups.",
+      99: "Mexican street food and great margaritas.",
+      100: "A Greek street food spot with plants hanging from the ceiling.",
+      101: "A stylish three-level Japanese and sushi restaurant.",
+      102: "A Thai noodle shop hidden in a car park, famous for its boat noodles.",
+      103: "A neighbourhood burger joint running since 1939.",
+      104: "A warm, old-school Italian restaurant on Lygon Street.",
+      105: "An authentic Neapolitan pizzeria with a mozzarella bar.",
+      106: "Neapolitan pizza from a world pizza championship–winning chef.",
+      107: "A renowned fine-dining restaurant serving tasting menus of Australian produce.",
+      108: "Fine dining with a view on level 55 of the Rialto.",
+      109: "A lively modern Japanese izakaya.",
+      110: "A grill restaurant known for its dry-aged steaks.",
+      111: "A 24-hour souvlaki institution in the Greek precinct.",
+      112: "Generous, cheap dumplings and noodles.",
+      113: "The rooftop bar on Curtin House. There's a rooftop cinema in summer.",
+      114: "A dessert café on La Trobe Street. Great for pretty cakes and a drink.",
+      115: "The famous pho house from Hanoi, known for its rich broth topped with stir-fried beef.",
+      116: "A second-floor matcha house serving stone-milled matcha. The matcha lattes and desserts are popular.",
+      117: "A neighbourhood bakery in North Melbourne. Lovely sourdough and fresh pastries.",
+      118: "A Malaysian restaurant where you can watch roti being made through the window. Expect a queue.",
+      119: "A big Japanese food hall with several vendors. Half the fun is choosing.",
+      120: "A Malaysian kopitiam near Chinatown. Pair a kopi with kaya toast.",
+      121: "A local pho shop in Braybrook. A bit far from the city, but the broth is worth it.",
+      122: "A café tucked inside 80 Collins. Waffles, brunch and even daytime cocktails."
+    };
+
+    const EN_TIP = {
+      1: "Head up to the balconies on levels 4–6 for a perfectly symmetrical view of the dome.",
+      2: "Try the almond croissant with a flat white.",
+      3: "Don't miss the hot jam doughnuts from the American Doughnut Kitchen.",
+      4: "The night view from Princes Bridge at sunset is beautiful.",
+      5: "At peak times, wait for your table at the GoGo Bar downstairs.",
+      6: "Squid ink tagliolini and duck ragu gnocchi are the favourites."
+    };
+
+    const EN_TAGS = {
+      "돔천장": "DomeCeiling", "공부하기좋음": "GoodForStudy", "무료입장": "FreeEntry", "인생샷건짐": "PhotoSpot",
+      "존맛": "SoGood", "아몬드크루아상": "AlmondCroissant", "오픈런": "GoEarly", "도넛": "Doughnuts",
+      "기념품": "Souvenirs", "주말추천": "Weekend", "야경": "NightView", "랜드마크": "Landmark",
+      "만남의장소": "MeetingSpot", "웨이팅있음": "ExpectAQueue", "타이": "Thai", "파스타": "Pasta",
+      "티라미수": "Tiramisu", "예약추천": "BookAhead", "무료": "Free", "그래피티": "Graffiti",
+      "골목": "Laneway", "카페거리": "CafeStreet", "유럽느낌": "EuropeanVibes", "건축": "Architecture",
+      "실내": "Indoor", "역사": "History", "쇼핑": "Shopping", "트램": "Tram", "버스킹": "Busking",
+      "조용함": "Quiet", "미술관": "Gallery", "비오는날": "RainyDay", "피크닉": "Picnic", "산책": "Walk",
+      "전망": "View", "박물관": "Museum", "아이랑": "WithKids", "세계유산": "WorldHeritage",
+      "무료투어": "FreeTour", "먹자골목": "FoodStreet", "야식": "LateNight", "만두": "Dumplings",
+      "스포츠": "Sports", "AFL": "AFL", "투어": "Tour", "데이트": "Date", "강변": "Riverside",
+      "공연": "Shows", "뮤지컬": "Musicals", "축제": "Festivals", "이색체험": "Unique", "음악": "Music",
+      "바다": "Seaside", "노을": "Sunset", "트램여행": "TramTrip", "펭귄": "Penguins",
+      "놀이공원": "ThemePark", "레트로": "Retro", "알록달록": "Colourful", "힙한거리": "HipStreet",
+      "빈티지": "Vintage", "바": "Bar", "시장": "Market", "먹방": "Foodie", "러닝": "Running",
+      "호수": "Lake", "캠퍼스": "Campus", "이탈리안": "Italian", "젤라또": "Gelato", "델리": "Deli",
+      "동물원": "Zoo", "예술": "Art", "야외석": "OutdoorSeating", "저녁": "Dinner",
+      "무료와이파이": "FreeWiFi", "뷰맛집": "GreatView", "스탠딩바": "StandingBar",
+      "커피맛집": "GreatCoffee", "시장구경": "MarketBrowsing", "인테리어": "Interior",
+      "브런치": "Brunch", "로스터리": "Roastery", "핫케이크": "Hotcakes", "플레이팅": "Plating",
+      "인스타맛집": "Instagrammable", "노포": "OldSchool", "에스프레소": "Espresso",
+      "디저트": "Dessert", "케이크": "Cake", "테이크아웃": "Takeaway", "베이글": "Bagels",
+      "아담함": "Cosy", "핫초코": "HotChocolate", "겨울추천": "Winter", "베이커리": "Bakery",
+      "비건": "Vegan", "숨은맛집": "HiddenGem", "로컬": "Local", "파인다이닝": "FineDining",
+      "중식": "Chinese", "기념일": "Anniversary", "타파스": "Tapas", "와인": "Wine",
+      "아시안퓨전": "AsianFusion", "랍스터롤": "LobsterRoll", "라멘": "Ramen", "혼밥": "Solo",
+      "24시간": "24Hours", "가성비": "GoodValue", "샤오롱바오": "XiaoLongBao", "칵테일": "Cocktails",
+      "와인바": "WineBar", "내추럴와인": "NaturalWine", "올데이다이닝": "AllDayDining",
+      "인도요리": "Indian", "단체": "Groups", "멕시칸": "Mexican", "타코": "Tacos",
+      "그리스요리": "Greek", "수블라키": "Souvlaki", "일식": "Japanese", "스시": "Sushi",
+      "태국음식": "ThaiFood", "버거": "Burgers", "피자": "Pizza", "예약필수": "BookingEssential",
+      "이자카야": "Izakaya", "스테이크": "Steak", "루프탑": "Rooftop", "카페": "Cafe",
+      "쌀국수": "Pho", "하노이": "Hanoi", "해장": "Comfort", "말차": "Matcha", "말차라떼": "MatchaLatte",
+      "빵집": "Bakery", "사워도우": "Sourdough", "페이스트리": "Pastries", "로티": "Roti",
+      "말레이시안": "Malaysian", "웨이팅": "Queue", "푸드홀": "FoodHall", "카야토스트": "KayaToast",
+      "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles"
+    };
+
+    const EN_COMMENTS = {
+      1: [{ author: "MelbWalker", text: "Reading under the dome on a rainy day, you lose track of time.", date: "2026.11.12" }],
+      2: [{ author: "CroissantLover", text: "Went around 8:30am and got a fresh almond croissant straight away!", date: "2026.11.20" }],
+      4: [{ author: "TramTraveller", text: "Great for photos as you pass by on the free 35 City Circle tram.", date: "2026.11.25" }]
+    };
+
+    const descFor = p => (lang === "en" && EN_DESC[p.id]) || p.desc;
+    const tipFor = p => (lang === "en" && EN_TIP[p.id]) || p.tip;
+    const tagLabel = tag => (lang === "en" && EN_TAGS[tag]) || tag;
+
+    // 기본 후기는 언어에 맞춰 보여줘요
+    function commentFor(placeId, c) {
+      if (lang !== "en") return c;
+      const i = (DEFAULT_COMMENTS[placeId] || []).findIndex(d => d.text === c.text && d.author === c.author);
+      return i !== -1 && EN_COMMENTS[placeId]?.[i] ? EN_COMMENTS[placeId][i] : c;
+    }
+
+    function applyStaticI18n() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => (el.textContent = t(el.dataset.i18n)));
+      document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
+      document.querySelectorAll("[data-i18n-title]").forEach(el => (el.title = t(el.dataset.i18nTitle)));
+      document.querySelectorAll("#langToggle button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+    }
+
     const CATEGORIES = {
       food: { label: "Eats", ko: "맛집", color: "#C9573C", art: "tomato" },
       cafe: { label: "Cafes", ko: "카페", color: "#B07A3C", art: "coffee" },
@@ -2138,10 +2432,10 @@
       if (!q) return list;
       if (q.startsWith("#")) {
         const tagQ = q.slice(1);
-        return list.filter(p => (p.tags || []).some(t => t.toLowerCase().includes(tagQ)));
+        return list.filter(p => (p.tags || []).some(tg => [tg, EN_TAGS[tg] || ""].some(s => s.toLowerCase().includes(tagQ))));
       }
       return list.filter(p =>
-        [p.name, p.engName, p.address, p.desc, ...(p.tags || [])].join(" ").toLowerCase().includes(q)
+        [p.name, p.engName, p.address, p.desc, EN_DESC[p.id], ...(p.tags || []), ...(p.tags || []).map(tg => EN_TAGS[tg])].join(" ").toLowerCase().includes(q)
       );
     }
 
@@ -2184,10 +2478,10 @@
 
       const q = state.query.trim();
       filterNote.classList.toggle("show", !!q);
-      document.getElementById("filterNoteText").textContent = q ? `"${q}" ${all.length}곳` : "";
+      document.getElementById("filterNoteText").textContent = q ? `"${q}" ${t("results", all.length)}` : "";
 
       if (!pagePlaces.length) {
-        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? "아직 저장한 곳이 없어요." : "찾는 장소가 없어요."}</div>`;
+        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : t("emptySearch")}</div>`;
       } else {
         const stickers = pagePlaces.map((place, i) => {
           const [x, y, size] = SLOTS[i];
@@ -2536,18 +2830,18 @@
       drawerBody.innerHTML = `
         <span class="cat-tag">${cat.label}</span>
         <h2 class="place-title">${escapeHtml(displayName(place))}</h2>
-        ${place.engName ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
+        ${place.engName && lang === "ko" ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}
 
-        <p class="place-desc">${escapeHtml(place.desc)}</p>
-        ${place.tip ? `<div class="place-tip"><strong>팁</strong> · ${escapeHtml(place.tip)}</div>` : ""}
+        <p class="place-desc">${escapeHtml(descFor(place))}</p>
+        ${tipFor(place) ? `<div class="place-tip"><strong>${t("tip")}</strong> · ${escapeHtml(tipFor(place))}</div>` : ""}
 
-        ${(place.tags || []).length ? `<div class="tag-list">${place.tags.map(t => `<button class="tag-bubble" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}</div>` : ""}
+        ${(place.tags || []).length ? `<div class="tag-list">${place.tags.map(tg => `<button class="tag-bubble" data-tag="${escapeHtml(tagLabel(tg))}">#${escapeHtml(tagLabel(tg))}</button>`).join("")}</div>` : ""}
 
         <div class="actions-grid">
           <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? "♥ Saved" : "♡ Save"}</button>
-          <button class="btn ${inCourse ? "on" : ""}" id="drawerCourseBtn">${inCourse ? `코스 ${courseOrder + 1}번 · 빼기` : "코스에 담기"}</button>
-          <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">구글 지도로 길찾기</a>
+          <button class="btn ${inCourse ? "on" : ""}" id="drawerCourseBtn">${inCourse ? t("inCourse", courseOrder + 1) : t("addCourse")}</button>
+          <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">${t("directions")}</a>
         </div>
 
         <section class="comments-section">
@@ -2555,20 +2849,20 @@
           <div class="comment-list">
             ${
               comments.length
-                ? comments.map(c => `
+                ? comments.map(c0 => commentFor(place.id, c0)).map(c => `
                   <div class="comment-item">
                     <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}</span></div>
                     <div>${escapeHtml(c.text)}</div>
                   </div>`).join("")
-                : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">아직 후기가 없어요. 첫 추천을 남겨주세요.</div>`
+                : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">${t("noReviews")}</div>`
             }
           </div>
           <form class="comment-form" id="commentForm">
             <div class="comment-form-row">
-              <input class="input" id="commentAuthor" type="text" placeholder="닉네임" style="max-width:100px;" required />
-              <input class="input" id="commentText" type="text" placeholder="추천이나 후기 한 줄" required />
+              <input class="input" id="commentAuthor" type="text" placeholder="${t("nickname")}" style="max-width:100px;" required />
+              <input class="input" id="commentText" type="text" placeholder="${t("reviewPh")}" required />
             </div>
-            <button type="submit" class="btn">남기기</button>
+            <button type="submit" class="btn">${t("post")}</button>
           </form>
         </section>
       `;
@@ -2595,10 +2889,10 @@
     function toggleBookmark(placeId) {
       if (state.bookmarks.has(placeId)) {
         state.bookmarks.delete(placeId);
-        showToast("Saved 에서 뺐어요");
+        showToast(t("tUnsaved"));
       } else {
         state.bookmarks.add(placeId);
-        showToast("Saved 에 담았어요");
+        showToast(t("tSaved"));
       }
       saveBookmarks();
       renderMarkers();
@@ -2611,7 +2905,7 @@
       const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       (state.comments[placeId] ||= []).unshift({ author, text, date });
       saveComments();
-      showToast("후기를 남겼어요");
+      showToast(t("tReview"));
       refreshDrawer();
     }
 
@@ -2630,15 +2924,10 @@
     }
 
     function searchByTag(tag) {
-      searchWrap.classList.add("open");
       setQuery(`#${tag}`);
     }
 
-    document.getElementById("searchToggle").addEventListener("click", () => {
-      const open = searchWrap.classList.toggle("open");
-      if (open) searchInput.focus();
-      else if (state.query) setQuery("");
-    });
+    document.getElementById("searchToggle").addEventListener("click", () => searchInput.focus());
 
     searchInput.addEventListener("input", () => setQuery(searchInput.value));
     document.getElementById("clearSearchBtn").addEventListener("click", () => setQuery(""));
@@ -2663,10 +2952,10 @@
       const idx = state.course.indexOf(placeId);
       if (idx === -1) {
         state.course.push(placeId);
-        showToast("코스에 담았어요");
+        showToast(t("tCourseAdd"));
       } else {
         state.course.splice(idx, 1);
-        showToast("코스에서 뺐어요");
+        showToast(t("tCourseRemove"));
       }
       afterCourseChange();
     }
@@ -2682,12 +2971,12 @@
       courseCountBadge.textContent = state.course.length;
 
       if (!state.course.length) {
-        courseStatsEl.textContent = "장소를 골라 코스에 담아보세요";
-        courseListEl.innerHTML = `<div class="course-empty">스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.</div>`;
+        courseStatsEl.textContent = t("courseHint");
+        courseListEl.innerHTML = `<div class="course-empty">${t("courseEmpty")}</div>`;
         return;
       }
 
-      courseStatsEl.textContent = `${state.course.length}곳 · 직선 거리 약 ${calcCourseDistanceKm().toFixed(2)} km`;
+      courseStatsEl.textContent = t("courseStats", state.course.length, calcCourseDistanceKm().toFixed(2));
       courseListEl.innerHTML = state.course.map((id, idx) => {
         const place = placeById(id);
         if (!place) return "";
@@ -2697,12 +2986,12 @@
             <div class="course-num">${idx + 1}</div>
             <div class="course-item-info">
               <div class="course-item-name">${escapeHtml(displayName(place))}</div>
-              <div class="course-item-cat">${cat.ko}</div>
+              <div class="course-item-cat">${lang === "ko" ? cat.ko : cat.label}</div>
             </div>
             <div class="course-item-controls">
-              <button class="mini-btn" data-move="${idx},-1" title="위로">▲</button>
-              <button class="mini-btn" data-move="${idx},1" title="아래로">▼</button>
-              <button class="mini-btn" data-remove="${place.id}" title="빼기">✕</button>
+              <button class="mini-btn" data-move="${idx},-1" title="${t("up")}">▲</button>
+              <button class="mini-btn" data-move="${idx},1" title="${t("down")}">▼</button>
+              <button class="mini-btn" data-remove="${place.id}" title="${t("remove")}">✕</button>
             </div>
           </div>`;
       }).join("");
@@ -2726,12 +3015,12 @@
     }
 
     function shareCourseUrl() {
-      if (!state.course.length) return showToast("먼저 코스에 장소를 담아주세요");
+      if (!state.course.length) return showToast(t("tCourseFirst"));
       const url = `${window.location.origin}${window.location.pathname}?course=${state.course.join(",")}`;
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast("코스 링크를 복사했어요")).catch(() => window.prompt("코스 링크를 복사해 주세요:", url));
+        navigator.clipboard.writeText(url).then(() => showToast(t("tCopied"))).catch(() => window.prompt(t("copyPrompt"), url));
       } else {
-        window.prompt("코스 링크를 복사해 주세요:", url);
+        window.prompt(t("copyPrompt"), url);
       }
     }
 
@@ -2792,7 +3081,7 @@
       const query = nameInput.value.trim();
       if (!query) return nameInput.focus();
       searchBtn.classList.add("loading");
-      resultsEl.innerHTML = `<div class="search-msg">찾는 중…</div>`;
+      resultsEl.innerHTML = `<div class="search-msg">${t("searching")}</div>`;
       clearFoundPlace(false);
 
       let results = [];
@@ -2812,7 +3101,7 @@
       manualEl.classList.remove("show");
       resultsEl.innerHTML = results
         .map((r, i) => `<button type="button" class="search-result" data-i="${i}"><strong>${escapeHtml(r.name)}</strong><span>${escapeHtml(r.address)}</span></button>`)
-        .join("") + `<button type="button" class="search-result" data-none="1"><span>여기 없어요 · 직접 위치 지정</span></button>`;
+        .join("") + `<button type="button" class="search-result" data-none="1"><span>${t("notHere")}</span></button>`;
 
       resultsEl.querySelectorAll(".search-result").forEach(btn => {
         btn.onclick = () => {
@@ -2879,7 +3168,7 @@
       draftTags.forEach((tag, i) => {
         const span = document.createElement("span");
         span.className = `tag-bubble ${tag === popTag ? "tag-pop" : ""}`;
-        span.innerHTML = `#${escapeHtml(tag)}<button type="button" class="tag-x" aria-label="삭제">✕</button>`;
+        span.innerHTML = `#${escapeHtml(tag)}<button type="button" class="tag-x" aria-label="${t("del")}">✕</button>`;
         span.querySelector(".tag-x").onclick = () => {
           draftTags.splice(i, 1);
           renderDraftTags();
@@ -2887,7 +3176,7 @@
         };
         tagInputEl.insertBefore(span, tagEntry);
       });
-      tagEntry.placeholder = draftTags.length ? "" : "인스타맛집, 존맛, 뷰맛집";
+      tagEntry.placeholder = draftTags.length ? "" : t("tagPh");
     }
 
     tagEntry.addEventListener("input", () => {
@@ -2947,7 +3236,7 @@
         lngInput.value = e.lngLat.lng.toFixed(6);
         stopMapPickMode();
         openAddModal();
-        showToast("위치를 찍었어요");
+        showToast(t("tPinned"));
       });
     }
 
@@ -2970,9 +3259,9 @@
       const lng = parseFloat(lngInput.value);
       const desc = document.getElementById("newPlaceDesc").value.trim();
 
-      if (!name || !desc) return showToast("이름과 한 줄 소개를 적어주세요");
+      if (!name || !desc) return showToast(t("tNeedNameDesc"));
       if (Number.isNaN(lat) || Number.isNaN(lng)) {
-        showToast("돋보기를 눌러 위치를 먼저 찾아주세요");
+        showToast(t("tNeedLocation"));
         if (!manualEl.classList.contains("show") && !resultsEl.children.length) runPlaceSearch();
         return;
       }
@@ -2995,7 +3284,7 @@
       document.querySelectorAll("#filterBar .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
       setQuery("");
       selectPlace(newPlace.id, { fromMap: true });
-      showToast("새 장소를 등록했어요");
+      showToast(t("tAdded"));
     });
 
     // =========================================================================
@@ -3042,7 +3331,7 @@
       if (!state.course.length) return;
       state.course = [];
       afterCourseChange();
-      showToast("코스를 비웠어요");
+      showToast(t("tCleared"));
     });
 
     document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
@@ -3056,7 +3345,7 @@
 
     document.addEventListener("keydown", e => {
       if (e.target.matches("input, textarea")) {
-        if (e.key === "Escape" && e.target === searchInput) { setQuery(""); searchWrap.classList.remove("open"); }
+        if (e.key === "Escape" && e.target === searchInput) { setQuery(""); searchInput.blur(); }
         if (e.key !== "Escape") return;
       }
       if (e.key === "ArrowLeft" && !addPlaceModal.classList.contains("open")) goToPage(state.page - 1);
@@ -3067,6 +3356,20 @@
       else if (state.selectedPlaceId) deselectPlace();
     });
 
+    document.getElementById("langToggle").addEventListener("click", e => {
+      const btn = e.target.closest("[data-lang]");
+      if (!btn || btn.dataset.lang === lang) return;
+      lang = btn.dataset.lang;
+      localStorage.setItem(LANG_KEY, lang);
+      applyStaticI18n();
+      renderDraftTags();
+      renderSheet();
+      renderCourseUI();
+      refreshDrawer();
+    });
+
+    applyStaticI18n();
+    renderDraftTags();
     loadState();
     renderSheet();
     renderMarkers();
@@ -3086,7 +3389,7 @@
       } else if (pts.length === 1) {
         map.jumpTo({ center: [pts[0].lng, pts[0].lat], zoom: 16 });
       }
-      showToast("공유받은 코스를 불러왔어요");
+      showToast(t("tShared"));
     }
   </script>
 </body>

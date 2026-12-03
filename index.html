@@ -2537,7 +2537,8 @@
       "말레이시안": "Malaysian", "웨이팅": "Queue", "푸드홀": "FoodHall", "카야토스트": "KayaToast",
       "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles",
       "드라이브": "RoadTrip", "당일치기": "DayTrip", "공원": "Park", "기차": "Train", "온천": "HotSprings",
-      "힐링": "Relax", "핑크호수": "PinkLake", "방탈출": "EscapeRoom"
+      "힐링": "Relax", "핑크호수": "PinkLake", "방탈출": "EscapeRoom",
+      "새로생김": "New", "책교환": "BookSwap", "쇼핑하다가": "WhileShopping", "잔디": "Lawn", "쉬어가기": "TakeABreak", "클래식": "Classic"
     };
 
     const EN_COMMENTS = {
@@ -2548,7 +2549,68 @@
 
     const descFor = p => (lang === "en" && EN_DESC[p.id]) || p.desc;
     const tipFor = p => (lang === "en" && EN_TIP[p.id]) || p.tip;
-    const tagLabel = tag => (lang === "en" && EN_TAGS[tag]) || tag;
+    // 같은 뜻 태그는 하나로 묶어요 (#카공 = #공부하기좋음 = #study). 검색할 때 서로 같이 걸려요.
+    const TAG_ALIASES = {
+      "카공": "공부하기좋음", "공부": "공부하기좋음", "공부하기좋은": "공부하기좋음", "공부하기": "공부하기좋음", "카페공부": "공부하기좋음",
+      "공부카페": "공부하기좋음", "스터디": "공부하기좋음", "스터디카페": "공부하기좋음", "작업하기좋음": "공부하기좋음", "노트북": "공부하기좋음",
+      "와이파이": "무료와이파이", "와파": "무료와이파이", "wifi": "무료와이파이",
+      "뷰": "뷰맛집", "경치": "뷰맛집", "풍경": "뷰맛집", "뷰좋음": "뷰맛집",
+      "인생샷": "인생샷건짐", "사진맛집": "인생샷건짐", "포토스팟": "인생샷건짐", "사진찍기좋음": "인생샷건짐", "포토존": "인생샷건짐",
+      "맛집": "존맛", "jmt": "존맛", "존맛탱": "존맛", "핵맛": "존맛", "꿀맛": "존맛", "delicious": "존맛", "yum": "존맛",
+      "웨이팅": "웨이팅있음", "줄서는집": "웨이팅있음", "대기": "웨이팅있음", "queue": "웨이팅있음",
+      "조용한": "조용함", "조용": "조용함",
+      "데이트코스": "데이트", "데이트하기좋음": "데이트", "데이트추천": "데이트",
+      "야경맛집": "야경", "밤": "야경",
+      "커피": "커피맛집", "coffee": "커피맛집", "가성비좋음": "가성비", "저렴": "가성비", "cheap": "가성비",
+      "브런치맛집": "브런치", "디저트맛집": "디저트", "빵": "베이커리", "빵집": "베이커리", "bread": "베이커리",
+      "혼자": "혼밥", "혼자서": "혼밥", "아이와": "아이랑", "키즈": "아이랑", "가족": "아이랑", "kids": "아이랑",
+      "비오는날추천": "비오는날", "공짜": "무료", "free": "무료", "그래피티골목": "그래피티", "벽화": "그래피티",
+      "노을맛집": "노을", "일몰": "노을", "산책로": "산책", "걷기좋음": "산책", "미술": "예술", "전시": "미술관"
+    };
+    const EN_TO_KO = Object.fromEntries(Object.entries(EN_TAGS).map(([ko, en]) => [en.toLowerCase(), ko]));
+    const canonTag = raw => {
+      const tag = String(raw || "").replace(/^#+/, "").replace(/\s+/g, "");
+      const low = tag.toLowerCase();
+      return TAG_ALIASES[tag] || TAG_ALIASES[low] || (EN_TAGS[tag] ? tag : EN_TO_KO[low]) || tag;
+    };
+
+    // 사전에 없는 한글 태그는 영어 모드일 때 자동 번역해서 보여줘요 (무료 번역 MyMemory, 결과는 브라우저에 저장)
+    const TAG_TR_KEY = "melb_tag_tr_v1";
+    const tagTrans = (() => { try { return JSON.parse(localStorage.getItem(TAG_TR_KEY)) || {}; } catch (e) { return {}; } })();
+    const pendingTagTr = new Set();
+    let tagRefreshTimer = null;
+    const toPascal = str => String(str).replace(/[^A-Za-z0-9 ]+/g, " ").trim().split(/\s+/)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join("").slice(0, 24);
+    function requestTagTranslation(tag) {
+      if (pendingTagTr.has(tag) || pendingTagTr.size > 40) return;
+      pendingTagTr.add(tag);
+      fetch(`https://api.mymemory.translated.net/get?${new URLSearchParams({ q: tag, langpair: "ko|en" })}`)
+        .then(r => r.json())
+        .then(d => {
+          const tx = toPascal(d?.responseData?.translatedText || "");
+          if (!tx || /[ㄱ-ㅎ가-힣]/.test(d.responseData.translatedText) || Number(d.responseStatus) !== 200) return;
+          tagTrans[tag] = tx;
+          localStorage.setItem(TAG_TR_KEY, JSON.stringify(tagTrans));
+          clearTimeout(tagRefreshTimer);
+          tagRefreshTimer = setTimeout(() => { if (typeof refreshDrawer === "function") refreshDrawer(); if (typeof renderDraftTags === "function") renderDraftTags(); }, 250);
+        })
+        .catch(() => {});
+    }
+    const tagLabel = tag => {
+      if (lang !== "en") return tag;
+      const c = canonTag(tag);
+      if (EN_TAGS[c]) return EN_TAGS[c];
+      if (tagTrans[tag]) return tagTrans[tag];
+      if (/[ㄱ-ㅎ가-힣]/.test(tag)) requestTagTranslation(tag);
+      return tag;
+    };
+    // 태그 검색: 같은 뜻 태그끼리, 영어/한글/번역 이름 모두 맞춰봐요
+    const tagMatches = (tag, q) => {
+      const cq = canonTag(q), ct = canonTag(tag);
+      if (cq === ct) return true;
+      const ql = q.toLowerCase();
+      return [tag, ct, EN_TAGS[ct] || "", tagTrans[tag] || ""].some(s => s.toLowerCase().includes(ql));
+    };
 
     // 기본 후기는 언어에 맞춰 보여줘요
     function commentFor(placeId, c) {
@@ -3187,7 +3249,7 @@
       if (!q) return list;
       if (q.startsWith("#")) {
         const tagQ = q.slice(1);
-        return list.filter(p => (p.tags || []).some(tg => [tg, EN_TAGS[tg] || ""].some(s => s.toLowerCase().includes(tagQ))));
+        return list.filter(p => (p.tags || []).some(tg => tagMatches(tg, tagQ)));
       }
       return list.filter(p =>
         [p.name, p.engName, p.address, p.desc, EN_DESC[p.id], ...(p.tags || []), ...(p.tags || []).map(tg => EN_TAGS[tg])].join(" ").toLowerCase().includes(q)

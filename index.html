@@ -222,9 +222,9 @@
     .sort-pill { position: absolute; left: 132px; bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px; border: 0; border-radius: 999px; background: var(--bg); color: var(--brown); font-size: 12px; cursor: pointer; }
     .sort-pill svg { width: 13px; height: 13px; flex: none; }
     .sort-pill select { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; outline: none; }
-    .sort-pill.on { background: var(--soft); }
-    .sort-pill:not(.on) { opacity: .5; }
-    .sort-pill:not(.on):hover, .sort-pill:focus-within { opacity: 1; }
+    /* 정렬을 바꿔도 기본순과 같은 연한 모습 그대로 */
+    .sort-pill { opacity: .5; }
+    @media (hover: hover) { .sort-pill:hover { opacity: 1; } }
     .footer-right .sort-pill { position: static; height: 32px; padding: 0 12px; font-size: 13px; gap: 4px; }
     .app:has(.sheet-pane.gallery-mode) .footer-right .sort-pill, .app:has(.main.gb-mode) .footer-right .sort-pill { visibility: hidden; }
     .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
@@ -751,6 +751,8 @@
     .photo-attach:hover { border-color: var(--brown); }
     .add-photo-row { display: flex; gap: 8px; align-items: stretch; }
     .add-photo-btn { width: 58px; height: 58px; }
+    .add-photo-btn:not(:has(img)) { background: transparent; border: 1px dashed var(--line); color: #B79A88; }
+    .add-photo-btn:not(:has(img)):hover { border-color: var(--brown); color: var(--brown); }
     .add-photo-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
     .add-photo-who[hidden] { display: none; }
     .add-photo-who .input { padding: 6px 10px; font-size: 13px; min-width: 0; }

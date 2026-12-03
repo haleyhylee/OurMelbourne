@@ -749,6 +749,11 @@
     .comment-photo { display: block; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; margin-top: 6px; }
     .photo-attach { flex-shrink: 0; width: 40px; border: 1px solid var(--line); border-radius: 10px; background: #FFFFFF; color: var(--brown); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; overflow: hidden; }
     .photo-attach:hover { border-color: var(--brown); }
+    .add-photo-row { display: flex; gap: 8px; align-items: stretch; }
+    .add-photo-btn { width: 58px; height: 58px; }
+    .add-photo-who { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .add-photo-who[hidden] { display: none; }
+    .add-photo-who .input { padding: 6px 10px; font-size: 13px; min-width: 0; }
     .photo-attach img { width: 100%; height: 100%; object-fit: cover; }
 
     /* 드로어 오른쪽: 사람들이 남긴 후기·사진 카드 (최근 4개) */
@@ -1047,6 +1052,10 @@
     }
 
     .tag-input:focus-within { border-color: var(--brown); }
+    .tag-suggest { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; max-height: 55px; overflow: hidden; }
+    .tag-suggest:empty { display: none; }
+    .tag-chip { border: 1px dashed var(--line); background: none; color: var(--ink-sub); border-radius: 999px; padding: 3px 9px; font-size: 12px; cursor: pointer; font-family: inherit; }
+    .tag-chip:hover { border-color: var(--brown); color: var(--brown); }
     /* 카테고리 선택: 기본 화살표 대신 안쪽으로 들어온 선 화살표 */
     select.input { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.2L6 7.8l3.5-3.6' stroke='%23652D17' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1524,6 +1533,18 @@
           <label class="form-label" for="tagEntry"><span data-i18n="fTags">Tags</span> <span class="form-hint" data-i18n="fTagsHint">one at a time, with a comma or Enter</span></label>
           <div class="tag-input" id="tagInput">
             <input id="tagEntry" type="text" />
+          </div>
+          <div class="tag-suggest" id="tagSuggest"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="addPhotoInput"><span data-i18n="fPhoto">Photo</span> <span class="form-hint" data-i18n="fPhotoHint">optional · also posted as a review</span></label>
+          <div class="add-photo-row">
+            <button type="button" class="photo-attach add-photo-btn" id="addPhotoBtn" data-i18n-title="addPhoto" title="Add a photo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+            <input type="file" id="addPhotoInput" accept="image/*" hidden />
+            <div class="add-photo-who" id="addPhotoWho" hidden>
+              <input class="input" id="addPhotoAuthor" type="text" maxlength="30" data-i18n-ph="nickOpt" placeholder="Nickname" />
+              <input class="input" id="addPhotoPw" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" />
+            </div>
           </div>
         </div>
 
@@ -2811,7 +2832,7 @@
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
         pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Paste the address or a Google Maps link", addrFound: "Found from the address", tAddrNotFound: "Couldn't find that address. Please drop a pin on the map", tShortLink: "That link can't be read. Please paste the address instead",
-        fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fTagsHint: "one at a time, with a comma or Enter",
+        fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fPhoto: "Photo", fPhotoHint: "optional · also posted as a review", fTagsHint: "one at a time, with a comma or Enter",
         tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
@@ -2839,7 +2860,7 @@
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
         pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "주소나 구글 지도 링크를 붙여 넣어도 돼요", addrFound: "주소로 위치를 찾았어요", tAddrNotFound: "주소로 위치를 못 찾았어요. 지도에 핀을 찍어 주세요", tShortLink: "이 링크로는 위치를 못 읽어요. 주소를 복사해서 넣어 주세요",
-        fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fTagsHint: "쉼표(,)나 엔터로 하나씩",
+        fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fPhoto: "사진", fPhotoHint: "선택 · 후기에도 같이 올라가요", fTagsHint: "쉼표(,)나 엔터로 하나씩",
         tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
@@ -5715,12 +5736,53 @@
     async function searchOsm(query) {
       const params = new URLSearchParams({
         q: query, format: "jsonv2", limit: "5", countrycodes: "au",
-        viewbox: "144.55,-37.55,145.35,-38.05", bounded: "1", "accept-language": "en"
+        viewbox: "143.8,-37.45,145.75,-38.75", bounded: "1", "accept-language": "en"
       });
       const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
       if (!res.ok) throw new Error(`OSM ${res.status}`);
       const data = await res.json();
       return data.map(r => ({ name: r.name || r.display_name.split(",")[0], address: r.display_name, lat: Number(r.lat), lng: Number(r.lon) }));
+    }
+
+    // 무료 검색: Photon(가게 이름에 강해요) + Nominatim 을 같이 보고, 둘 다 없으면 OSM 이름으로 한 번 더
+    async function searchPhoton(query) {
+      const params = new URLSearchParams({ q: query, lat: "-37.8136", lon: "144.9631", limit: "8", bbox: "143.8,-38.75,145.75,-37.45" });
+      const res = await fetch(`https://photon.komoot.io/api/?${params}`);
+      if (!res.ok) throw new Error(`Photon ${res.status}`);
+      const data = await res.json();
+      return (data.features || []).map(f => {
+        const p = f.properties || {}, [lng, lat] = f.geometry?.coordinates || [];
+        const street = [p.housenumber, p.street].filter(Boolean).join(" ");
+        const address = [street, p.district || p.locality, p.city, p.postcode].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
+        return { name: p.name || street || query, address, lat: Number(lat), lng: Number(lng) };
+      }).filter(r => !Number.isNaN(r.lat) && inMelbourne(r.lat, r.lng));
+    }
+    async function searchOverpassName(query) {
+      const words = query.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter(Boolean);
+      if (!words.length) return [];
+      const q = `[out:json][timeout:15];nwr["name"~"${words.join(".*")}",i](-38.75,143.8,-37.45,145.75);out center 6;`;
+      for (const host of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+        try {
+          const res = await fetch(host, { method: "POST", body: new URLSearchParams({ data: q }) });
+          if (!res.ok) continue;
+          const data = await res.json();
+          return (data.elements || []).map(el => {
+            const tg = el.tags || {}, lat = el.lat ?? el.center?.lat, lng = el.lon ?? el.center?.lon;
+            const address = [[tg["addr:housenumber"], tg["addr:street"]].filter(Boolean).join(" "), tg["addr:suburb"] || tg["addr:city"], tg["addr:postcode"]].filter(Boolean).join(", ");
+            return { name: tg.name, address, lat: Number(lat), lng: Number(lng) };
+          }).filter(r => r.name && !Number.isNaN(r.lat));
+        } catch (err) { /* 다음 서버로 */ }
+      }
+      return [];
+    }
+    async function searchFree(query) {
+      const [ph, osm] = await Promise.allSettled([searchPhoton(query), searchOsm(query)]);
+      let list = [...(ph.value || []), ...(osm.value || [])];
+      if (!list.length) list = await searchOverpassName(query).catch(() => []);
+      // 같은 곳(이름 같고 100m 안)은 하나만
+      const out = [];
+      for (const r of list) if (!out.some(o => normName(o.name) === normName(r.name) && distanceKm(o.lat, o.lng, r.lat, r.lng) < 0.1)) out.push(r);
+      return out.slice(0, 6);
     }
 
     async function runPlaceSearch() {
@@ -5732,7 +5794,7 @@
 
       let results = [];
       try {
-        results = GOOGLE_MAPS_API_KEY ? await searchGoogle(query) : await searchOsm(query);
+        results = GOOGLE_MAPS_API_KEY ? await searchGoogle(query) : await searchFree(query);
       } catch (err) {
         console.warn("장소 검색 실패", err);
       }
@@ -5911,6 +5973,7 @@
         tagInputEl.insertBefore(span, tagEntry);
       });
       tagEntry.placeholder = draftTags.length ? "" : t("tagPh");
+      if (typeof renderTagSuggest === "function") renderTagSuggest();
     }
 
     tagEntry.addEventListener("input", () => {
@@ -5943,7 +6006,63 @@
 
     tagInputEl.addEventListener("click", e => { if (e.target === tagInputEl) tagEntry.focus(); });
 
+    // 이미 있는 태그를 눌러서 넣기: 비어 있으면 많이 쓰는 태그, 치는 중이면 맞는 태그
+    const tagSuggestEl = document.getElementById("tagSuggest");
+    function renderTagSuggest() {
+      const counts = {};
+      state.places.forEach(p => (p.tags || []).forEach(tg => (counts[tg] = (counts[tg] || 0) + 1)));
+      const q = normalizeTag(tagEntry.value).toLowerCase();
+      const taken = new Set(draftTags.map(tagLabel));
+      let list = Object.keys(counts).filter(tg => !draftTags.includes(tg) && !taken.has(tagLabel(tg)));
+      if (q) list = list.filter(tg => tg.toLowerCase().includes(q) || tagLabel(tg).toLowerCase().includes(q));
+      list.sort((a, b) => (q ? (tagLabel(b).toLowerCase().startsWith(q) - tagLabel(a).toLowerCase().startsWith(q)) : 0) || counts[b] - counts[a]);
+      const seen = new Set();
+      list = list.filter(tg => !seen.has(tagLabel(tg)) && seen.add(tagLabel(tg))).slice(0, q ? 10 : 12);
+      tagSuggestEl.innerHTML = list.map(tg => `<button type="button" class="tag-chip" data-tag="${escapeHtml(tg)}">#${escapeHtml(tagLabel(tg))}</button>`).join("");
+    }
+    // 누를 때 입력칸 포커스가 안 빠지게 (빠지면 치던 글자가 태그로 들어가 버려요)
+    tagSuggestEl.addEventListener("pointerdown", e => { if (e.target.closest(".tag-chip")) e.preventDefault(); });
+    tagSuggestEl.addEventListener("click", e => {
+      const b = e.target.closest(".tag-chip");
+      if (!b) return;
+      tagEntry.value = "";
+      addDraftTag(b.dataset.tag);
+      renderTagSuggest();
+    });
+    tagEntry.addEventListener("input", renderTagSuggest);
+
+    // ---- 장소 추가: 사진 (후기로도 같이 올라가요) ----
+    const addPhotoBtn = document.getElementById("addPhotoBtn"), addPhotoInput = document.getElementById("addPhotoInput"), addPhotoWho = document.getElementById("addPhotoWho");
+    const addCameraIcon = addPhotoBtn.innerHTML;
+    let addPhoto = null, addPhotoTaken = null;
+    function clearAddPhoto() {
+      addPhoto = addPhotoTaken = null;
+      addPhotoBtn.innerHTML = addCameraIcon;
+      addPhotoWho.hidden = true;
+    }
+    addPhotoBtn.addEventListener("click", () => (addPhoto ? clearAddPhoto() : addPhotoInput.click()));
+    addPhotoInput.addEventListener("change", async () => {
+      const file = addPhotoInput.files[0];
+      addPhotoInput.value = "";
+      if (!file) return;
+      clearAddPhoto();
+      addPhotoTaken = await readTakenDate(file).catch(() => null);
+      addPhotoBtn.classList.add("checking");
+      addPhotoBtn.textContent = "…";
+      let shrunk = null;
+      try { shrunk = await shrinkImage(file); } catch (err) { console.warn("사진을 열지 못했어요", err); }
+      if (!shrunk) { addPhotoBtn.classList.remove("checking"); addPhotoBtn.innerHTML = addCameraIcon; return showToast(t("tPhotoFormat")); }
+      let unsafe = false;
+      try { unsafe = await isUnsafePhoto(shrunk); } catch (err) { console.warn("사진 검사 중 오류", err); }
+      addPhotoBtn.classList.remove("checking");
+      if (unsafe) { addPhotoBtn.innerHTML = addCameraIcon; return showToast(t("tNsfw")); }
+      addPhoto = shrunk;
+      addPhotoBtn.innerHTML = `<img src="${addPhoto}" alt="" />`;
+      addPhotoWho.hidden = false;
+    });
+
     function openAddModal() {
+      renderTagSuggest();
       addPlaceModal.classList.add("open");
       setTimeout(() => nameInput.focus(), 50);
     }
@@ -5956,6 +6075,7 @@
       manualEl.classList.remove("show");
       draftTags = [];
       renderDraftTags();
+      clearAddPhoto();
     }
 
     const MELB_BOUNDS = [[143.8, -38.75], [145.75, -37.45]]; // [서남 lng/lat, 동북 lng/lat]
@@ -6065,6 +6185,15 @@
         return;
       }
 
+      // 사진을 같이 올리면 후기로도 남아요: 비밀번호(지울 때) · 닉네임 확인 · 1분에 1장
+      const photoAuthor = document.getElementById("addPhotoAuthor").value.trim() || anonName(), photoPw = document.getElementById("addPhotoPw").value;
+      if (addPhoto) {
+        if (!/^\d{4}$/.test(photoPw)) { document.getElementById("addPhotoPw").focus(); return showToast(t("tPwShort")); }
+        if (isBadName(photoAuthor)) return showToast(t("tBadName"));
+        if (Date.now() - Number(localStorage.getItem("melb_last_photo_v1") || 0) < 60000) return showToast(t("tPhotoWait"));
+      }
+      const photo = addPhoto, photoTaken = addPhotoTaken;
+
       if (savingPlace) return;
       const maxId = state.places.reduce((m, p) => (p.id < SERVER_ID_START ? Math.max(m, p.id) : m), CUSTOM_ID_START);
       const hasLatin = str => /[a-z]/i.test(str || "");
@@ -6095,6 +6224,11 @@
       setQuery("");
       selectPlace(added.id, { fromMap: true });
       showToast(t("tAdded"));
+      // 서버에 못 올린 장소(이 브라우저에만 저장)는 후기도 서버에 못 달아서 건너뛰어요
+      if (photo && (!SERVER_ON || added !== newPlace)) {
+        localStorage.setItem("melb_last_photo_v1", String(Date.now()));
+        await addComment(added.id, photoAuthor, desc, photo, photoPw, refreshDrawer, photoTaken);
+      }
     });
 
     // =========================================================================

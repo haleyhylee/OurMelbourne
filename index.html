@@ -85,6 +85,7 @@
     }
 
     .nav-btn:hover { opacity: 1; }
+    .nav-btn .nav-label { display: none; } /* 저장 탭은 하트만 */
     .nav-btn.active { opacity: 1; font-weight: 700; text-shadow: 0 0 0.4px currentColor; }
 
     .header-tools {
@@ -1139,7 +1140,6 @@
       .nav-btn { white-space: nowrap; font-size: 13px; }
       .legend { left: 168px; }
       .nav-btn:not(:first-child):not(:last-child) { position: relative; left: 5px; } /* All·하트는 그대로, 가운데 넷만 살짝 오른쪽 */
-      .nav-btn .nav-label { display: none; } /* 폰에서는 Saved 글자 없이 하트만 */
       .nav-btn .nav-heart { font-size: 1.1em; }
       .header-tools { grid-column: 2; grid-row: 1; gap: 4px; min-width: 0; }
       .header-tools .icon-btn, .header-tools .lang-switch { padding-left: 4px; padding-right: 4px; }
@@ -3059,7 +3059,7 @@
       "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles",
       "드라이브": "RoadTrip", "당일치기": "DayTrip", "공원": "Park", "기차": "Train", "온천": "HotSprings",
       "힐링": "Relax", "핑크호수": "PinkLake", "방탈출": "EscapeRoom",
-      "코워킹": "CoWorking", "야간": "NightOwl", "늦게까지": "OpenLate", "새로생김": "New", "책교환": "BookSwap", "쇼핑하다가": "WhileShopping", "잔디": "Lawn", "쉬어가기": "TakeABreak", "클래식": "Classic"
+      "코워킹": "CoWorking", "미사": "ImSorryILoveYou", "미안하다사랑한다": "ImSorryILoveYou", "드라마": "KDrama", "3대커피": "BigThreeCoffee", "야간": "NightOwl", "늦게까지": "OpenLate", "새로생김": "New", "책교환": "BookSwap", "쇼핑하다가": "WhileShopping", "잔디": "Lawn", "쉬어가기": "TakeABreak", "클래식": "Classic"
     };
 
     const EN_COMMENTS = {
@@ -3172,7 +3172,7 @@
       cafe: { label: "Cafes", ko: "카페", color: "#B07A3C", art: "coffee" },
       library: { label: "Study", ko: "공부", color: "#5E8A62", art: "books" },
       attraction: { label: "Sights", ko: "명소", color: "#8E3B2A", art: "tram" },
-      shop: { label: "Shops", ko: "쇼핑", color: "#D07C36", art: "shoppingBag" }
+      shop: { label: "Shops", ko: "쇼핑", color: "#C96A82", art: "shoppingBag" }
     };
 
     // 장소마다 그 장소에 맞는 그림
@@ -3438,7 +3438,7 @@
     const MORE_PLACES = [
       // ---------- 명소 ----------
       [7, "attraction", "museum", "페더레이션 스퀘어", "Federation Square", -37.8180, 144.9691, "Swanston St & Flinders St, Melbourne VIC 3000", "독특한 각진 건물이 모인 시내 한가운데 광장. 행사와 공연이 자주 열려요.", ["랜드마크", "만남의장소", "무료"]],
-      [8, "attraction", "graffiti", "호지어 레인", "Hosier Lane", -37.8166, 144.9692, "Hosier Ln, Melbourne VIC 3000", "벽 전체가 그래피티로 덮인 멜버른 대표 골목. 그림이 수시로 바뀌어요.", ["그래피티", "인생샷건짐", "골목"]],
+      [8, "attraction", "graffiti", "호지어 레인", "Hosier Lane", -37.8166, 144.9692, "Hosier Ln, Melbourne VIC 3000", "벽 전체가 그래피티로 덮인 멜버른 대표 골목. 그림이 수시로 바뀌어요.", ["그래피티", "인생샷건짐", "골목", "미사", "미안하다사랑한다", "드라마"]],
       [9, "attraction", "graffiti", "디그레이브스 스트리트", "Degraves Street", -37.8166, 144.9656, "Degraves St, Melbourne VIC 3000", "좁은 골목 양쪽에 카페 테이블이 줄지어 있는 멜버른 커피 골목.", ["골목", "카페거리", "유럽느낌"]],
       [10, "attraction", "arcade", "블록 아케이드", "The Block Arcade", -37.8158, 144.9645, "282 Collins St, Melbourne VIC 3000", "모자이크 바닥과 유리 천장이 예쁜 1890년대 쇼핑 아케이드.", ["건축", "인생샷건짐", "실내"]],
       [11, "attraction", "arcade", "로열 아케이드", "Royal Arcade", -37.8143, 144.9640, "335 Bourke St, Melbourne VIC 3000", "호주에서 가장 오래된 아케이드. 거인 시계 인형 Gog & Magog가 지켜봐요.", ["건축", "역사", "실내"]],
@@ -3495,9 +3495,9 @@
       [140, "cafe", "o3Southbank", "O3 사우스뱅크", "O3 Southbank", -37.8238, 144.9591, "87 Queensbridge St, Southbank VIC 3006", "카페와 코워킹 공간이 함께 있는 '제3의 공간'. 커피 한 잔 시켜놓고 노트북 펴기 좋아요. 회원이 아니어도 카페는 이용할 수 있어요.", ["카공", "코워킹", "노트북", "카페"]],
 
       // ---------- 카페 ----------
-      [54, "cafe", "coffee", "패트리샤 커피 브루어스", "Patricia Coffee Brewers", -37.8137, 144.9597, "Cnr Little Bourke & Little William St, Melbourne VIC 3000", "의자 없이 서서 마시는 작은 스탠딩 커피바.", ["스탠딩바", "커피맛집", "오픈런"]],
+      [54, "cafe", "coffee", "패트리샤 커피 브루어스", "Patricia Coffee Brewers", -37.8137, 144.9597, "Cnr Little Bourke & Little William St, Melbourne VIC 3000", "의자 없이 서서 마시는 작은 스탠딩 커피바.", ["스탠딩바", "커피맛집", "오픈런", "3대커피"]],
       [55, "cafe", "toteBag", "마켓 레인 커피", "Market Lane Coffee", -37.8064, 144.9584, "Queen Victoria Market, Melbourne VIC 3000", "퀸 빅토리아 마켓 안의 스페셜티 로스터리.", ["커피맛집", "시장구경"]],
-      [56, "cafe", "coffee", "브라더 바바 부단", "Brother Baba Budan", -37.8137, 144.9627, "359 Little Bourke St, Melbourne VIC 3000", "천장에 의자가 매달린 작은 카페. 늘 줄이 있어요.", ["커피맛집", "인테리어", "웨이팅있음"]],
+      [56, "cafe", "coffee", "브라더 바바 부단", "Brother Baba Budan", -37.8137, 144.9627, "359 Little Bourke St, Melbourne VIC 3000", "천장에 의자가 매달린 작은 카페. 늘 줄이 있어요.", ["커피맛집", "인테리어", "웨이팅있음", "3대커피"]],
       [57, "cafe", "coffee", "디그레이브스 에스프레소", "Degraves Espresso", -37.8168, 144.9656, "23-25 Degraves St, Melbourne VIC 3000", "디그레이브스 골목의 터줏대감 카페. 골목 분위기를 그대로 즐길 수 있어요.", ["골목", "야외석"]],
       [58, "cafe", "lune", "하드웨어 소시에테", "Hardware Société", -37.8122, 144.9603, "120 Hardware St, Melbourne VIC 3000", "프렌치 감각 브런치로 유명한 카페. 주말 웨이팅은 각오하세요.", ["브런치", "웨이팅있음", "존맛"]],
       [59, "cafe", "coffee", "세븐 시즈", "Seven Seeds", -37.8011, 144.9594, "114 Berkeley St, Carlton VIC 3053", "창고를 개조한 넓은 로스터리 카페.", ["커피맛집", "로스터리", "브런치"]],
@@ -3509,7 +3509,7 @@
       [65, "cafe", "coffee", "옥션 룸스", "Auction Rooms", -37.8029, 144.9489, "103-107 Errol St, North Melbourne VIC 3051", "옛 경매장 건물을 개조한 노스 멜버른 카페.", ["커피맛집", "브런치", "인테리어"]],
       [66, "cafe", "coffee", "펠레그리니스 에스프레소 바", "Pellegrini's Espresso Bar", -37.8115, 144.9716, "66 Bourke St, Melbourne VIC 3000", "1954년부터 이어온 이탈리안 에스프레소 바. 레트로 그 자체.", ["레트로", "노포", "에스프레소"]],
       [67, "cafe", "cake", "호프턴 티 룸스", "Hopetoun Tea Rooms", -37.8157, 144.9643, "Shop 1 & 2, Block Arcade, 282 Collins St, Melbourne VIC 3000", "블록 아케이드 안 쇼윈도 케이크로 유명한 클래식 티룸.", ["디저트", "케이크", "웨이팅있음"]],
-      [68, "cafe", "coffee", "듀크스 커피 로스터스", "Dukes Coffee Roasters", -37.8164, 144.9661, "247 Flinders Ln, Melbourne VIC 3000", "플린더스 레인의 작은 로스터리. 테이크아웃으로 딱.", ["커피맛집", "테이크아웃"]],
+      [68, "cafe", "coffee", "듀크스 커피 로스터스", "Dukes Coffee Roasters", -37.8164, 144.9661, "247 Flinders Ln, Melbourne VIC 3000", "플린더스 레인의 작은 로스터리. 테이크아웃으로 딱.", ["커피맛집", "테이크아웃", "3대커피"]],
       [69, "cafe", "coffee", "세인트 알리", "St. ALi", -37.8316, 144.9592, "12-18 Yarra Pl, South Melbourne VIC 3205", "사우스 멜버른 골목 창고의 로스터리 카페.", ["로스터리", "브런치", "커피맛집"]],
       [70, "cafe", "lune", "맨체스터 프레스", "Manchester Press", -37.8131, 144.9613, "8 Rankins Ln, Melbourne VIC 3000", "베이글로 유명한 골목 카페.", ["베이글", "브런치", "골목"]],
       [71, "cafe", "coffee", "크림퍼", "Krimper", -37.8122, 144.9611, "20 Guildford Ln, Melbourne VIC 3000", "목공소였던 공간을 살린 골목 카페.", ["인테리어", "브런치", "골목"]],
@@ -3766,6 +3766,7 @@
     }
     // 서버 사진은 파일 이름에 촬영 날짜를 넣어둬요: .../photos/t20261204-....jpg
     // 촬영 날짜 기능 전에 올라간 사진은 여기서 날짜를 직접 적어줘요 (파일 이름 → 찍은 날)
+    const NOTE_FIX = { 3: { author: "Hy", text: "Hi, I'm Hy! I made this site during my working holiday in Melbourne, to make good memories and have more fun exploring the city. Nice to meet you all!" } };
     const TAKEN_FIX = { "1796303089768-3bhxfxhh.jpg": "2026.11.26" };
     const takenFromUrl = url => { const fix = TAKEN_FIX[(url || "").split("/").pop()]; if (fix) return fix; const m = /\/t(\d{4})(\d{2})(\d{2})-[^/]*$/.exec(url || ""); return m ? `${m[1]}.${m[2]}.${m[3]}` : null; };
 
@@ -3905,11 +3906,11 @@
     const isMobile = () => window.matchMedia("(max-width: 820px)").matches;
 
     function getFilteredPlaces() {
-      return sortPlaces(filterPlaces());
+      return applySort(filterPlaces());
     }
     // 정렬/보기: 인기순(저장 수), 최신순(나중에 추가된 곳 먼저), 오래된순, 다녀온 곳만
     let sortMode = localStorage.getItem("melb_sort_v1") || "default";
-    function sortPlaces(list) {
+    function applySort(list) {
       if (sortMode === "visited") return list.filter(p => state.visited && state.visited[p.id]);
       if (sortMode === "popular") return list.slice().sort((a, b) => (likeCounts[b.id] || 0) - (likeCounts[a.id] || 0));
       if (sortMode === "newest") return list.slice().sort((a, b) => b.id - a.id);
@@ -6049,7 +6050,7 @@
         if (SERVER_ON && !gbLoaded) {
           gbLoaded = true;
           sb(`/rest/v1/comments?place_id=eq.${GB_ID}&select=id,author,body,photo_url,created_at&order=created_at.desc&limit=200`)
-            .then(rows => { serverComments[GB_ID] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at) })); })
+            .then(rows => { serverComments[GB_ID] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at), ...NOTE_FIX[r.id] })); })
             .catch(err => { gbLoaded = false; console.warn("방명록 불러오기 실패", err); })
             .finally(renderGuestbook);
         }

@@ -467,6 +467,8 @@
     .maplibregl-ctrl-attrib.maplibregl-compact-show { display: flex; align-items: center; }
     .maplibregl-ctrl-attrib.maplibregl-compact-show .maplibregl-ctrl-attrib-inner { line-height: 1.2; padding-top: 1px; }
     .maplibregl-ctrl-attrib a { color: var(--brown) !important; }
+    .tr-note { display: block; margin-top: 3px; padding: 0; border: 0; background: none; font: inherit; font-size: 10.5px; color: var(--ink-sub); opacity: 0.8; cursor: pointer; text-align: left; }
+    .tr-note:hover { text-decoration: underline; }
     .map-credit { display: none; position: absolute; right: 6px; top: 4px; z-index: 2; font-size: 8px; line-height: 1; color: var(--brown); opacity: 0.3; pointer-events: none; }
     .map-credit a { color: inherit; text-decoration: none; pointer-events: auto; }
     .maplibregl-ctrl-attrib-button:focus:not(:focus-visible), .maplibregl-ctrl button:focus:not(:focus-visible) { box-shadow: none !important; outline: none !important; }
@@ -2578,7 +2580,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -2606,7 +2608,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -3577,6 +3579,54 @@
         for (const id of state.bookmarks) await setServerSave(id, true).catch(() => {});
         refreshDrawer();
       }
+    }
+
+    // ---- 후기·방명록 자동 번역: 영어 화면에선 한글 글을, 한국어 화면에선 영어 글을 번역해서 보여줘요 ----
+    const TR_KEY = "melb_tr_v1";
+    let trCache = {};
+    try { trCache = JSON.parse(localStorage.getItem(TR_KEY) || "{}"); } catch { trCache = {}; }
+    const trWait = {};
+    const HANGUL = /[\uAC00-\uD7A3]/;
+    const needsTr = text => lang === "en" ? HANGUL.test(text) : !HANGUL.test(text) && /[A-Za-z]{3,}/.test(text);
+    const trHtml = text => needsTr(text) ? `<span class="tr-text" data-tr="${escapeHtml(text)}">${escapeHtml(text)}</span>` : escapeHtml(text);
+    async function fetchTr(text, to) {
+      const from = to === "en" ? "ko" : "en";
+      try {
+        const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`);
+        if (r.ok) { const out = (await r.json())[0].map(x => x[0]).join("").trim(); if (out) return out; }
+      } catch {}
+      const r = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`);
+      const j = await r.json();
+      const out = j && Number(j.responseStatus) === 200 && j.responseData && j.responseData.translatedText;
+      if (!out) throw new Error("no translation");
+      return out;
+    }
+    function saveTr(key, val) {
+      trCache[key] = val;
+      const keys = Object.keys(trCache);
+      if (keys.length > 300) keys.slice(0, keys.length - 300).forEach(k => delete trCache[k]);
+      try { localStorage.setItem(TR_KEY, JSON.stringify(trCache)); } catch {}
+    }
+    function showTr(el, out) {
+      if (el.dataset.done || !el.isConnected) return;
+      el.dataset.done = "1";
+      el.textContent = out;
+      if (el.closest(".rc-bubble")) return; // 떠 있는 작은 말풍선엔 안내 글씨를 안 붙여요
+      const note = document.createElement("button");
+      note.type = "button";
+      note.className = "tr-note";
+      note.textContent = t("trNote");
+      let orig = false;
+      note.onclick = e => { e.stopPropagation(); orig = !orig; el.textContent = orig ? el.dataset.tr : out; note.textContent = t(orig ? "trShow" : "trNote"); };
+      el.after(note);
+    }
+    function autoTr(root) {
+      root.querySelectorAll(".tr-text[data-tr]:not([data-done])").forEach(el => {
+        const text = el.dataset.tr, key = lang + "|" + text;
+        if (trCache[key]) return showTr(el, trCache[key]);
+        (trWait[key] ||= fetchTr(text, lang).then(out => (saveTr(key, out), out)).finally(() => delete trWait[key]))
+          .then(out => showTr(el, out)).catch(err => console.warn("번역 실패", err));
+      });
     }
 
     function escapeHtml(str) {
@@ -4678,7 +4728,7 @@
                     return `
                   <div class="comment-item">
                     <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
-                    <div>${escapeHtml(c.text)}</div>
+                    <div>${trHtml(c.text)}</div>
                     ${c.photo ? `<img class="comment-photo" src="${c.photo}" alt="" loading="lazy" />` : ""}
                     ${key ? delFormHtml(key) : ""}
                   </div>`;
@@ -4760,6 +4810,7 @@
         addComment(place.id, author, text, draftPhoto, pw, undefined, draftPhoto ? draftTaken : null);
       };
       bindDeleteForms(drawerBody, refreshDrawer);
+      autoTr(drawerBody);
       drawerBody.querySelectorAll(".report-btn").forEach(b => (b.onclick = () => reportComment(place.id, Number(b.dataset.id))));
 
       renderReviewFloat(place);
@@ -5036,8 +5087,9 @@
       reviewFloat.innerHTML = items.slice().reverse().map((c, i) => `
         <div class="review-card" style="animation-delay:${0.15 + (items.length - 1 - i) * 0.08}s">
           ${c.photo ? `<div class="rc-photo"><img src="${c.photo}" alt="" /></div>` : ""}
-          <div class="rc-bubble">${escapeHtml(c.text)}</div>
+          <div class="rc-bubble">${trHtml(c.text)}</div>
         </div>`).join("");
+      autoTr(reviewFloat);
       requestAnimationFrame(() => {
         const top = reviewFloat.getBoundingClientRect().top;
         reviewFloat.querySelectorAll(".review-card").forEach(card => {
@@ -5662,12 +5714,13 @@
         ? `<div class="gb-grid">${notes.map((c, i) => {
             const key = commentKey(GB_ID, c);
             const seed = c.id || i + 1;
-            return `<div class="gb-note" style="--note:${NOTE_COLORS[seed % NOTE_COLORS.length]};--rot:${((seed * 37) % 7) - 3}deg"><div class="gb-text">${escapeHtml(c.text)}</div>
+            return `<div class="gb-note" style="--note:${NOTE_COLORS[seed % NOTE_COLORS.length]};--rot:${((seed * 37) % 7) - 3}deg"><div class="gb-text">${trHtml(c.text)}</div>
               <div class="comment-meta"><span>— ${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
               ${key ? delFormHtml(key) : ""}</div>`;
           }).join("")}</div>`
         : `<div class="gb-empty">${t(SERVER_ON && !(GB_ID in serverComments) ? "searching" : "gbEmpty")}</div>`;
       bindDeleteForms(gbList, renderGuestbook);
+      autoTr(gbList);
       gbList.querySelectorAll(".report-btn").forEach(b => (b.onclick = () => reportComment(GB_ID, Number(b.dataset.id)).then(renderGuestbook)));
     }
 
@@ -5732,6 +5785,7 @@
       renderSheet();
       renderCourseUI();
       refreshDrawer();
+      if (document.querySelector(".main.gb-mode")) renderGuestbook();
     });
 
     applyStaticI18n();

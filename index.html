@@ -191,6 +191,9 @@
     .gb-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .gb-foot .made-by { display: none; margin: 0; font-size: 10.5px; color: var(--ink-sub); }
     .gb-title { margin: 0; font-weight: 400; font-size: 30px; color: var(--brown); }
+    .gb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .gb-close { display: none; flex: none; width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--soft); color: var(--brown); font-size: 13px; cursor: pointer; align-items: center; justify-content: center; }
+    .gb-close:hover { background: var(--brown); color: var(--bg); }
     .gb-sub { margin: 0 0 6px; color: var(--ink-sub); font-size: 14px; line-height: 1.5; }
     .gb-form { display: flex; flex-direction: column; gap: 8px; }
     .gb-form textarea { resize: vertical; min-height: 110px; line-height: 1.5; background: #FFFFFF; }
@@ -1127,6 +1130,7 @@
       .main.gb-mode .gb-write { padding: 16px 20px; }
       .gb-inner { gap: 9px; }
       .gb-title { font-size: 24px; }
+      .gb-close { display: flex; }
       .gb-sub { font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .gb-form textarea { min-height: 0; height: calc(3em + 22px); resize: none; }
       .gb-write .visit-count { display: none; }
@@ -1269,7 +1273,10 @@
         </div>
         <div class="gb-write" id="gbWrite">
           <div class="gb-inner">
-            <h2 class="gb-title" data-i18n="gbTitle">Guestbook</h2>
+            <div class="gb-head">
+              <h2 class="gb-title" data-i18n="gbTitle">Guestbook</h2>
+              <button type="button" class="gb-close" id="gbClose" data-i18n-title="close" title="Close" aria-label="Close">✕</button>
+            </div>
             <p class="gb-sub" data-i18n="gbSub">Ideas for the site, places we missed, or just say hi!</p>
             <form class="gb-form" id="gbForm">
               <div class="comment-form-row">
@@ -5444,6 +5451,7 @@
     });
     document.getElementById("guestbookBtn").addEventListener("click", () => setGuestbook(!mainEl.classList.contains("gb-mode")));
     document.getElementById("gbBack").addEventListener("click", () => setGuestbook(false));
+    document.getElementById("gbClose").addEventListener("click", () => setGuestbook(false));
 
     document.getElementById("closeDrawerBtn").addEventListener("click", deselectPlace);
     document.getElementById("toggleCourseBtn").addEventListener("click", () => setCoursePanel(!coursePanel.classList.contains("open")));

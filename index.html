@@ -4727,7 +4727,7 @@
                     const key = commentKey(place.id, c0);
                     return `
                   <div class="comment-item">
-                    <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
+                    <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml((c.photo && (c.taken || takenFromUrl(c.photo))) || c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
                     <div>${trHtml(c.text)}</div>
                     ${c.photo ? `<img class="comment-photo" src="${c.photo}" alt="" loading="lazy" />` : ""}
                     ${key ? delFormHtml(key) : ""}

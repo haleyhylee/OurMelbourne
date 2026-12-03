@@ -315,6 +315,18 @@
     .sticker.hot .sticker-flame { display: block; animation: flicker 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
     @keyframes flicker { 0%, 100% { transform: rotate(-10deg) scale(1); } 50% { transform: rotate(-6deg) scale(1.08); } }
     .hot-tag { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 2px 9px 2px 7px; border-radius: 999px; background: #FDE3CF; color: #D2572A; font-size: 12px; vertical-align: middle; }
+    /* 다녀온 장소: 그림 위에 빨간 도장 */
+    .stamp { display: block; color: #C8553D; mix-blend-mode: multiply; overflow: visible; }
+    .stamp text { font-family: var(--font); font-weight: 700; fill: currentColor; }
+    .sticker .sticker-stamp { position: absolute; right: -10%; bottom: -8%; width: 62%; height: 62%; display: none; pointer-events: none; transform: rotate(-14deg); opacity: 0.88; }
+    .sticker.visited .sticker-stamp { display: block; }
+    .sticker.visited.stamp-in .sticker-stamp, .banner-stamp.stamp-in { animation: stampIn 0.38s cubic-bezier(0.2, 1.5, 0.4, 1); }
+    @keyframes stampIn { 0% { transform: rotate(-14deg) scale(1.9); opacity: 0; } 60% { opacity: 0.95; } 100% { transform: rotate(-14deg) scale(1); opacity: 0.88; } }
+    .drawer-banner .banner-stamp { position: absolute; left: calc(50% + 24px); bottom: 6px; z-index: 2; width: 74px; height: 74px; transform: rotate(-14deg); opacity: 0.88; pointer-events: none; }
+    .drawer-banner.has-photo .banner-stamp { left: 14px; bottom: 10px; color: #E2664B; mix-blend-mode: normal; opacity: 0.95; }
+    .visit-btn { position: absolute; left: 12px; top: 12px; z-index: 3; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px 0 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--brown); font: inherit; font-size: 12px; cursor: pointer; }
+    .drawer-banner .visit-btn svg { width: 15px; height: 15px; flex: none; }
+    .visit-btn.on { color: #C8553D; border-color: #E9B9A9; background: #FDF1EA; }
     .sticker.saved.pop .sticker-heart { animation: heartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes heartPop { 0% { transform: rotate(12deg) scale(0); } 100% { transform: rotate(12deg) scale(1); } }
     .sticker.hop { animation: hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1); }
@@ -1203,6 +1215,9 @@
       .place-drawer.open { transform: translateY(0); }
       .drawer-banner { height: 84px; }
       .drawer-banner svg { width: 68px; height: 68px; }
+      .drawer-banner .banner-stamp { width: 54px; height: 54px; left: calc(50% + 14px); bottom: 3px; }
+      .drawer-banner.has-photo .banner-stamp { left: 12px; bottom: 8px; }
+      .visit-btn { left: 10px; top: 10px; height: 26px; font-size: 11.5px; }
       /* 폰: 공유 버튼까지 한 화면에 보이게 사진과 글을 조금씩 줄여요 */
       .place-drawer { height: auto; max-height: calc(100dvh - var(--header-h) - var(--footer-h) - 22px); }
       .drawer-banner.has-photo { height: 118px; }
@@ -1234,6 +1249,8 @@
       <feGaussianBlur in="textured" stdDeviation="0.25"/>
     </filter>
     <!-- 작은 하트용: 흔들림은 줄이고 영역을 넓혀서 가장자리가 잘리지 않게 -->
+    <path id="stampTop" d="M19 50 A31 31 0 0 1 81 50"/>
+    <path id="stampBot" d="M14 50 A36 36 0 0 0 86 50"/>
     <filter id="crayonHeart" x="-30%" y="-30%" width="160%" height="160%">
       <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="2" seed="3" result="wobble"/>
       <feDisplacementMap in="SourceGraphic" in2="wobble" scale="0.9" result="soft"/>
@@ -2580,7 +2597,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -2608,7 +2625,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", visitAsk: "다녀왔어요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -3339,7 +3356,8 @@
       BOOKMARKS: "melb_sketch_bookmarks_v1",
       COURSE: "melb_sketch_course_v1",
       CUSTOM_PLACES: "melb_sketch_custom_places_v1",
-      COMMENTS: "melb_sketch_comments_v1"
+      COMMENTS: "melb_sketch_comments_v1",
+      VISITED: "melb_sketch_visited_v1"
     };
 
     const CUSTOM_ID_START = 1000;
@@ -3348,6 +3366,7 @@
     const state = {
       places: [],
       bookmarks: new Set(),
+      visited: {},
       course: [],
       comments: {},
       activeCategory: "all",
@@ -3400,6 +3419,7 @@
       state.places = sortPlaces([...builtIn, ...customPlaces].map(p => ({ tags: [], ...p })));
 
       state.bookmarks = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS), []));
+      state.visited = safeJsonParse(localStorage.getItem(STORAGE_KEYS.VISITED), {}) || {};
       state.home = safeJsonParse(localStorage.getItem("melb_home_v1"), null);
       state.comments = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COMMENTS), null) || JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
 
@@ -3712,9 +3732,9 @@
           const [bx, by] = badgeAt(i);
           const active = state.selectedPlaceId === place.id;
           return `
-            <button class="sticker ${active ? "active" : ""} ${state.bookmarks.has(place.id) ? "saved" : ""} ${isHot(place.id) ? "hot" : ""}" data-id="${place.id}" data-slot="${i}"
+            <button class="sticker ${active ? "active" : ""} ${state.bookmarks.has(place.id) ? "saved" : ""} ${state.visited[place.id] ? "visited" : ""} ${isHot(place.id) ? "hot" : ""}" data-id="${place.id}" data-slot="${i}"
               style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;--rot:${rotationFor(place.id)}deg"
-              aria-label="${escapeHtml(displayName(place))}">${artFor(place)}${STICKER_HEART}${STICKER_FLAME}</button>
+              aria-label="${escapeHtml(displayName(place))}">${artFor(place)}${STICKER_HEART}${STICKER_FLAME}${STICKER_STAMP}</button>
             <span class="badge" style="left:${bx}px;top:${by}px">${i + 1}</span>`;
         }).join("");
 
@@ -3783,6 +3803,16 @@
     const isHot = id => (likeCounts[id] || 0) >= HOT_THRESHOLD;
     const FLAME_D = "M12 2.5c.8 3.6 4.6 5.6 5.8 9.4 1.3 4.2-1.2 8.6-5.8 8.6s-7.3-3.6-6.2-7.6c.5-1.9 1.7-3 2.6-4 .2 1.6.9 2.8 2 3.4-.4-3.6.4-7 1.6-9.8z";
     const STICKER_FLAME = `<svg class="sticker-flame" viewBox="-2.5 -2.5 29 27" aria-hidden="true"><path stroke="var(--bg)" stroke-width="4.2" stroke-linejoin="round" d="${FLAME_D}" fill="var(--bg)"/><path filter="url(#crayonHeart)" d="${FLAME_D}" fill="#F08A3C"/><path filter="url(#crayonHeart)" d="M12.2 11.5c1.6 1.6 2.8 3 2.6 5-.2 1.9-1.4 3-2.8 3s-2.8-1.2-2.7-3c.1-1.6 1.4-2.6 2.9-5z" fill="#F7C948"/></svg>`;
+    const stampSvg = (cls, date) => `<svg class="stamp ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#crayonHeart)">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="4.5"/>
+      <circle cx="50" cy="50" r="38.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <text font-size="13.5" letter-spacing="2.4" text-anchor="middle"><textPath href="#stampTop" startOffset="50%">VISITED</textPath></text>
+      <text font-size="8.5" letter-spacing="1.2" text-anchor="middle"><textPath href="#stampBot" startOffset="50%">OURMELBOURNE</textPath></text>
+      ${date ? `<text x="50" y="54" font-size="9.5" letter-spacing="0.3" text-anchor="middle">${date}</text>` : `<text x="50" y="60" font-size="22" text-anchor="middle">★</text>`}
+      <text x="21" y="54" font-size="8" text-anchor="middle">★</text><text x="79" y="54" font-size="8" text-anchor="middle">★</text>
+    </g></svg>`;
+    const STICKER_STAMP = stampSvg("sticker-stamp");
+    const VISIT_ICON = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.5h5l-1 5.5h-3z"/><path d="M4 12.5c0-1.9 1.6-3.5 3.5-3.5h5c1.9 0 3.5 1.6 3.5 3.5V14H4z"/><path d="M4 16.5h12"/></svg>`;
     const STICKER_HEART = `<svg class="sticker-heart" viewBox="-2.5 -2.5 29 27" aria-hidden="true"><path stroke="var(--bg)" stroke-width="4.2" stroke-linejoin="round" d="${HEART_D}" fill="var(--bg)"/><path filter="url(#crayonHeart)" d="${HEART_D}" fill="#D9415B"/></svg>`;
 
     // 하트를 그림의 실제 오른쪽 위 모서리에 붙여요 (그림마다 여백이 달라서 직접 재요)
@@ -4694,6 +4724,7 @@
 
       drawerIllustration.innerHTML = artFor(place);
       showPlacePhoto(place);
+      renderVisitUI(place);
 
       drawerBody.innerHTML = `
         <span class="cat-tag">${cat.label}</span>${isHot(place.id) ? `<span class="hot-tag"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="${FLAME_D}" fill="#F08A3C"/></svg>Hot</span>` : ""}
@@ -4825,6 +4856,39 @@
     function refreshDrawer() {
       const place = placeById(state.selectedPlaceId);
       if (place) renderDrawer(place);
+    }
+
+    // ---- 다녀왔어요: 체크하면 그림 위에 도장이 찍혀요 (이 브라우저에만 저장) ----
+    function renderVisitUI(place, animate = false) {
+      const banner = document.getElementById("drawerBanner");
+      banner.querySelectorAll(".visit-btn, .banner-stamp").forEach(el => el.remove());
+      const date = state.visited[place.id];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "visit-btn" + (date ? " on" : "");
+      btn.innerHTML = VISIT_ICON + `<span>${t(date ? "visitedOn" : "visitAsk")}</span>`;
+      btn.onclick = () => toggleVisited(place.id);
+      banner.appendChild(btn);
+      if (date) {
+        banner.insertAdjacentHTML("beforeend", stampSvg("banner-stamp" + (animate ? " stamp-in" : ""), date));
+      }
+    }
+    function toggleVisited(placeId) {
+      const on = !state.visited[placeId];
+      if (on) {
+        const d = new Date();
+        state.visited[placeId] = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+      } else delete state.visited[placeId];
+      try { localStorage.setItem(STORAGE_KEYS.VISITED, JSON.stringify(state.visited)); } catch {}
+      showToast(t(on ? "tVisited" : "tUnvisited"));
+      const sticker = sheetEl.querySelector(`.sticker[data-id="${placeId}"]`);
+      if (sticker) {
+        sticker.classList.toggle("visited", on);
+        sticker.classList.remove("stamp-in"); void sticker.offsetWidth;
+        if (on) sticker.classList.add("stamp-in");
+      }
+      const place = placeById(placeId);
+      if (place && state.selectedPlaceId === placeId) renderVisitUI(place, on);
     }
 
     function toggleBookmark(placeId) {

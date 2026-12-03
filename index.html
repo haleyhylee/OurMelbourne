@@ -121,18 +121,8 @@
 
     .search-input { width: 80px; opacity: 1; }
 
-    /* 지금 언어의 반대만 보여줘요 (영어면 KO, 한국어면 EN) */
-    .lang-switch {
-      border: none;
-      background: none;
-      font-size: 14px; /* 위쪽 메뉴(All, Eats…)와 같은 크기 */
-      padding: 4px 6px;
-      border-radius: 6px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .lang-switch:hover { background: var(--soft); }
+    /* 언어 바꾸기 (A가 아이콘: 누르면 영어 ↔ 한국어) */
+    .lang-switch { outline: none; }
     .lang-switch:focus-visible { box-shadow: 0 0 0 2px var(--line); }
 
     .search-input::placeholder { color: #E8DDCF; } /* 배경에 가깝게 아주 연하게 */
@@ -1242,7 +1232,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#652D17" stroke-width="1.8"/><path d="M15.5 15.5L20 20" stroke="#652D17" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <button class="lang-switch" id="langSwitch" title="한국어로 보기">KO</button>
+        <button class="icon-btn lang-switch" id="langSwitch" title="한국어로 보기" aria-label="한국어로 보기"><svg width="19" height="19" viewBox="0 0 1200 1200" fill="none" stroke="#652D17" stroke-width="87" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M375 1005A462 462 0 1 0 193 825L142 1030Q134 1066 170 1057Z"/><path d="M337 810L462 490L587 810M400 712H525"/><path d="M512 362H662V425Q662 488 612 530M787 362V687M787 487H862"/></svg></button>
         <button class="icon-btn" id="guestbookBtn" data-i18n-title="guestbook" title="Guestbook">
           <svg width="19" height="19" viewBox="0 0 22 22" fill="none"><path d="M4.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.2V16.5H4.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" stroke="#652D17" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 9.2h8M7 12.2h5" stroke="#652D17" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -2784,8 +2774,8 @@
       const vc = document.getElementById("visitCount");
       if (vc?.dataset.total) vc.textContent = t("visits", Number(vc.dataset.today).toLocaleString(), Number(vc.dataset.total).toLocaleString());
       const langSwitch = document.getElementById("langSwitch");
-      langSwitch.textContent = lang === "en" ? "KO" : "EN";
       langSwitch.title = lang === "en" ? "한국어로 보기" : "View in English";
+      langSwitch.setAttribute("aria-label", langSwitch.title);
     }
 
     const CATEGORIES = {

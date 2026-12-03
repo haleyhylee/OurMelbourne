@@ -2362,6 +2362,24 @@
           <path d="M20 83v20M100 83v20" stroke="#9C6B42" stroke-width="5" stroke-linecap="round"/>
           <ellipse cx="60" cy="106" rx="46" ry="4" fill="#E6D8BC"/></svg>`,
       // 호지어 레인: 양쪽 벽이 그래피티로 꽉 찬 좁은 골목 + 블루스톤 바닥
+      foremostCoffee: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
+          <path d="M60 0V16" stroke="#3E3A36" stroke-width="1.2"/><path d="M49 24Q49 14 60 14Q71 14 71 24z" fill="#33302D"/>
+          <ellipse cx="60" cy="25" rx="8" ry="2.2" fill="#F7E3A8"/><path d="M52 27L46 44H74L68 27z" fill="#FBF1D2" opacity=".55"/>
+          <rect x="22" y="40" width="34" height="26" rx="4" fill="#C9CED4"/><rect x="22" y="40" width="34" height="6" rx="3" fill="#3B3A3A"/>
+          <rect x="26" y="49" width="26" height="4" rx="1.5" fill="#E7EAEE"/>
+          <path d="M31 53v5M47 53v5" stroke="#3B3A3A" stroke-width="3" stroke-linecap="round"/>
+          <rect x="27.5" y="60" width="7" height="6" rx="1.5" fill="#FBF6EC"/><rect x="43.5" y="60" width="7" height="6" rx="1.5" fill="#FBF6EC"/>
+          <path d="M31 57.5v2M47 57.5v2" stroke="#6B4630" stroke-width="1.2"/>
+          <rect x="10" y="66" width="100" height="6" rx="1.5" fill="#D8B88A"/>
+          <rect x="14" y="72" width="92" height="28" fill="#F2EEE7"/>
+          <path d="M22 74v24M30 74v24M38 74v24M46 74v24M54 74v24M62 74v24M70 74v24M78 74v24M86 74v24M94 74v24M102 74v24" stroke="#E0D9CE" stroke-width="1.6"/>
+          <path d="M70 34h22l-2.5 32h-17z" fill="#FBF8F2"/><rect x="68.5" y="30" width="25" height="5" rx="2" fill="#2F2C29"/>
+          <path d="M71.5 44h19l-1 12h-17z" fill="#7A4E34"/>
+          <circle cx="81" cy="50" r="3.4" fill="#FBF8F2"/><path d="M79.6 48.3v3.6M79.6 48.3h2.8M79.6 50h2.2" stroke="#7A4E34" stroke-width=".9"/>
+          <path d="M98 66c0-6 2-10 6-13M103 55c3-1 5 0 6 2" stroke="#5E8A62" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="106" cy="54" rx="3.4" ry="2" fill="#7FA97A" transform="rotate(-25 106 54)"/>
+          <circle cx="99.5" cy="60" r="2.4" fill="#C8413A"/><circle cx="103" cy="62.5" r="2.4" fill="#D9573F"/><circle cx="98" cy="64.2" r="2.2" fill="#B5362F"/></svg>`,
       townHall: `<svg viewBox="0 0 120 120">
           <ellipse cx="60" cy="104" rx="50" ry="5" fill="#E6DAC4"/>
           <path d="M12 52L16 44H44L46 52zM74 52L76 44H104L108 52z" fill="#6E7682"/>
@@ -2834,7 +2852,7 @@
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
         pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Paste the address or a Google Maps link", addrFound: "Found from the address", tAddrNotFound: "Couldn't find that address. Please drop a pin on the map", tShortLink: "That link can't be read. Please paste the address instead",
-        fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fPhoto: "Photo", fPhotoHint: "optional · also posted as a review", fTagsHint: "one at a time, with a comma or Enter",
+        fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fPhoto: "Photo", catConfirm: (n, c) => `"${n}" looks like it belongs in ${c}. Switch the category to ${c}?`, fPhotoHint: "optional · also posted as a review", fTagsHint: "one at a time, with a comma or Enter",
         tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
@@ -2862,7 +2880,7 @@
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
         pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "주소나 구글 지도 링크를 붙여 넣어도 돼요", addrFound: "주소로 위치를 찾았어요", tAddrNotFound: "주소로 위치를 못 찾았어요. 지도에 핀을 찍어 주세요", tShortLink: "이 링크로는 위치를 못 읽어요. 주소를 복사해서 넣어 주세요",
-        fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fPhoto: "사진", fPhotoHint: "선택 · 후기에도 같이 올라가요", fTagsHint: "쉼표(,)나 엔터로 하나씩",
+        fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fPhoto: "사진", catConfirm: (n, c) => `"${n}"은(는) ${c} 같아요. 카테고리를 ${c}(으)로 바꿀까요?`, fPhotoHint: "선택 · 후기에도 같이 올라가요", fTagsHint: "쉼표(,)나 엔터로 하나씩",
         tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
@@ -3206,7 +3224,7 @@
     };
 
     // 장소마다 그 장소에 맞는 그림
-    const PLACE_ART = {
+    const PLACE_ART = { 100000: "foremostCoffee",
       50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
       1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "curry", 6: "pasta",
       7: "fedSquare", 8: "hosierLane", 9: "cafeTable", 10: "arcade", 11: "arcade", 12: "shoppingBag",
@@ -3305,7 +3323,7 @@
       [/donut|doughnut|도넛|도너츠/, "donut"], [/gelato|ice ?cream|젤라또|아이스크림/, "gelato"], [/cake|bakery|dessert|케이크|베이커리|빵집|디저트/, "cake"],
       [/brunch|toast|avocado|브런치|토스트|아보카도/, "avoToast"], [/matcha|말차|녹차/, "matcha"], [/hot ?choc|핫초코/, "hotChoc"],
       [/\btea\b|teahouse|찻집|티하우스/, "teapot"], [/pour ?over|filter coffee|핸드드립|드립/, "pourOver"], [/roaster|roastery|beans|로스터|원두/, "beans"],
-      [/espresso|에스프레소/, "espresso"], [/takeaway|take-away|테이크아웃/, "takeaway"],
+      [/espresso|에스프레소/, "espresso"], [/takeaway|take-away|테이크아웃/, "takeaway"], [/coffee|café|\bcafe\b|커피|카페/, "coffee"],
       [/library|도서관/, "openBook"], [/book|서점|책방/, "books"], [/university|campus|대학|캠퍼스/, "gradCap"],
       [/cathedral|church|chapel|성당|교회/, "church"], [/museum|박물관/, "museum"], [/gallery|미술관|갤러리|exhibition|전시/, "exhibition"],
       [/aquarium|아쿠아리움|수족관/, "fish"], [/penguin|펭귄/, "penguin"], [/\bzoo\b|동물원/, "elephant"],
@@ -3831,7 +3849,7 @@
     }
 
     const fromServerPlace = r => ({
-      id: Number(r.id), name: r.name, engName: r.eng_name || "", category: r.category,
+      id: Number(r.id), name: r.name, engName: r.eng_name || "", category: r.category, art: PLACE_ART[Number(r.id)],
       lat: r.lat, lng: r.lng, address: r.address || "", desc: r.descr, tip: "", tags: r.tags || []
     });
 
@@ -5743,10 +5761,32 @@
       const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
       if (!res.ok) throw new Error(`OSM ${res.status}`);
       const data = await res.json();
-      return data.map(r => ({ name: r.name || r.display_name.split(",")[0], address: r.display_name, lat: Number(r.lat), lng: Number(r.lon) }));
+      return data.map(r => ({ name: r.name || r.display_name.split(",")[0], address: r.display_name, lat: Number(r.lat), lng: Number(r.lon), cat: catFromOsm(r.category, r.type) }));
     }
 
     // 무료 검색: Photon(가게 이름에 강해요) + Nominatim 을 같이 보고, 둘 다 없으면 OSM 이름으로 한 번 더
+    // 검색 결과의 장소 종류(OSM)로 카테고리 고르기
+    function catFromOsm(key, value) {
+      if (!key) return null;
+      if (key === "amenity") {
+        if (["cafe", "ice_cream"].includes(value)) return "cafe";
+        if (["restaurant", "fast_food", "food_court", "bar", "pub", "biergarten"].includes(value)) return "food";
+        if (value === "library") return "library";
+        if (["theatre", "arts_centre", "place_of_worship", "fountain", "cinema"].includes(value)) return "attraction";
+        return null;
+      }
+      if (key === "shop") return ["coffee", "tea", "bakery", "pastry", "confectionery"].includes(value) ? "cafe" : "shop";
+      if (["tourism", "historic", "leisure", "natural", "heritage"].includes(key)) return "attraction";
+      return null;
+    }
+    // 이름·소개에 분명한 단어가 있으면 그 카테고리 (등록 전에 한 번 더 물어봐요)
+    function catFromText(text) {
+      const tx = (text || "").toLowerCase();
+      if (/coffee|café|\bcafe\b|espresso|roaster|커피|카페/.test(tx)) return "cafe";
+      if (/library|도서관/.test(tx)) return "library";
+      if (/\bmall\b|shopping|outlet|백화점|쇼핑|아울렛/.test(tx)) return "shop";
+      return null;
+    }
     async function searchPhoton(query) {
       const params = new URLSearchParams({ q: query, lat: "-37.8136", lon: "144.9631", limit: "8", bbox: "143.8,-38.75,145.75,-37.45" });
       const res = await fetch(`https://photon.komoot.io/api/?${params}`);
@@ -5756,7 +5796,7 @@
         const p = f.properties || {}, [lng, lat] = f.geometry?.coordinates || [];
         const street = [p.housenumber, p.street].filter(Boolean).join(" ");
         const address = [street, p.district || p.locality, p.city, p.postcode].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(", ");
-        return { name: p.name || street || query, address, lat: Number(lat), lng: Number(lng) };
+        return { name: p.name || street || query, address, lat: Number(lat), lng: Number(lng), cat: catFromOsm(p.osm_key, p.osm_value) };
       }).filter(r => !Number.isNaN(r.lat) && inMelbourne(r.lat, r.lng));
     }
     async function searchOverpassName(query) {
@@ -5771,7 +5811,8 @@
           return (data.elements || []).map(el => {
             const tg = el.tags || {}, lat = el.lat ?? el.center?.lat, lng = el.lon ?? el.center?.lon;
             const address = [[tg["addr:housenumber"], tg["addr:street"]].filter(Boolean).join(" "), tg["addr:suburb"] || tg["addr:city"], tg["addr:postcode"]].filter(Boolean).join(", ");
-            return { name: tg.name, address, lat: Number(lat), lng: Number(lng) };
+            const kind = ["amenity", "shop", "tourism", "historic", "leisure"].find(k => tg[k]);
+            return { name: tg.name, address, lat: Number(lat), lng: Number(lng), cat: catFromOsm(kind, tg[kind]) };
           }).filter(r => r.name && !Number.isNaN(r.lat));
         } catch (err) { /* 다음 서버로 */ }
       }
@@ -5836,6 +5877,8 @@
       latInput.value = r.lat.toFixed(6);
       lngInput.value = r.lng.toFixed(6);
       if (!addressInput.value.trim()) addressInput.value = r.address;
+      const cat = r.cat || catFromText(r.name);
+      if (cat && CATEGORIES[cat]) document.getElementById("newPlaceCat").value = cat;
       foundTextEl.textContent = `✓ ${r.name}`;
       foundEl.style.display = "flex";
     }
@@ -6163,13 +6206,18 @@
       }
 
       const name = nameInput.value.trim();
-      const category = document.getElementById("newPlaceCat").value;
+      let category = document.getElementById("newPlaceCat").value;
       if (!(latInput.value && lngInput.value) && addressInput.value.trim()) await locateFromAddress(addressInput.value, { quiet: true });
       const lat = parseFloat(latInput.value);
       const lng = parseFloat(lngInput.value);
       const desc = document.getElementById("newPlaceDesc").value.trim();
 
       if (!name || !desc) return showToast(t("tNeedNameDesc"));
+      // 카페 이름인데 맛집으로 고른 것처럼, 이름과 카테고리가 안 맞아 보이면 한 번 물어봐요
+      const guessCat = catFromText(`${name} ${foundPlace?.name || ""}`);
+      if (guessCat && guessCat !== category && !(guessCat === "cafe" && category === "library") && window.confirm(t("catConfirm", name, lang === "ko" ? CATEGORIES[guessCat].ko : CATEGORIES[guessCat].label))) {
+        document.getElementById("newPlaceCat").value = category = guessCat;
+      }
       if (Number.isNaN(lat) || Number.isNaN(lng)) {
         showToast(t("tNeedLocation"));
         if (!manualEl.classList.contains("show") && !resultsEl.children.length) runPlaceSearch();

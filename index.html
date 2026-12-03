@@ -55,7 +55,7 @@
     /* ================= 헤더 ================= */
     .header {
       display: grid;
-      grid-template-columns: 1fr 700px 1fr;
+      grid-template-columns: 1fr 600px 1fr;
       align-items: center;
       padding: 0 70px;
       border-bottom: 1px solid var(--line);
@@ -215,12 +215,14 @@
     .sheet-pane.gallery-mode .sheet,
     .sheet-pane.gallery-mode .chevron,
     .sheet-pane.gallery-mode .page-indicator,
-    .sheet-pane.gallery-mode .filter-note, .sheet-pane.gallery-mode .sort-pill { display: none !important; }
+    .sheet-pane.gallery-mode .filter-note { display: none !important; }
     /* 정렬: 기본 / 인기순 / 최신순 / 오래된순 / 다녀온 곳만 */
     .sort-pill { position: absolute; left: 132px; bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px; border: 0; border-radius: 999px; background: var(--bg); color: var(--brown); font-size: 12px; cursor: pointer; }
     .sort-pill svg { width: 13px; height: 13px; flex: none; }
     .sort-pill select { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; outline: none; }
     .sort-pill.on { background: var(--soft); }
+    .sort-pill:not(.on) { opacity: .5; }
+    .sort-pill:not(.on):hover, .sort-pill:focus-within { opacity: 1; }
     .footer-right .sort-pill { position: static; height: 32px; padding: 0 12px; font-size: 13px; gap: 4px; }
     .app:has(.sheet-pane.gallery-mode) .footer-right .sort-pill, .app:has(.main.gb-mode) .footer-right .sort-pill { visibility: hidden; }
     .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
@@ -2336,6 +2338,84 @@
           <path d="M20 83v20M100 83v20" stroke="#9C6B42" stroke-width="5" stroke-linecap="round"/>
           <ellipse cx="60" cy="106" rx="46" ry="4" fill="#E6D8BC"/></svg>`,
       // 호지어 레인: 양쪽 벽이 그래피티로 꽉 찬 좁은 골목 + 블루스톤 바닥
+      townHall: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="104" rx="50" ry="5" fill="#E6DAC4"/>
+          <path d="M12 52L16 44H44L46 52zM74 52L76 44H104L108 52z" fill="#6E7682"/>
+          <path d="M12 52V46L19 41L26 46V52zM94 52V46L101 41L108 46V52z" fill="#5E6672"/>
+          <rect x="12" y="52" width="96" height="50" fill="#E9DABB"/>
+          <rect x="12" y="52" width="96" height="4" fill="#D3BE95"/><rect x="12" y="74" width="96" height="2.5" fill="#D3BE95"/>
+          <g fill="#7D8FA0"><path d="M17 70v-8a3 3 0 0 1 6 0v8zM28 70v-8a3 3 0 0 1 6 0v8zM86 70v-8a3 3 0 0 1 6 0v8zM97 70v-8a3 3 0 0 1 6 0v8z"/>
+            <path d="M17 94v-11a3 3 0 0 1 6 0v11zM28 94v-11a3 3 0 0 1 6 0v11zM86 94v-11a3 3 0 0 1 6 0v11zM97 94v-11a3 3 0 0 1 6 0v11z"/></g>
+          <rect x="47" y="26" width="26" height="76" fill="#EEE1C6"/>
+          <rect x="47" y="26" width="26" height="3.5" fill="#D3BE95"/><rect x="47" y="46" width="26" height="2.5" fill="#D3BE95"/>
+          <path d="M46 26L50 14Q60 9 70 14L74 26z" fill="#6E7682"/>
+          <path d="M50 14Q60 9 70 14" stroke="#4F5661" stroke-width="1.4" fill="none"/>
+          <rect x="56" y="5" width="8" height="8" fill="#E3D3B1"/><path d="M55 5h10l-5-4z" fill="#5E6672"/>
+          <path d="M60 1V-6" stroke="#6B5A4A" stroke-width="1"/>
+          <circle cx="60" cy="37" r="7.5" fill="#FBF6EC" stroke="#B7A27A" stroke-width="1.6"/>
+          <path d="M60 37V32.5M60 37l3.2 2" stroke="#5A4636" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M53 62v-7a3 3 0 0 1 6 0v7zM61 62v-7a3 3 0 0 1 6 0v7z" fill="#7D8FA0"/>
+          <rect x="40" y="70" width="40" height="5" fill="#DCC9A3"/>
+          <path d="M42 66v4M46 66v4M50 66v4M54 66v4M58 66v4M62 66v4M66 66v4M70 66v4M74 66v4M78 66v4" stroke="#C7B188" stroke-width="1.3"/>
+          <rect x="40" y="65" width="40" height="1.6" fill="#C7B188"/>
+          <rect x="38" y="75" width="44" height="27" fill="#F3E8D2"/>
+          <g fill="#9C8466"><path d="M44 102V86a4 4 0 0 1 8 0v16zM56 102V86a4 4 0 0 1 8 0v16zM68 102V86a4 4 0 0 1 8 0v16z"/></g>
+          <g fill="#E6D6B6"><rect x="39" y="77" width="4" height="25"/><rect x="52" y="77" width="4" height="25"/><rect x="64" y="77" width="4" height="25"/><rect x="77" y="77" width="4" height="25"/></g>
+          <rect x="36" y="75" width="48" height="3" fill="#D3BE95"/>
+          <path d="M60 -6h7l-1.5 2 1.5 2h-7z" fill="#3E6FA8"/></svg>`,
+      centrePlace: `<svg viewBox="0 0 120 120">
+          <path d="M44 34H76V88H44z" fill="#F6E7C4"/>
+          <path d="M50 46H70V88H50z" fill="#FBF3DE"/><path d="M50 74H70V88H50z" fill="#E4D6BC"/>
+          <path d="M8 8L44 34V88L8 112z" fill="#D8C7AC"/>
+          <path d="M112 8L76 34V88L112 112z" fill="#CDBA9C"/>
+          <path d="M8 112L44 88H76L112 112z" fill="#B5AA9A"/>
+          <path d="M40 91H80M32 96.5H88M22 103H98M14 109H106" stroke="#CFC6B8" stroke-width="1.2"/>
+          <path d="M14 40L40 52V60L14 50z" fill="#C85A46"/>
+          <path d="M18 41.8v10M24 44.5v10.3M30 47.3v10.6M36 50v10.4" stroke="#F4E3CF" stroke-width="2.2"/>
+          <path d="M16 54L38 63V84L16 96z" fill="#F2C46A"/>
+          <path d="M19 58L35 64.5V82L19 91z" fill="#FBE3A2"/>
+          <path d="M22 70l8 3M22 75l8 3" stroke="#B57A3A" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="34" y="84" width="8" height="12" rx="1" fill="#3F3A36"/><path d="M36 88h4M36 91h3" stroke="#F4E3CF" stroke-width="1"/>
+          <g transform="rotate(14 92 50)"><rect x="82" y="34" width="10" height="13" fill="#6FA8C9"/><rect x="94" y="38" width="9" height="11" fill="#E77FA0"/>
+            <rect x="83" y="50" width="12" height="9" fill="#F2C94C"/><rect x="97" y="52" width="8" height="12" fill="#8CC269"/>
+            <rect x="85" y="62" width="9" height="10" fill="#FBF6EC"/><path d="M87 66h5M87 68.5h4" stroke="#8B6A55" stroke-width="1"/></g>
+          <path d="M80 70L106 78V90L80 84z" fill="#7A4B36"/><path d="M83 73.5L103 79.5" stroke="#F2C46A" stroke-width="1.4"/>
+          <rect x="86" y="15" width="18" height="7" rx="1.2" fill="#2F5E8E" transform="rotate(-24 95 18)"/>
+          <path d="M89 20.5l13-5.8" stroke="#FBF6EC" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M12 16Q60 40 108 16M18 27Q60 46 102 27" stroke="#6B5A4A" stroke-width="0.8" fill="none"/>
+          <g fill="#F7D46B"><circle cx="24" cy="22" r="2"/><circle cx="40" cy="27.6" r="2"/><circle cx="60" cy="28" r="2"/><circle cx="80" cy="27.6" r="2"/><circle cx="96" cy="22" r="2"/>
+            <circle cx="30" cy="32" r="1.8"/><circle cx="46" cy="35.6" r="1.8"/><circle cx="74" cy="35.6" r="1.8"/><circle cx="90" cy="32" r="1.8"/></g>
+          <ellipse cx="52" cy="102" rx="9" ry="2.5" fill="#9F9485"/>
+          <ellipse cx="52" cy="94" rx="9" ry="2.6" fill="#FBF6EC"/><path d="M52 96.5V102" stroke="#6B5A4A" stroke-width="1.6"/>
+          <rect x="47" y="90" width="3.5" height="4" rx="0.8" fill="#C9A27C"/><rect x="54" y="90.5" width="3.2" height="3.5" rx="0.8" fill="#FBF6EC" stroke="#C9A27C" stroke-width="0.8"/>
+          <path d="M40 98h5v8M40 98v8M64 98h5v8M69 98v8" stroke="#6B5A4A" stroke-width="1.5" fill="none"/>
+          <path d="M39 98h7M63 98h7" stroke="#C85A46" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      brunswickSt: `<svg viewBox="0 0 120 120">
+          <rect x="4" y="96" width="112" height="14" fill="#A8A29A"/><path d="M4 102H116M4 106H116" stroke="#8E877E" stroke-width="1"/>
+          <rect x="4" y="92" width="112" height="4" fill="#D9CFC0"/>
+          <path d="M8 34H42V28Q25 20 8 28z" fill="#5E9C95"/><rect x="8" y="34" width="34" height="58" fill="#6FAAA2"/>
+          <path d="M42 30H78V24H72V20H48V24H42z" fill="#D9A83C"/><rect x="42" y="30" width="36" height="62" fill="#E5B955"/>
+          <path d="M78 36H112V30L95 24L78 30z" fill="#C86A4D"/><rect x="78" y="36" width="34" height="56" fill="#D87C5C"/>
+          <g fill="#FBF3DE"><path d="M13 54V43a4 4 0 0 1 8 0v11zM28 54V43a4 4 0 0 1 8 0v11zM48 54V40a4 4 0 0 1 8 0v14zM64 54V40a4 4 0 0 1 8 0v14zM83 54V45a4 4 0 0 1 8 0v9zM98 54V45a4 4 0 0 1 8 0v9z"/></g>
+          <g fill="#7FA6C2"><path d="M14.5 53V43.5a2.5 2.5 0 0 1 5 0V53zM29.5 53V43.5a2.5 2.5 0 0 1 5 0V53zM49.5 53V40.5a2.5 2.5 0 0 1 5 0V53zM65.5 53V40.5a2.5 2.5 0 0 1 5 0V53zM84.5 53V45.5a2.5 2.5 0 0 1 5 0V53zM99.5 53V45.5a2.5 2.5 0 0 1 5 0V53z"/></g>
+          <path d="M11 30q6-4 10 0t10 0" stroke="#F2C94C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="25" r="2.4" fill="#C86A4D"/>
+          <path d="M5 58H115L113 63H7z" fill="#8A7F78"/><path d="M12 58.5l-1 4M22 58.5l-1 4M32 58.5l-.5 4M42 58.5v4M52 58.5v4M62 58.5v4M72 58.5v4M82 58.5l.5 4M92 58.5l.5 4M102 58.5l1 4" stroke="#A39890" stroke-width="1"/>
+          <path d="M9 63v29M42 63v29M78 63v29M111 63v29" stroke="#3E3A3A" stroke-width="1.6"/>
+          <path d="M9 67q4 0 4-4M42 67q-4 0-4-4M42 67q4 0 4-4M78 67q-4 0-4-4M78 67q4 0 4-4M111 67q-4 0-4-4" stroke="#3E3A3A" stroke-width="1.1" fill="none"/>
+          <g fill="#BFD7E3"><rect x="13" y="68" width="16" height="17"/><rect x="47" y="68" width="18" height="17"/><rect x="82" y="68" width="16" height="17"/></g>
+          <g fill="#6B4A3A"><rect x="31" y="70" width="8" height="22"/><rect x="67" y="70" width="8" height="22"/><rect x="100" y="70" width="8" height="22"/></g>
+          <path d="M16 78q3-5 6 0t6 0M50 80c3-6 6 2 9-3 2-3 4 0 5 1" stroke="#E77FA0" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <circle cx="88" cy="76" r="3" fill="#F2C94C"/>
+          <g transform="translate(-2 0)">
+            <path d="M80 72L86 66H96L90 72" stroke="#3E3A3A" stroke-width="1.1" fill="none"/>
+            <rect x="62" y="72" width="54" height="24" rx="4" fill="#F4F1EA"/>
+            <rect x="62" y="88" width="54" height="4" fill="#4C9A6A"/><rect x="62" y="74" width="54" height="2" fill="#4C9A6A"/>
+            <g fill="#8FB3C8"><rect x="66" y="78" width="9" height="8" rx="1.5"/><rect x="78" y="78" width="9" height="8" rx="1.5"/><rect x="90" y="78" width="9" height="8" rx="1.5"/><rect x="102" y="78" width="10" height="8" rx="1.5"/></g>
+            <rect x="98" y="73" width="10" height="3" rx="1" fill="#F2C94C"/>
+            <g fill="#3E3A3A"><circle cx="72" cy="97" r="2.5"/><circle cx="80" cy="97" r="2.5"/><circle cx="98" cy="97" r="2.5"/><circle cx="106" cy="97" r="2.5"/></g>
+          </g>
+          <g stroke="#3E3A3A" stroke-width="1.2" fill="none"><circle cx="20" cy="96" r="5"/><circle cx="36" cy="96" r="5"/><path d="M20 96l6-8h8l2 8M26 88l-2-3h-3M34 88l1-3h3M28 96l-2-8"/></g></svg>`,
       hosierLane: `<svg viewBox="0 0 120 120">
           <defs><clipPath id="hlL"><path d="M12 8L50 34V82L12 108z"/></clipPath><clipPath id="hlR"><path d="M108 16L70 38V82L108 104z"/></clipPath></defs>
           <rect x="50" y="28" width="20" height="54" fill="#EFE4CC"/><rect x="50" y="28" width="20" height="4" fill="#D9C7A6"/>
@@ -3103,8 +3183,8 @@
       13: "stPauls", 14: "stPatricks", 15: "ngv", 16: "rotunda", 17: "shrine", 18: "dinosaur",
       19: "exhibition", 20: "fitzroyGardens", 21: "parliament", 22: "chinaGate", 23: "stadium", 24: "tower",
       25: "fireBridge", 26: "artsSpire", 27: "kite", 28: "fish", 29: "gaol", 30: "guitar",
-      31: "graffiti", 32: "clockTower", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
-      37: "graffiti", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
+      31: "centrePlace", 32: "townHall", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
+      37: "brunswickSt", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
       43: "bridge", 44: "flagstaff", 45: "elephant", 46: "suitcase", 47: "shotTower", 48: "convent", 49: "lantern",
       51: "bookBoat",
       54: "takeaway", 55: "toteBag", 56: "coffee", 57: "espresso", 58: "skillet", 59: "sevenSeedsBag",
@@ -3381,13 +3461,13 @@
       [28, "attraction", "beach", "씨라이프 멜버른 아쿠아리움", "SEA LIFE Melbourne Aquarium", -37.8208, 144.9584, "King St, Melbourne VIC 3000", "펭귄과 상어를 볼 수 있는 강변 아쿠아리움.", ["아이랑", "실내", "비오는날"]],
       [29, "attraction", "museum", "올드 멜버른 감옥", "Old Melbourne Gaol", -37.8078, 144.9653, "377 Russell St, Melbourne VIC 3000", "네드 켈리가 갇혔던 19세기 감옥. 으스스한 야간 투어도 있어요.", ["역사", "이색체험", "실내"]],
       [30, "attraction", "graffiti", "AC/DC 레인", "AC/DC Lane", -37.8162, 144.9713, "AC/DC Ln, Melbourne VIC 3000", "록밴드 AC/DC 이름을 딴 골목. 록 음악 그래피티와 바가 있어요.", ["그래피티", "골목", "음악"]],
-      [31, "attraction", "graffiti", "센터 플레이스", "Centre Place", -37.8159, 144.9655, "Centre Pl, Melbourne VIC 3000", "디그레이브스와 이어지는 좁은 골목. 작은 카페와 그래피티가 빼곡해요.", ["골목", "카페거리", "인생샷건짐"]],
-      [32, "attraction", "museum", "멜버른 타운홀", "Melbourne Town Hall", -37.8150, 144.9666, "90-130 Swanston St, Melbourne VIC 3000", "시계탑이 있는 시청 건물. 코미디 페스티벌 공연장으로도 쓰여요.", ["건축", "역사", "공연"]],
+      [31, "attraction", "centrePlace", "센터 플레이스", "Centre Place", -37.8159, 144.9655, "Centre Pl, Melbourne VIC 3000", "디그레이브스와 이어지는 좁은 골목. 작은 카페와 그래피티가 빼곡해요.", ["골목", "카페거리", "인생샷건짐"]],
+      [32, "attraction", "townHall", "멜버른 타운홀", "Melbourne Town Hall", -37.8150, 144.9666, "90-130 Swanston St, Melbourne VIC 3000", "시계탑이 있는 시청 건물. 코미디 페스티벌 공연장으로도 쓰여요.", ["건축", "역사", "공연"]],
       [33, "attraction", "beach", "세인트킬다 비치", "St Kilda Beach", -37.8676, 144.9740, "Jacka Blvd, St Kilda VIC 3182", "트램 타고 갈 수 있는 해변. 노을 맛집이에요.", ["바다", "노을", "트램여행"]],
       [34, "attraction", "bridge", "세인트킬다 피어", "St Kilda Pier", -37.8641, 144.9685, "Pier Rd, St Kilda VIC 3182", "해 질 녘이면 작은 리틀 펭귄을 볼 수 있는 부두.", ["펭귄", "노을", "바다"]],
       [35, "attraction", "wheel", "루나 파크", "Luna Park Melbourne", -37.8679, 144.9767, "18 Lower Esplanade, St Kilda VIC 3182", "커다란 웃는 얼굴 입구로 유명한 100년 넘은 놀이공원.", ["놀이공원", "레트로", "인생샷건짐"]],
       [36, "attraction", "beach", "브라이턴 배싱 박스", "Brighton Bathing Boxes", -37.9161, 144.9866, "Dendy St Beach, Brighton VIC 3186", "알록달록한 작은 탈의실 박스가 해변을 따라 늘어서 있어요.", ["바다", "인생샷건짐", "알록달록"]],
-      [37, "attraction", "graffiti", "브런즈윅 스트리트", "Brunswick Street, Fitzroy", -37.7988, 144.9784, "Brunswick St, Fitzroy VIC 3065", "빈티지숍, 바, 카페가 모인 피츠로이의 힙한 거리.", ["힙한거리", "빈티지", "바"]],
+      [37, "attraction", "brunswickSt", "브런즈윅 스트리트", "Brunswick Street, Fitzroy", -37.7988, 144.9784, "Brunswick St, Fitzroy VIC 3065", "빈티지숍, 바, 카페가 모인 피츠로이의 힙한 거리.", ["힙한거리", "빈티지", "바"]],
       [38, "attraction", "market", "사우스 멜버른 마켓", "South Melbourne Market", -37.8324, 144.9566, "322-326 Coventry St, South Melbourne VIC 3205", "로컬이 사랑하는 시장. 가리비 요리와 딤섬이 유명해요.", ["시장", "주말추천", "먹방"]],
       [39, "attraction", "beach", "앨버트 파크 호수", "Albert Park Lake", -37.8460, 144.9695, "Lakeside Dr, Albert Park VIC 3206", "한 바퀴 5km 남짓한 호수. F1 그랑프리 서킷이기도 해요.", ["산책", "러닝", "호수"]],
       [40, "attraction", "museum", "멜버른 대학교", "University of Melbourne", -37.7982, 144.9610, "Parkville VIC 3010", "고풍스러운 석조 건물과 정원이 예쁜 캠퍼스.", ["캠퍼스", "산책", "건축"]],
@@ -4158,6 +4238,9 @@
       };
       (serverPhotos || []).forEach(push);
       Object.entries(state.comments || {}).forEach(([pid, arr]) => (arr || []).forEach(c => push({ ...c, date: c.taken || c.date, placeId: Number(pid) })));
+      // 정렬: 인기순은 장소 Save 수, 오래된순은 거꾸로 (기본·최신순은 새 사진부터)
+      if (sortMode === "oldest") list.reverse();
+      else if (sortMode === "popular") list.sort((a, b) => (likeCounts[b.placeId] || 0) - (likeCounts[a.placeId] || 0));
       return list;
     }
 
@@ -5922,6 +6005,7 @@
       state.page = 0;
       renderSheet();
       renderMarkers();
+      if (galleryOn()) { galleryPage = 0; renderGallery(); }
     });
 
     let toastTimer = null;

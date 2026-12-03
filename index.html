@@ -23,6 +23,8 @@
       --shadow: 0 12px 30px rgba(101, 45, 23, 0.12);
       --header-h: 70px;
       --footer-h: 80px;
+      /* 영어는 Faculty Glyphic, 한글은 Gowun Dodum 으로 */
+      --font: 'Faculty Glyphic', 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +35,7 @@
       overflow: hidden;
       background: var(--bg);
       color: var(--brown);
-      font-family: 'Faculty Glyphic', 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
+      font-family: var(--font);
       -webkit-font-smoothing: antialiased;
     }
 
@@ -349,6 +351,7 @@
     }
 
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
+    .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
     .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }
 
     /* 지도 핀: position 은 지도 라이브러리(absolute)에 맡겨요 */
@@ -457,14 +460,14 @@
     }
 
     .place-title { font-size: 23px; font-weight: 400; line-height: 1.2; }
-    .place-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 3px; font-family: 'Gowun Dodum', sans-serif; }
+    .place-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 3px; font-family: var(--font); }
     .place-address { font-size: 12px; color: var(--ink-sub); margin-top: 8px; line-height: 1.45; }
 
     .place-desc {
       margin-top: 14px;
       font-size: 14px;
       line-height: 1.7;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
       color: #4A2A1C;
     }
 
@@ -475,7 +478,7 @@
       padding: 9px 12px;
       border-radius: 12px;
       line-height: 1.5;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
     }
 
     .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
@@ -488,7 +491,7 @@
       background: var(--soft);
       color: var(--brown);
       font-size: 12.5px;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
@@ -511,7 +514,7 @@
       justify-content: center;
       gap: 6px;
       text-decoration: none;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
       transition: background 0.15s;
     }
 
@@ -522,7 +525,7 @@
 
     .comments-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
     .section-heading { font-size: 15px; margin-bottom: 10px; }
-    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; font-family: 'Gowun Dodum', sans-serif; }
+    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; font-family: var(--font); }
     .comment-item { background: var(--soft); border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.5; }
     .comment-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-sub); margin-bottom: 2px; }
     .comment-author { font-weight: 700; color: var(--brown); }
@@ -536,7 +539,7 @@
       border-radius: 10px;
       padding: 9px 11px;
       font-size: 13.5px;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
       outline: none;
     }
 
@@ -566,9 +569,9 @@
     .course-panel.open { transform: translateX(0); }
     .course-header { padding: 16px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
     .course-title { font-size: 18px; }
-    .course-stats { font-size: 12px; color: var(--ink-sub); margin-top: 3px; font-family: 'Gowun Dodum', sans-serif; }
+    .course-stats { font-size: 12px; color: var(--ink-sub); margin-top: 3px; font-family: var(--font); }
     .course-list { padding: 0 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-    .course-empty { text-align: center; padding: 18px 10px 24px; color: var(--ink-sub); font-size: 13px; line-height: 1.6; font-family: 'Gowun Dodum', sans-serif; }
+    .course-empty { text-align: center; padding: 18px 10px 24px; color: var(--ink-sub); font-size: 13px; line-height: 1.6; font-family: var(--font); }
     .course-item { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 12px; padding: 8px 10px; cursor: pointer; }
     .course-item:hover { background: #EEE6CE; }
 
@@ -587,7 +590,7 @@
 
     .course-item-info { flex: 1; min-width: 0; }
     .course-item-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .course-item-cat { font-size: 11px; color: var(--ink-sub); font-family: 'Gowun Dodum', sans-serif; }
+    .course-item-cat { font-size: 11px; color: var(--ink-sub); font-family: var(--font); }
     .course-item-controls { display: flex; gap: 3px; }
 
     .mini-btn {
@@ -689,7 +692,7 @@
 
     .modal-header { padding: 18px 20px 6px; display: flex; align-items: center; justify-content: space-between; }
     .modal-title { font-size: 20px; }
-    .modal-body { padding: 12px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: 'Gowun Dodum', sans-serif; }
+    .modal-body { padding: 12px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: var(--font); }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label { font-size: 12.5px; font-weight: 700; }
     .form-hint { font-size: 11.5px; color: var(--ink-sub); font-weight: 400; }
@@ -778,7 +781,7 @@
       gap: 12px;
       font-size: 13.5px;
       white-space: nowrap;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
     }
 
     .pick-banner.active { display: flex; }
@@ -794,7 +797,7 @@
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
-      font-family: 'Gowun Dodum', sans-serif;
+      font-family: var(--font);
       z-index: 1200;
       opacity: 0;
       pointer-events: none;
@@ -1414,10 +1417,12 @@
       sushi: `<svg viewBox="0 0 120 120">
           <rect x="10" y="78" width="100" height="10" rx="4" fill="#B98B5C"/>
           <rect x="18" y="88" width="10" height="8" fill="#A07548"/><rect x="92" y="88" width="10" height="8" fill="#A07548"/>
-          <rect x="20" y="58" width="36" height="20" rx="9" fill="#FBF6EC"/>
+          <rect x="20" y="58" width="36" height="20" rx="9" fill="#FFFFFD" stroke="#DCD2C1" stroke-width="1.6"/>
+          <path d="M27 70h4M36 73h4M45 69h4" stroke="#E6DED0" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M18 60c4-12 36-12 40 0-8 6-32 6-40 0z" fill="#F08C6A"/>
           <path d="M26 56l4 6M36 54l4 7M46 55l4 6" stroke="#FBD3C2" stroke-width="2.4" stroke-linecap="round"/>
-          <rect x="64" y="56" width="36" height="22" rx="10" fill="#FBF6EC"/>
+          <rect x="64" y="56" width="36" height="22" rx="10" fill="#FFFFFD" stroke="#DCD2C1" stroke-width="1.6"/>
+          <path d="M70 70h4M90 73h4" stroke="#E6DED0" stroke-width="1.6" stroke-linecap="round"/>
           <path d="M62 60c4-12 38-12 40 0-8 6-32 6-40 0z" fill="#F7C9C0"/>
           <rect x="78" y="54" width="8" height="24" fill="#2F3E4E"/></svg>`,
       curry: `<svg viewBox="0 0 120 120">
@@ -2613,7 +2618,7 @@
 
     const MAP_STYLE = {
       version: 8,
-      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      glyphs: new URL("fonts/", window.location.href).href + "{fontstack}/{range}.pbf",
       sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
       layers: [
         { id: "background", type: "background", paint: { "background-color": COLORS.paper } },
@@ -2652,13 +2657,13 @@
         },
         {
           id: "water-name", type: "symbol", source: "omt", "source-layer": "waterway", minzoom: 12,
-          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["Noto Sans Italic"], "text-size": 12, "text-letter-spacing": 0.1 },
+          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["FacultyGlyphic"], "text-size": 12, "text-letter-spacing": 0.1 },
           paint: { "text-color": COLORS.waterText, "text-halo-color": COLORS.water, "text-halo-width": 1 }
         },
         {
           id: "road-name", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15,
           filter: ["match", ["get", "class"], ["primary", "secondary", "tertiary"], true, false],
-          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["Noto Sans Italic"], "text-size": 11 },
+          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["FacultyGlyphic"], "text-size": 11 },
           paint: { "text-color": COLORS.roadText, "text-halo-color": COLORS.paper, "text-halo-width": 1.4 }
         }
       ]

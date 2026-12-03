@@ -1209,10 +1209,26 @@
         max-width: none;
         height: 60vh;
         transform: translateY(calc(100% + 90px));
-        z-index: 50;
+        z-index: 51; /* 내 코스 창 위로: 코스에서 장소를 누르면 장소 창이 위에 떠요 */
       }
 
       .place-drawer.open { transform: translateY(0); }
+      /* 폰: 내 코스도 장소 창처럼 아래에서 올라오는 넓은 창으로 (지도 칸 안에 갇히지 않게) */
+      .course-panel {
+        position: fixed;
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 74px;
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - var(--header-h) - var(--footer-h) - 22px);
+        z-index: 50;
+        transform: translateY(calc(100% + 90px));
+      }
+      .course-panel.open { transform: translateY(0); }
+      .course-panel.open.picking { transform: translateY(calc(100% + 90px)); } /* 지도에서 집 위치 고르는 동안은 내려가요 */
+      .course-list { min-height: 0; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
       .drawer-banner { height: 84px; }
       .drawer-banner svg { width: 68px; height: 68px; }
       .drawer-banner .banner-stamp { width: 72px; height: 48px; left: calc(50% + 10px); bottom: 4px; }
@@ -5628,6 +5644,7 @@
       closeAddModal();
       pickBanner.querySelector("[data-i18n]").textContent = t(pickPurpose === "home" ? "pickHome" : "pickHint");
       pickBanner.classList.add("active");
+      document.getElementById("coursePanel").classList.add("picking");
       map.getCanvas().style.cursor = "crosshair";
       map.once("click", e => {
         if (!state.isPickMode) return;
@@ -5674,6 +5691,7 @@
     function stopMapPickMode() {
       state.isPickMode = false;
       pickBanner.classList.remove("active");
+      document.getElementById("coursePanel").classList.remove("picking");
       if (map) map.getCanvas().style.cursor = "";
     }
 

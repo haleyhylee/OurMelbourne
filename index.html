@@ -233,7 +233,7 @@
     .sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
     .sticker:hover, .sticker.hover, .sticker.active { transform: translate(-50%, -50%) rotate(0deg) scale(1.1); z-index: 2; }
     /* Save 한 장소는 그림 오른쪽 위에 크레용 하트 */
-    .sticker .sticker-heart { position: absolute; right: 0; top: 4px; width: 20px; height: 20px; display: none; pointer-events: none; transform: rotate(12deg); }
+    .sticker .sticker-heart { position: absolute; left: var(--hx, 70%); top: var(--hy, 4px); width: 20px; height: 20px; display: none; pointer-events: none; transform: rotate(12deg); }
     .sticker.saved .sticker-heart { display: block; }
     .sticker.saved.pop .sticker-heart { animation: heartPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes heartPop { 0% { transform: rotate(12deg) scale(0); } 100% { transform: rotate(12deg) scale(1); } }
@@ -286,7 +286,7 @@
       padding-right: 6px;
     }
 
-    .legend-item .num { display: inline-block; width: 14px; margin-right: 5px; text-align: right; }
+    .legend-item .num { display: inline-block; width: 14px; margin-right: 5px; text-align: center; }
     .legend-item:hover, .legend-item.active { text-decoration: underline; text-underline-offset: 2px; }
 
     .preview-bubble {
@@ -3001,6 +3001,7 @@
       prevPageBtn.disabled = state.page === 0;
       nextPageBtn.disabled = state.page >= pages - 1;
       fitSheet();
+      placeStickerHearts();
     }
 
     function fitSheet() {
@@ -3019,6 +3020,20 @@
 
     // 리스트에 마우스를 올려도 해당 그림이 스티커 hover 처럼 움직여요
     const STICKER_HEART = `<svg class="sticker-heart" viewBox="0 0 24 22" aria-hidden="true"><g filter="url(#crayon)"><path d="M12 21C5.5 16.3 1.5 12.6 1.5 7.8 1.5 4.3 4.1 1.8 7.2 1.8c2 0 3.7 1 4.8 2.7 1.1-1.7 2.8-2.7 4.8-2.7 3.1 0 5.7 2.5 5.7 6 0 4.8-4 8.5-10.5 13.2z" fill="#D9415B"/></g></svg>`;
+
+    // 하트를 그림의 실제 오른쪽 위 모서리에 붙여요 (그림마다 여백이 달라서 직접 재요)
+    function placeStickerHearts() {
+      sheetEl.querySelectorAll(".sticker").forEach(st => {
+        const g = st.querySelector("svg:not(.sticker-heart) > g");
+        if (!g) return;
+        let box;
+        try { box = g.getBBox(); } catch (err) { return; }
+        if (!box.width) return;
+        const k = st.offsetWidth / 120;
+        st.style.setProperty("--hx", `${Math.round((box.x + box.width) * k - 14)}px`);
+        st.style.setProperty("--hy", `${Math.round((box.y + box.height * 0.14) * k - 10)}px`);
+      });
+    }
 
     function markStickerHover(placeId) {
       sheetEl.querySelectorAll(".sticker.hover").forEach(el => el.classList.remove("hover"));

@@ -431,7 +431,8 @@
     /* 지도 위 집 표시와 같은 모양: 갈색 바탕 + 크림색 집 */
     .maplibregl-ctrl-group.home-ctrl { background: #652D17 !important; border: 2px solid #FEFCF0; border-radius: 50% !important; box-shadow: 0 2px 4px rgba(101, 45, 23, 0.25) !important; width: 34px; height: 34px; margin-left: auto; display: flex; align-items: center; justify-content: center; }
     .maplibregl-ctrl-group.home-ctrl button { width: 30px; height: 30px; border-radius: 50%; }
-    .maplibregl-ctrl-group.home-ctrl button:hover { background-color: #7A3A20 !important; }
+    .maplibregl-ctrl-group.home-ctrl button, .maplibregl-ctrl-group.home-ctrl button:hover { background-color: #652D17 !important; }
+    @media (hover: hover) { .maplibregl-ctrl-group.home-ctrl button:hover { background-color: #7A3A20 !important; } }
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
     .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
     .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }

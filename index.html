@@ -429,7 +429,8 @@
 
     .home-ctrl button { display: flex !important; align-items: center; justify-content: center; }
     /* 지도 위 집 표시와 같은 모양: 갈색 바탕 + 크림색 집 */
-    .maplibregl-ctrl-group.home-ctrl { background: #652D17 !important; border-color: #652D17; }
+    .maplibregl-ctrl-group.home-ctrl { background: #652D17 !important; border: 2px solid #FEFCF0; border-radius: 50% !important; box-shadow: 0 2px 4px rgba(101, 45, 23, 0.25) !important; width: 34px; height: 34px; margin-left: auto; display: flex; align-items: center; justify-content: center; }
+    .maplibregl-ctrl-group.home-ctrl button { width: 30px; height: 30px; border-radius: 50%; }
     .maplibregl-ctrl-group.home-ctrl button:hover { background-color: #7A3A20 !important; }
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
     .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
@@ -2393,6 +2394,95 @@
           <path d="M72 14l8 48M58 36l36-4" stroke="#F4A58E" stroke-width="2.4"/>
           <path d="M80 62c-6 10 4 14-2 22s-14 6-18 14" stroke="#8A6A4A" stroke-width="2" fill="none"/>
           <path d="M80 70l-6 2 4 4zM76 82l-6-1 3 5z" fill="#F2C94C"/></svg>`,
+      // ---- 도서관들 (건물 특징) ----
+      cityLib: `<svg viewBox="0 0 120 120">
+          <rect x="26" y="18" width="68" height="80" fill="#C9785A"/>
+          <rect x="22" y="14" width="76" height="7" fill="#B0634A"/>
+          <path d="M34 36v-6a6 6 0 0 1 12 0v6zM54 36v-6a6 6 0 0 1 12 0v6zM74 36v-6a6 6 0 0 1 12 0v6z" fill="#FBF1E0"/>
+          <path d="M34 58v-6a6 6 0 0 1 12 0v6zM54 58v-6a6 6 0 0 1 12 0v6zM74 58v-6a6 6 0 0 1 12 0v6z" fill="#FBF1E0"/>
+          <rect x="26" y="64" width="68" height="34" fill="#F3E7CF"/>
+          <path d="M22 64h76l-4 10H26z" fill="#5E8A62"/>
+          <path d="M30 64l-2 10M42 64v10M54 64v10M66 64v10M78 64v10M90 64l2 10" stroke="#FBF1E0" stroke-width="4"/>
+          <rect x="32" y="78" width="22" height="18" fill="#E9C894"/><rect x="62" y="78" width="12" height="20" fill="#6B4A35"/>
+          <rect x="78" y="80" width="12" height="9" rx="2" fill="#FBF6EC"/><path d="M90 82q4 0 4 3t-4 3" stroke="#FBF6EC" stroke-width="2" fill="none"/>
+          <ellipse cx="60" cy="100" rx="48" ry="4" fill="#E6D8BC"/></svg>`,
+      baillieu: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="98" rx="54" ry="7" fill="#BFD39A"/>
+          <rect x="16" y="30" width="88" height="60" fill="#EDE3CF"/>
+          <rect x="16" y="26" width="88" height="6" fill="#D9C9A8"/>
+          <rect x="20" y="36" width="80" height="44" fill="#A7B9A8"/>
+          <path d="M30 36v44M40 36v44M50 36v44M60 36v44M70 36v44M80 36v44M90 36v44" stroke="#EDE3CF" stroke-width="3"/>
+          <path d="M20 51h80M20 66h80" stroke="#EDE3CF" stroke-width="2.4"/>
+          <rect x="50" y="80" width="20" height="10" fill="#6B4A35"/>
+          <circle cx="12" cy="80" r="10" fill="#8DB06A"/><rect x="11" y="86" width="3" height="10" fill="#7A5A3E"/></svg>`,
+      kathleenSyme: `<svg viewBox="0 0 120 120">
+          <rect x="14" y="34" width="58" height="62" fill="#B95E46"/>
+          <path d="M10 34h66l-6-8H16z" fill="#8A4434"/>
+          <path d="M22 54v-8a6 6 0 0 1 12 0v8zM40 54v-8a6 6 0 0 1 12 0v8zM58 54v-6a5 5 0 0 1 10 0v6z" fill="#FBF1E0"/>
+          <path d="M22 78v-8a6 6 0 0 1 12 0v8zM40 78v-8a6 6 0 0 1 12 0v8z" fill="#FBF1E0"/>
+          <path d="M14 60h58M14 84h58" stroke="#F3E7CF" stroke-width="2"/>
+          <rect x="58" y="80" width="10" height="16" fill="#6B4A35"/>
+          <rect x="72" y="50" width="36" height="46" fill="#F3EAD6"/>
+          <rect x="76" y="56" width="28" height="34" fill="#E9C894"/>
+          <path d="M85 56v34M95 56v34M76 73h28" stroke="#F3EAD6" stroke-width="2"/>
+          <ellipse cx="60" cy="98" rx="52" ry="4" fill="#E6D8BC"/></svg>`,
+      narrmLib: `<svg viewBox="0 0 120 120">
+          <path d="M10 40h100v52H10z" fill="#C7955E"/>
+          <path d="M14 40l12 22 12-22 12 22 12-22 12 22 12-22 12 22 8-14" stroke="#E2B47C" stroke-width="3" fill="none"/>
+          <rect x="10" y="64" width="100" height="28" fill="#F1DDB6"/>
+          <path d="M26 64v28M42 64v28M58 64v28M74 64v28M90 64v28" stroke="#C7955E" stroke-width="2.4"/>
+          <circle cx="34" cy="80" r="3" fill="#6B4A35"/><circle cx="66" cy="78" r="3" fill="#6B4A35"/><circle cx="84" cy="81" r="3" fill="#6B4A35"/>
+          <path d="M8 40h104" stroke="#8A6A4A" stroke-width="4"/>
+          <circle cx="24" cy="34" r="7" fill="#8DB06A"/><circle cx="48" cy="33" r="8" fill="#9DBE78"/><circle cx="76" cy="34" r="7" fill="#8DB06A"/><circle cx="98" cy="33" r="6" fill="#9DBE78"/>
+          <ellipse cx="60" cy="96" rx="54" ry="4" fill="#E6D8BC"/></svg>`,
+      northMelbLib: `<svg viewBox="0 0 120 120">
+          <rect x="70" y="14" width="18" height="40" fill="#D9C39A"/>
+          <path d="M66 14l13-10 13 10z" fill="#8A6A4A"/>
+          <circle cx="79" cy="28" r="6" fill="#FBF6EC"/><path d="M79 24v4l3 2" stroke="#6B4A35" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <rect x="16" y="44" width="80" height="52" fill="#E0A06A"/>
+          <path d="M12 44h88v-6H40l-6-6-6 6H12z" fill="#C47E4C"/>
+          <rect x="24" y="54" width="14" height="16" rx="2" fill="#FBF1E0"/><rect x="46" y="54" width="14" height="16" rx="2" fill="#FBF1E0"/><rect x="68" y="54" width="14" height="16" rx="2" fill="#FBF1E0"/>
+          <path d="M24 92V82a8 8 0 0 1 16 0v10z" fill="#6B4A35"/>
+          <rect x="46" y="78" width="36" height="14" fill="#F3E7CF"/><path d="M50 85h28" stroke="#C9504B" stroke-width="3"/>
+          <ellipse cx="58" cy="98" rx="50" ry="4" fill="#E6D8BC"/></svg>`,
+      littleLib: `<svg viewBox="0 0 120 120">
+          <path d="M28 34L60 14l32 20z" fill="#C9504B"/>
+          <rect x="32" y="34" width="56" height="52" rx="3" fill="#E2B47C"/>
+          <rect x="38" y="40" width="44" height="40" rx="2" fill="#FBF1E0"/>
+          <path d="M38 60h44" stroke="#C7955E" stroke-width="3"/>
+          <rect x="42" y="44" width="5" height="14" fill="#7FA06A"/><rect x="48" y="46" width="5" height="12" fill="#E9B44C"/><rect x="54" y="43" width="6" height="15" fill="#E28A84"/><rect x="62" y="45" width="5" height="13" fill="#9C7FB8"/><rect x="69" y="47" width="9" height="4" fill="#C9504B"/><rect x="69" y="52" width="9" height="5" fill="#E9B44C"/>
+          <rect x="42" y="64" width="6" height="14" fill="#C9504B"/><rect x="50" y="66" width="5" height="12" fill="#86B5B0"/><path d="M58 78l8-12 4 2-8 12z" fill="#E9B44C"/><rect x="72" y="65" width="6" height="13" fill="#7FA06A"/>
+          <circle cx="78" cy="62" r="2" fill="#8A6A4A"/>
+          <rect x="56" y="86" width="8" height="10" fill="#8A6A4A"/>
+          <ellipse cx="60" cy="98" rx="26" ry="4" fill="#E6D8BC"/></svg>`,
+      libForecourt: `<svg viewBox="0 0 120 120">
+          <rect x="8" y="16" width="104" height="8" fill="#D9C39A"/>
+          <rect x="16" y="24" width="8" height="34" fill="#F3E7CF"/><rect x="36" y="24" width="8" height="34" fill="#F3E7CF"/><rect x="76" y="24" width="8" height="34" fill="#F3E7CF"/><rect x="96" y="24" width="8" height="34" fill="#F3E7CF"/>
+          <rect x="52" y="30" width="16" height="28" fill="#6B4A35"/>
+          <path d="M8 58h104v5H8zM4 63h112v5H4z" fill="#E2D2B0"/>
+          <path d="M0 74q60-10 120 0v34H0z" fill="#A9C78A"/>
+          <path d="M30 92l26-6 14 10-26 6z" fill="#E28A84"/><path d="M38 92l22-5M44 97l22-5" stroke="#F7D3CF" stroke-width="2"/>
+          <path d="M74 86q6-4 12 0v6q-6-4-12 0z" fill="#FBF6EC"/><path d="M86 86q6-4 12 0v6q-6-4-12 0z" fill="#F3EAD6"/>
+          <circle cx="20" cy="86" r="4" fill="#C9504B"/><rect x="17" y="90" width="6" height="8" rx="2" fill="#7FA6C9"/></svg>`,
+      eastMelbLib: `<svg viewBox="0 0 120 120">
+          <circle cx="98" cy="58" r="16" fill="#8DB06A"/><circle cx="108" cy="72" r="10" fill="#9DBE78"/><rect x="96" y="70" width="4" height="26" fill="#7A5A3E"/>
+          <path d="M12 46l28-14 28 14 20-10v60H12z" fill="#EDE3CF"/>
+          <path d="M12 46l28-14 28 14 20-10" stroke="#8A6A4A" stroke-width="4" fill="none" stroke-linejoin="round"/>
+          <rect x="18" y="54" width="64" height="30" fill="#E9C894"/>
+          <path d="M26 54v30M34 54v30M42 54v30M50 54v30M58 54v30M66 54v30M74 54v30" stroke="#B48F62" stroke-width="2.6"/>
+          <rect x="12" y="84" width="76" height="12" fill="#B95E46"/>
+          <rect x="44" y="84" width="12" height="12" fill="#6B4A35"/>
+          <ellipse cx="60" cy="98" rx="52" ry="4" fill="#E6D8BC"/></svg>`,
+      athenaeum: `<svg viewBox="0 0 120 120">
+          <path d="M58 6h4v4h-4z" fill="#B9A88F"/><circle cx="60" cy="12" r="3" fill="#B9A88F"/><path d="M56 15h8l2 12h-12z" fill="#B9A88F"/><path d="M66 10v18" stroke="#B9A88F" stroke-width="1.6"/>
+          <path d="M20 40L60 26l40 14z" fill="#E7D3AE"/>
+          <rect x="16" y="40" width="88" height="6" fill="#C9785A"/>
+          <rect x="18" y="46" width="84" height="50" fill="#F1E3C6"/>
+          <rect x="22" y="46" width="6" height="50" fill="#E7D3AE"/><rect x="92" y="46" width="6" height="50" fill="#E7D3AE"/><rect x="40" y="46" width="5" height="50" fill="#E7D3AE"/><rect x="75" y="46" width="5" height="50" fill="#E7D3AE"/>
+          <path d="M30 66v-8a5 5 0 0 1 8 0v8zM82 66v-8a5 5 0 0 1 8 0v8zM50 64v-6a10 10 0 0 1 20 0v6z" fill="#9E3B4A"/>
+          <path d="M50 96V80a10 10 0 0 1 20 0v16z" fill="#6B4A35"/>
+          <rect x="16" y="72" width="88" height="3" fill="#C9785A"/>
+          <ellipse cx="60" cy="98" rx="50" ry="4" fill="#E6D8BC"/></svg>`,
       openBook: `<svg viewBox="0 0 120 120">
           <ellipse cx="60" cy="96" rx="46" ry="6" fill="#E9DFC9"/>
           <path d="M12 34c18-6 34-4 48 6v52c-14-10-30-12-48-6z" fill="#FBF6EC"/>
@@ -2806,6 +2896,7 @@
 
     // 장소마다 그 장소에 맞는 그림
     const PLACE_ART = {
+      50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
       1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "curry", 6: "pasta",
       7: "fedSquare", 8: "sprayCan", 9: "cafeTable", 10: "arcade", 11: "arcade", 12: "shoppingBag",
       13: "church", 14: "stPatricks", 15: "ngv", 16: "rotunda", 17: "shrine", 18: "dinosaur",
@@ -2814,7 +2905,7 @@
       31: "graffiti", 32: "clockTower", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
       37: "graffiti", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
       43: "bridge", 44: "flagstaff", 45: "elephant", 46: "suitcase", 47: "shotTower", 48: "convent", 49: "lantern",
-      50: "books", 51: "bookBoat", 52: "openBook", 53: "books",
+      51: "bookBoat",
       54: "takeaway", 55: "toteBag", 56: "coffee", 57: "espresso", 58: "skillet", 59: "sevenSeedsBag",
       60: "pancakes", 61: "pourOver", 62: "avoToast", 63: "avoToast", 64: "pancakes", 65: "coffee",
       66: "espresso", 67: "cake", 68: "takeaway", 69: "stAliBag", 70: "bagel", 71: "jadeCup",
@@ -2836,18 +2927,19 @@
       73: { "#C98A4B": "#2B2826", "#E9C894": "#55504C", "#F3E0C2": "#3E3A36", "#DCC7A6": "#2B2826", "#6B4A35": "#B98B5C" }, // Code Black
       // 원두 봉투
       // 테이크아웃 컵
-      68: { "#4A3B32": "#5E8F8A", "#5C4A3E": "#4E7C77", "#C98A4B": "#E2C08A" },
+      68: { "#4A3B32": "#C9504B", "#5C4A3E": "#B04440", "#C98A4B": "#E2C08A" },
       81: { "#4A3B32": "#C9504B", "#5C4A3E": "#B04440", "#C98A4B": "#F2C94C" },
       // 에스프레소
       66: { "#C9504B": "#4E7C5A" },
-      72: { "#C9504B": "#7FA6C9" },
+      72: { "#C9504B": "#E9B44C" },
+      74: { "#6FA39C": "#D98A5F", "#8FC0B8": "#EBB08C", "#5E8F8A": "#B86F48" },
       120: { "#C9504B": "#E9B44C" },
       // 핫케이크 / 와플
       64: { "#5A6FA8": "#C9504B", "#6A7FB8": "#D9655F", "#F7D488": "#F7C9C0" },
       122: { "#E3A04E": "#D9A15E", "#EBB062": "#E3AE6A", "#F7D488": "#7A4B32", "#5A6FA8": "#F2C94C", "#6A7FB8": "#F7DE87" },
       // 국수 그릇
-      102: { "#E26D4F": "#5E8F8A", "#C2553B": "#4E7C77", "#F5E0B8": "#F2C08A" },
-      115: { "#E26D4F": "#7FA6C9", "#C2553B": "#5E86AE", "#F5E0B8": "#F3E3C2" },
+      102: { "#E26D4F": "#9E3B4A", "#C2553B": "#83303D", "#F5E0B8": "#F2C08A" },
+      115: { "#E26D4F": "#E0A44A", "#C2553B": "#C48A35", "#F5E0B8": "#F3E3C2" },
       121: { "#E26D4F": "#E9B44C", "#C2553B": "#D49E35" },
       // 만두 찜기
       98: { "#D9B57A": "#3E3A36", "#C49A5E": "#2B2826", "#FBF1DE": "#FBE0E4", "#FFF8EA": "#FDECEF" },
@@ -2863,20 +2955,12 @@
       96: { "#E39C3E": "#C9573C", "#C9673A": "#F2C96B" },
       // 파스타
       6: { "#F0BF5C": "#3E3A36", "#F8D88E": "#5A5450" }, // 오징어 먹물
-      87: { "#E9DCC0": "#C9D6E3", "#E26D4F": "#C9504B" },
+      87: { "#E26D4F": "#C9504B" },
       104: { "#E9DCC0": "#F2C2C8", "#E26D4F": "#9BBF5A" },
       // 건물·공원·거리
       11: { "#B8CEBE": "#C9D6E3", "#EADBC0": "#F2D9C0", "#D9C3A0": "#D9A88A" },
       14: { "#B9A47E": "#7E8A93", "#D9C39A": "#9AA6AE", "#E6D3AE": "#B9C3C9" },
       37: { "#E26D4F": "#C9B2DE", "#7FA6C9": "#F28C7A", "#F2C94C": "#7FA06A" },
-      53: { "#C9504B": "#7FA6C9", "#E9B44C": "#E28A84", "#7FA06A": "#E9B44C" },
-      // 도서관: 책 더미 / 펼친 책 색을 곳마다 다르게
-      135: { "#C9504B": "#9C7FB8", "#E9B44C": "#86B5B0", "#7FA06A": "#E2A3A0", "#6F9A73": "#C9504B", "#E28A84": "#D9CBEA" },
-      136: { "#C9504B": "#E9B44C", "#E9B44C": "#7FA6C9", "#7FA06A": "#C9504B", "#6F9A73": "#4A6FA5", "#E28A84": "#F5D98A" },
-      138: { "#C9504B": "#4F7A5F", "#E9B44C": "#D9B57A", "#7FA06A": "#2F3E4E", "#6F9A73": "#E26D4F", "#E28A84": "#9DBCA8" },
-      134: { "#6F9A73": "#C9504B", "#D7C8A9": "#E2B8A8" },
-      137: { "#6F9A73": "#7FA6C9", "#D7C8A9": "#BFD0DC" },
-      139: { "#6F9A73": "#9E3B4A", "#D7C8A9": "#D9BFA6" },
       // 그 밖의 음식
       82: { "#3E3A36": "#2F3E4E", "#D9573F": "#E39C3E" },
       80: { "#C9DDE3": "#F2D9C0", "#E2D6BE": "#3E3A36" },
@@ -2885,7 +2969,7 @@
       114: { "#F4B6B6": "#B7D3A0", "#D9534F": "#F2C94C" },
       117: { "#D59A55": "#B9763F", "#E3A866": "#C98A4B", "#F28C7A": "#F7E3B8", "#9BBF5A": "#E9DCC0" },
       83: { "#EE9AAE": "#F7E3B8" },
-      78: { "#B7D3A0": "#C9B2DE", "#F4C2C2": "#F2C94C" },
+      78: { "#B7D3A0": "#E8A0B4", "#F4C2C2": "#F2C94C" },
       89: { "#2F3E4E": "#C9504B", "#24313E": "#A83F3B" },
       113: { "#F2B1A6": "#A9D3C9", "#F7D0C8": "#CBE6DF", "#C9504B": "#7FA06A" },
       95: { "#9E3B4A": "#F2D98A" },
@@ -2936,13 +3020,15 @@
     }
 
     // 색을 HSL 로 돌려요 (회색·흰색처럼 색이 거의 없는 건 그대로)
-    function rotateHex(hex, deg) {
+    function rotateHex(hex, deg, avoidBlue) {
       const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
       const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
       const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
       if (sat < 0.2 || l > 0.9 || l < 0.12) return hex;
       let h = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
       h = ((h * 60 + deg) % 360 + 360) % 360;
+      // 음식·카페는 파랑·하늘·보라가 되면 맛없어 보여서 반대쪽(따뜻한 색)으로 보내요
+      if (avoidBlue && h > 160 && h < 300) h = (h + 180) % 360;
       // 사이트 그림처럼 부드럽게: 채도는 낮추고 너무 어두운/밝은 건 가운데로
       const sat2 = Math.min(sat, 0.42), l2 = Math.min(0.78, Math.max(0.4, l));
       const c = (1 - Math.abs(2 * l2 - 1)) * sat2, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l2 - c / 2;
@@ -2962,7 +3048,8 @@
         const rank = state.places.filter(p => p.id >= CUSTOM_ID_START && p.id < place.id && artKeyFor(p) === key).length;
         const step = Math.floor(rank / 2) + 1;
         const deg = ((rank % 2 ? -1 : 1) * (step * 35 + Math.floor(rank / 10) * 11) % 360 + 360) % 360;
-        svg = svg.replace(/#[0-9A-Fa-f]{6}/g, c => rotateHex(c.toUpperCase(), deg));
+        const food = place.category === "food" || place.category === "cafe";
+        svg = svg.replace(/#[0-9A-Fa-f]{6}/g, c => rotateHex(c.toUpperCase(), deg, food));
       }
       return svg.replace(/(<svg[^>]*>)/, '$1<g filter="url(#crayon)">').replace(/<\/svg>\s*$/, "</g></svg>");
     }

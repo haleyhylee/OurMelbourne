@@ -1131,6 +1131,7 @@
       .gb-write .visit-count { display: none; }
       .gb-foot .made-by { display: flex; }
       .gb-foot .gb-back { font-size: 10.5px; }
+      .gb-foot .gb-back, .gb-foot .made-by span { line-height: 15px; padding: 0; }
       /* 접기: 제목 줄만 남기고 쪽지를 크게 봐요 */
       .gb-fold { display: flex; }
       .gb-write.folded .gb-inner > :not(.gb-head) { display: none; }
@@ -1279,7 +1280,7 @@
           <div class="gb-inner">
             <div class="gb-head">
               <h2 class="gb-title" data-i18n="gbTitle">Guestbook</h2>
-              <button type="button" class="gb-fold" id="gbFold" data-i18n-title="gbFold" title="Fold" aria-label="Fold" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <button type="button" class="gb-fold" id="gbFold" data-i18n-title="gbFold" title="Fold" aria-label="Fold" aria-expanded="true"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5.5 8.5l5.5 5.5 5.5-5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <button type="button" class="gb-close" id="gbClose" data-i18n-title="close" title="Close" aria-label="Close">✕</button>
             </div>
             <p class="gb-sub" data-i18n="gbSub">Ideas for the site, places we missed, or just say hi!</p>

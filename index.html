@@ -1129,6 +1129,49 @@
     // [1] 스티커 그림 (크레용 질감은 #crayon 필터가 입혀요)
     // =========================================================================
     const ART = {
+      apostles: `<svg viewBox="0 0 120 120">
+          <rect x="6" y="70" width="108" height="28" rx="4" fill="#8FB8C4"/>
+          <path d="M14 86q8-4 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M6 44c10-4 22-2 26 6v28H6z" fill="#D9A86A"/>
+          <path d="M42 80V52c2-8 12-8 14 0v28z" fill="#E3B677"/>
+          <path d="M66 80V40c2-10 14-10 16 0v40z" fill="#D9A86A"/>
+          <path d="M92 80V58c2-6 10-6 12 0v22z" fill="#E3B677"/>
+          <path d="M70 48h8M46 60h6M10 54h12" stroke="#C48F55" stroke-width="2" stroke-linecap="round"/></svg>`,
+      steamTrain: `<svg viewBox="0 0 120 120">
+          <circle cx="34" cy="22" r="8" fill="#E9E3D6"/><circle cx="24" cy="14" r="6" fill="#EFEADF"/><circle cx="44" cy="30" r="6" fill="#E3DCCD"/>
+          <rect x="28" y="34" width="10" height="16" fill="#3E3A36"/>
+          <rect x="18" y="48" width="56" height="30" rx="6" fill="#C9504B"/>
+          <rect x="62" y="36" width="34" height="42" rx="4" fill="#2F4F3E"/>
+          <rect x="68" y="42" width="22" height="14" rx="2" fill="#F2D98A"/>
+          <rect x="12" y="76" width="90" height="6" rx="2" fill="#3E3A36"/>
+          <circle cx="32" cy="88" r="9" fill="#3E3A36"/><circle cx="56" cy="88" r="9" fill="#3E3A36"/><circle cx="84" cy="88" r="9" fill="#3E3A36"/>
+          <circle cx="32" cy="88" r="3" fill="#C9504B"/><circle cx="56" cy="88" r="3" fill="#C9504B"/><circle cx="84" cy="88" r="3" fill="#C9504B"/>
+          <path d="M6 100h108" stroke="#9C8466" stroke-width="3" stroke-linecap="round"/></svg>`,
+      hotSpring: `<svg viewBox="0 0 120 120">
+          <path d="M40 22c-6 8 6 12 0 20M60 18c-6 8 6 12 0 20M80 22c-6 8 6 12 0 20" stroke="#D6CFC2" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <ellipse cx="60" cy="76" rx="50" ry="24" fill="#C9B89A"/>
+          <ellipse cx="60" cy="72" rx="40" ry="16" fill="#8FC7C4"/>
+          <path d="M34 72q6-4 12 0t12 0 12 0 12 0" stroke="#C3E3E0" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <circle cx="18" cy="70" r="7" fill="#A8B59A"/><circle cx="102" cy="76" r="8" fill="#9AA88C"/><circle cx="92" cy="62" r="5" fill="#B7C3A8"/></svg>`,
+      filmReel: `<svg viewBox="0 0 120 120">
+          <circle cx="50" cy="52" r="34" fill="#3E3A36"/>
+          <circle cx="50" cy="52" r="6" fill="#FBF6EC"/>
+          <circle cx="50" cy="32" r="8" fill="#FBF6EC"/><circle cx="50" cy="72" r="8" fill="#FBF6EC"/>
+          <circle cx="30" cy="52" r="8" fill="#FBF6EC"/><circle cx="70" cy="52" r="8" fill="#FBF6EC"/>
+          <path d="M70 84c14 4 26 4 40-6v14c-14 10-26 10-40 6z" fill="#E9B44C"/>
+          <path d="M76 88h4M88 89h4M100 86h4" stroke="#3E3A36" stroke-width="3" stroke-linecap="round"/></svg>`,
+      padlock: `<svg viewBox="0 0 120 120">
+          <path d="M40 54V40a20 20 0 0 1 40 0v14" stroke="#9AA6AE" stroke-width="9" fill="none"/>
+          <rect x="28" y="52" width="64" height="48" rx="8" fill="#E9B44C"/>
+          <circle cx="60" cy="72" r="7" fill="#5A3A28"/><rect x="57" y="74" width="6" height="14" rx="2" fill="#5A3A28"/>
+          <path d="M96 30l8-6M100 44h10M94 18l4-8" stroke="#C9504B" stroke-width="3" stroke-linecap="round"/></svg>`,
+      lookout: `<svg viewBox="0 0 120 120">
+          <circle cx="92" cy="26" r="10" fill="#F2C14E"/>
+          <path d="M4 100c20-42 60-50 80-20l32 20z" fill="#A9C28A"/>
+          <path d="M80 82c10 0 22 6 36 18H70z" fill="#A9C4CF"/>
+          <rect x="40" y="58" width="22" height="5" rx="2" fill="#9C8466"/>
+          <rect x="42" y="62" width="3" height="10" fill="#9C8466"/><rect x="57" y="62" width="3" height="10" fill="#9C8466"/>
+          <path d="M30 70v-14" stroke="#7FA06A" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="52" r="7" fill="#7FA06A"/></svg>`,
       stateLibrary: `
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <ellipse cx="60" cy="101" rx="50" ry="7" fill="#CFDCAE"/>
@@ -2056,7 +2099,18 @@
       119: "A big Japanese food hall with several vendors. Half the fun is choosing.",
       120: "A Malaysian kopitiam near Chinatown. Pair a kopi with kaya toast.",
       121: "A local pho shop in Braybrook. A bit far from the city, but the broth is worth it.",
-      122: "A café tucked inside 80 Collins. Waffles, brunch and even daytime cocktails."
+      122: "A café tucked inside 80 Collins. Waffles, brunch and even daytime cocktails.",
+      123: "A world-famous coastal drive along the cliffs. The Twelve Apostles at the far end are the highlight.",
+      124: "Wide gardens surrounding the Royal Exhibition Building, with fountains and tree-lined paths.",
+      125: "An island famous for the Penguin Parade, where little penguins waddle in from the sea at dusk.",
+      126: "A 100+ year-old steam train puffing through the Dandenong forest. Sit on the window ledge, legs out.",
+      127: "Natural thermal springs on the Mornington Peninsula, with more than 30 open-air pools.",
+      128: "Rock cliffs rising out of emerald water. Popular for cliff jumping and sunsets.",
+      129: "A park under the West Gate Bridge. In summer, its salt lake turns pink.",
+      130: "A small hilltop lookout in Elwood with the city skyline across the bay.",
+      131: "The Australian art gallery at Federation Square, with an outstanding First Nations collection.",
+      132: "The museum of screen culture: film, games and TV, with lots of hands-on exhibits.",
+      133: "An escape room venue with several themed rooms. Great with a group of friends."
     };
 
     const EN_TIP = {
@@ -2104,7 +2158,9 @@
       "쌀국수": "Pho", "하노이": "Hanoi", "해장": "Comfort", "말차": "Matcha", "말차라떼": "MatchaLatte",
       "빵집": "Bakery", "사워도우": "Sourdough", "페이스트리": "Pastries", "로티": "Roti",
       "말레이시안": "Malaysian", "웨이팅": "Queue", "푸드홀": "FoodHall", "카야토스트": "KayaToast",
-      "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles"
+      "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles",
+      "드라이브": "RoadTrip", "당일치기": "DayTrip", "공원": "Park", "기차": "Train", "온천": "HotSprings",
+      "힐링": "Relax", "핑크호수": "PinkLake", "방탈출": "EscapeRoom"
     };
 
     const EN_COMMENTS = {
@@ -2252,7 +2308,12 @@
       113: { "#F2B1A6": "#A9D3C9", "#F7D0C8": "#CBE6DF", "#C9504B": "#7FA06A" },
       95: { "#9E3B4A": "#F2D98A" },
       111: { "#7FA6C9": "#C9504B", "#E26D4F": "#7FA6C9" },
-      106: { "#C9504B": "#9BBF5A" }
+      106: { "#C9504B": "#9BBF5A" },
+      128: { "#D9A86A": "#B9764A", "#E3B677": "#C98A5C", "#8FB8C4": "#6FB3A8", "#C48F55": "#9A5E38" }, // The Pillars
+      129: { "#A9C4CF": "#F2B8C6", "#D3E2E6": "#FADBE2", "#C98A4B": "#9AA6AE", "#B9643F": "#7E8A93", "#8A6A4A": "#5E6A72" }, // 분홍 호수 + 회색 다리
+      124: { "#7FA06A": "#93B27C", "#A9C28A": "#C9D88A" },
+      131: { "#D9C39A": "#C9D6E3" },
+      125: { "#3E4A5A": "#5E7FA8" }, // 필립 아일랜드 펭귄은 파란빛 (리틀 블루 펭귄)
     };
 
     function artFor(place) {
@@ -2486,7 +2547,18 @@
       [119, "food", "sushi", "오미 380", "OMI 380", -37.8122, 144.9604, "380 Lonsdale St, Melbourne VIC 3000", "여러 가게가 모인 넓은 일본 음식 푸드홀. 고르는 재미가 있어요.", ["일식", "푸드홀", "단체"]],
       [120, "food", "espresso", "좀 코너", "Jom Corner", -37.8126, 144.9670, "Shop 5, 222 Bourke St, Melbourne VIC 3000", "차이나타운 근처 말레이시안 코피티암. 코피 한 잔에 카야 토스트 조합.", ["말레이시안", "카야토스트", "코피"]],
       [121, "food", "noodleBowl", "퍼 삭", "Pho Sac", -37.7868, 144.8556, "65-67 Ashley St, Braybrook VIC 3019", "브레이브룩의 동네 쌀국수집. 시티에서 조금 멀지만 국물이 든든해요.", ["쌀국수", "베트남", "로컬맛집"]],
-      [122, "cafe", "pancakes", "매버릭", "Maverick", -37.8143, 144.9714, "95 Little Collins St, Melbourne VIC 3000", "80 콜린스 안쪽 카페. 와플이랑 브런치, 낮술 칵테일까지 돼요.", ["와플", "브런치", "칵테일"]]
+      [122, "cafe", "pancakes", "매버릭", "Maverick", -37.8143, 144.9714, "95 Little Collins St, Melbourne VIC 3000", "80 콜린스 안쪽 카페. 와플이랑 브런치, 낮술 칵테일까지 돼요.", ["와플", "브런치", "칵테일"]],
+      [123, "attraction", "apostles", "그레이트 오션 로드", "Great Ocean Road", -38.4612, 144.0324, "Memorial Arch, Great Ocean Rd, Eastern View VIC 3231", "해안 절벽을 따라 달리는 세계적인 드라이브 길. 끝자락의 12사도 바위가 하이라이트예요.", ["드라이브", "당일치기", "투어", "뷰맛집"]],
+      [124, "attraction", "tree", "칼턴 가든", "Carlton Gardens", -37.8062, 144.9712, "Carlton St & Nicholson St, Carlton VIC 3053", "왕립 전시관을 둘러싼 넓은 정원. 분수와 가로수길이 예뻐요.", ["공원", "산책", "피크닉"]],
+      [125, "attraction", "penguin", "필립 아일랜드", "Phillip Island", -38.5097, 145.1497, "Summerland Beach, Phillip Island VIC 3922 (Penguin Parade)", "해 질 녘 작은 펭귄들이 바다에서 줄지어 올라오는 펭귄 퍼레이드로 유명한 섬.", ["펭귄", "당일치기", "노을"]],
+      [126, "attraction", "steamTrain", "퍼핑 빌리 증기기관차", "Puffing Billy Railway", -37.9102, 145.3554, "1 Old Monbulk Rd, Belgrave VIC 3160", "단데농 숲속을 달리는 100년 넘은 증기기관차. 창틀에 걸터앉아 타는 게 국룰.", ["기차", "당일치기", "아이랑"]],
+      [127, "attraction", "hotSpring", "알바 온천", "Alba Thermal Springs and Spa", -38.4101, 144.8659, "282 Browns Rd, Fingal VIC 3939", "모닝턴 반도의 천연 온천 스파. 크고 작은 노천탕이 30개 넘게 있어요.", ["온천", "힐링", "당일치기"]],
+      [128, "attraction", "apostles", "더 필러스", "The Pillars", -38.2585, 145.0118, "The Esplanade, Mount Martha VIC 3934", "에메랄드빛 바다 위로 솟은 바위 절벽. 다이빙과 노을 포인트로 인기예요.", ["바다", "노을", "인생샷건짐"]],
+      [129, "attraction", "bridge", "웨스트게이트 공원", "Westgate Park", -37.8306, 144.9093, "Todd Rd, Port Melbourne VIC 3207", "웨스트게이트 다리 아래 공원. 여름엔 호수가 분홍빛으로 물들어요.", ["핑크호수", "산책", "인생샷건짐"]],
+      [130, "attraction", "lookout", "포인트 오몬드 전망대", "Point Ormond Lookout", -37.8827, 144.9797, "Point Ormond Reserve, Elwood VIC 3184", "엘우드의 작은 언덕 전망대. 바다 너머 시티 스카이라인이 보여요.", ["전망", "노을", "바다"]],
+      [131, "attraction", "museum", "이안 포터 센터: NGV 오스트레일리아", "The Ian Potter Centre: NGV Australia", -37.8166, 144.9690, "Federation Square, Melbourne VIC 3000", "페더레이션 스퀘어 안의 호주 미술 전문 갤러리. 원주민 미술 컬렉션이 훌륭해요.", ["미술관", "무료입장", "비오는날"]],
+      [132, "attraction", "filmReel", "ACMI", "ACMI", -37.8174, 144.9693, "Federation Square, Melbourne VIC 3000", "영화·게임·TV를 다루는 영상 박물관. 직접 해보는 전시가 많아요.", ["박물관", "무료입장", "비오는날"]],
+      [133, "attraction", "padlock", "더 그레이트 이스케이프 칼턴", "The Great Escape Carlton", -37.8001, 144.9632, "199 Grattan St, Carlton VIC 3053", "여러 테마 방이 있는 방탈출 카페. 친구들이랑 가기 좋아요.", ["방탈출", "단체", "실내"]]
     ].map(([id, category, art, name, engName, lat, lng, address, desc, tags]) => ({ id, category, art, name, engName, lat, lng, address, desc, tags }));
 
     const DEFAULT_COMMENTS = {
@@ -2528,7 +2600,7 @@
 
     // 처음 보여줄 순서: 유명한 곳부터 (앞쪽일수록 앞 페이지)
     const POPULAR_ORDER = [
-      4, 1, 3, 8, 2, 15, 16, 7, 23, 9, 22, 24, 33, 10, 17, 19, 18, 5, 34, 26,
+      4, 1, 3, 8, 2, 15, 16, 7, 23, 125, 123, 9, 22, 24, 33, 10, 17, 19, 18, 5, 34, 26,
       25, 12, 35, 45, 29, 36, 37, 41, 28, 83, 21, 13, 14, 30, 31, 66, 84, 85, 86, 79,
       77, 78, 6, 32, 43, 27, 20, 38, 39, 40, 47, 99, 88, 91, 115, 118, 107, 108, 92, 109,
       110, 58, 60, 64, 56, 69, 59, 55, 54, 67, 57, 113, 103, 111, 105, 106, 90, 112, 98, 94,
@@ -2860,9 +2932,9 @@
         style: MAP_STYLE,
         center: MELBOURNE_CBD,
         zoom: START_ZOOM,
-        // 멜버른 광역권까지만 보여요
-        minZoom: 10,
-        maxBounds: [[144.45, -38.25], [145.55, -37.45]],
+        // 멜버른 + 근교 당일치기 지역까지만 보여요
+        minZoom: 9,
+        maxBounds: [[143.8, -38.75], [145.75, -37.45]],
         attributionControl: { compact: true },
         dragRotate: false,
         pitchWithRotate: false

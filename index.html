@@ -425,6 +425,37 @@
 
     .drawer-banner svg { width: 104px; height: 104px; overflow: visible; }
 
+    /* 구글 장소 사진이 있으면 배너에 깔고, 스티커는 왼쪽 아래로 */
+    .banner-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-banner.has-photo { height: 180px; }
+    .drawer-banner.has-photo .banner-photo { opacity: 1; }
+    .drawer-banner.has-photo #drawerIllustration { position: absolute; left: 10px; bottom: -6px; z-index: 1; }
+    .drawer-banner.has-photo #drawerIllustration svg { width: 70px; height: 70px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
+    .drawer-banner .close-btn { z-index: 2; }
+
+    .photo-credit {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      z-index: 1;
+      font-size: 10px;
+      color: #fff;
+      text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+
+    .photo-credit a { color: inherit; }
+    .drawer-banner.has-photo .photo-credit { display: block; }
+
     .close-btn {
       position: absolute;
       top: 12px;
@@ -931,7 +962,9 @@
         <aside class="place-drawer" id="placeDrawer" aria-hidden="true">
           <div class="drawer-banner" id="drawerBanner">
             <button class="close-btn" id="closeDrawerBtn" data-i18n-title="close" title="Close">✕</button>
+            <img class="banner-photo" id="bannerPhoto" alt="" />
             <div id="drawerIllustration"></div>
+            <div class="photo-credit" id="photoCredit"></div>
           </div>
           <div class="drawer-body" id="drawerBody"></div>
         </aside>
@@ -2746,6 +2779,9 @@
         style: MAP_STYLE,
         center: MELBOURNE_CBD,
         zoom: START_ZOOM,
+        // 멜버른 광역권까지만 보여요
+        minZoom: 10,
+        maxBounds: [[144.45, -38.25], [145.55, -37.45]],
         attributionControl: { compact: true },
         dragRotate: false,
         pitchWithRotate: false
@@ -2886,6 +2922,66 @@
       renderMarkers();
       placeDrawer.classList.remove("open");
       placeDrawer.setAttribute("aria-hidden", "true");
+      delete bannerPhoto.dataset.placeId;
+    }
+
+    // ---- 구글 장소 사진 (GOOGLE_MAPS_API_KEY 가 있을 때만) ----
+    const drawerBanner = document.getElementById("drawerBanner");
+    const bannerPhoto = document.getElementById("bannerPhoto");
+    const photoCredit = document.getElementById("photoCredit");
+    const photoCache = new Map(); // 장소 id → 사진 정보 (페이지를 열어둔 동안만 기억)
+
+    async function fetchPlacePhoto(place) {
+      if (photoCache.has(place.id)) return photoCache.get(place.id);
+      const request = (async () => {
+        const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": GOOGLE_MAPS_API_KEY,
+            "X-Goog-FieldMask": "places.photos"
+          },
+          body: JSON.stringify({
+            textQuery: `${place.engName || place.name}, ${place.address || "Melbourne"}`,
+            maxResultCount: 1,
+            locationBias: { circle: { center: { latitude: place.lat, longitude: place.lng }, radius: 500 } }
+          })
+        });
+        if (!res.ok) throw new Error(`Google ${res.status}`);
+        const photo = (await res.json()).places?.[0]?.photos?.[0];
+        if (!photo) return null;
+        const author = photo.authorAttributions?.[0];
+        return {
+          url: `https://places.googleapis.com/v1/${photo.name}/media?maxWidthPx=800&key=${GOOGLE_MAPS_API_KEY}`,
+          author: author?.displayName || "",
+          authorUri: author?.uri || ""
+        };
+      })().catch(err => {
+        console.warn("장소 사진을 못 불러왔어요", err);
+        photoCache.delete(place.id);
+        return null;
+      });
+      photoCache.set(place.id, request);
+      return request;
+    }
+
+    async function showPlacePhoto(place) {
+      if (bannerPhoto.dataset.placeId === String(place.id)) return; // 이미 보여주는 중
+      bannerPhoto.dataset.placeId = place.id;
+      drawerBanner.classList.remove("has-photo");
+      bannerPhoto.removeAttribute("src");
+      photoCredit.innerHTML = "";
+      if (!GOOGLE_MAPS_API_KEY) return;
+      const photo = await fetchPlacePhoto(place);
+      if (!photo || state.selectedPlaceId !== place.id) return;
+      bannerPhoto.onload = () => {
+        if (state.selectedPlaceId === place.id) drawerBanner.classList.add("has-photo");
+      };
+      bannerPhoto.src = photo.url;
+      bannerPhoto.alt = displayName(place);
+      photoCredit.innerHTML = photo.author
+        ? `📷 ${photo.authorUri ? `<a href="${escapeHtml(photo.authorUri)}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.author)}</a>` : escapeHtml(photo.author)} · Google`
+        : "📷 Google";
     }
 
     function renderDrawer(place) {
@@ -2897,6 +2993,7 @@
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
       drawerIllustration.innerHTML = artFor(place);
+      showPlacePhoto(place);
 
       drawerBody.innerHTML = `
         <span class="cat-tag">${cat.label}</span>

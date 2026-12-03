@@ -712,6 +712,13 @@
     @media (max-width: 760px) { .review-float { display: none; } }
     .report-btn { border: none; background: none; padding: 0 0 0 6px; color: var(--ink-sub); opacity: 0.5; cursor: pointer; font-size: 11px; }
     .report-btn:hover { opacity: 1; color: #D9415B; }
+    .del-btn { border: none; background: none; padding: 0 0 0 7px; color: var(--ink-sub); opacity: 0.45; cursor: pointer; vertical-align: -1px; }
+    .del-btn svg { width: 9px; height: 9px; }
+    .del-btn:hover { opacity: 1; color: #D9415B; }
+    .del-form { display: flex; gap: 6px; margin-top: 6px; }
+    .del-form[hidden] { display: none; }
+    .del-form .input { padding: 6px 9px; font-size: 12px; }
+    .del-form .btn { flex: none; padding: 6px 12px; font-size: 12px; }
     .photo-attach.checking { color: var(--ink-sub); font-size: 14px; cursor: progress; }
     .save-count { margin-left: 6px; font-size: 12px; color: var(--ink-sub); }
     .comment-form { display: flex; flex-direction: column; gap: 7px; }
@@ -2295,7 +2302,7 @@
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
-        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", reviewPh: "A recommendation or review",
+        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "Password (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "Password needs 4+ characters", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
@@ -2323,7 +2330,7 @@
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
-        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", reviewPh: "추천이나 후기 한 줄",
+        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 (삭제용)", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 4자 이상이에요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
@@ -3167,13 +3174,20 @@
       return `${SUPABASE_URL}/storage/v1/object/public/photos/${name}`;
     }
 
-    async function postServerComment(placeId, author, text, photo) {
+    async function postServerComment(placeId, author, text, photo, pw) {
       const photo_url = photo ? await uploadPhoto(photo) : null;
-      const [row] = await sb("/rest/v1/comments", {
-        method: "POST",
-        body: { place_id: placeId, author, body: text, photo_url },
-        headers: { Prefer: "return=representation" }
-      });
+      let row;
+      try {
+        [row] = await sb("/rest/v1/rpc/add_comment", { method: "POST", body: { p_place: placeId, p_author: author, p_body: text, p_photo: photo_url, p_pw: pw || "" } });
+      } catch (err) {
+        if (!/server 404|PGRST202/.test(String(err))) throw err;
+        // 서버에 add_comment 가 아직 없으면 예전 방식 (비밀번호 없이)
+        [row] = await sb("/rest/v1/comments", {
+          method: "POST",
+          body: { place_id: placeId, author, body: text, photo_url },
+          headers: { Prefer: "return=representation" }
+        });
+      }
       (serverComments[placeId] ||= []).unshift({ id: row.id, author: row.author, text: row.body, date: fmtDate(row.created_at), photo: row.photo_url || undefined });
     }
 
@@ -4235,19 +4249,27 @@
           <div class="comment-list">
             ${
               comments.length
-                ? comments.map(c0 => commentFor(place.id, c0)).map(c => `
+                ? comments.map(c0 => {
+                    const c = commentFor(place.id, c0);
+                    const key = commentKey(place.id, c0);
+                    return `
                   <div class="comment-item">
-                    <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}</span></div>
+                    <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
                     <div>${escapeHtml(c.text)}</div>
                     ${c.photo ? `<img class="comment-photo" src="${c.photo}" alt="" loading="lazy" />` : ""}
-                  </div>`).join("")
+                    ${key ? delFormHtml(key) : ""}
+                  </div>`;
+                  }).join("")
                 : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">${t("noReviews")}</div>`
             }
           </div>
           <form class="comment-form" id="commentForm">
             <div class="comment-form-row">
-              <input class="input" id="commentAuthor" type="text" placeholder="${t("nickname")}" style="max-width:100px;" required />
-              <input class="input" id="commentText" type="text" placeholder="${t("reviewPh")}" required />
+              <input class="input" id="commentAuthor" type="text" placeholder="${t("nickname")}" maxlength="30" required />
+              <input class="input" id="commentPw" type="password" placeholder="${t("pwPh")}" minlength="4" maxlength="40" autocomplete="new-password" required />
+            </div>
+            <div class="comment-form-row">
+              <input class="input" id="commentText" type="text" placeholder="${t("reviewPh")}" maxlength="300" required />
               <button type="button" class="photo-attach" id="commentPhotoBtn" title="${t("addPhoto")}" aria-label="${t("addPhoto")}">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="13" r="3.6" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 6l1.4-2.2h4.2L15.5 6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
               </button>
@@ -4294,13 +4316,16 @@
         if (photoBtn.classList.contains("checking")) return;
         const author = document.getElementById("commentAuthor").value.trim();
         const text = document.getElementById("commentText").value.trim();
+        const pw = document.getElementById("commentPw").value;
         if (!author || !text) return;
+        if (pw.length < 4) return showToast(t("tPwShort"));
         // 사진은 1분에 1장까지
         const last = Number(localStorage.getItem("melb_last_photo_v1") || 0);
         if (draftPhoto && Date.now() - last < 60000) return showToast(t("tPhotoWait"));
         if (draftPhoto) localStorage.setItem("melb_last_photo_v1", String(Date.now()));
-        addComment(place.id, author, text, draftPhoto);
+        addComment(place.id, author, text, draftPhoto, pw);
       };
+      bindDeleteForms(drawerBody, refreshDrawer);
       drawerBody.querySelectorAll(".report-btn").forEach(b => (b.onclick = () => reportComment(place.id, Number(b.dataset.id))));
 
       renderReviewFloat(place);
@@ -4360,15 +4385,15 @@
     }
 
     let postingComment = false;
-    async function addComment(placeId, author, text, photo) {
+    async function addComment(placeId, author, text, photo, pw, after = refreshDrawer) {
       if (SERVER_ON) {
         if (postingComment) return;
         postingComment = true;
         try {
-          await postServerComment(placeId, author, text, photo);
+          await postServerComment(placeId, author, text, photo, pw);
           if (photo) { serverPhotos = null; if (galleryOn()) loadGalleryPhotos(); }
           showToast(t("tReview"));
-          refreshDrawer();
+          after();
           return;
         } catch (err) {
           console.warn("후기 올리기 실패, 이 브라우저에만 저장해요", err);
@@ -4379,7 +4404,8 @@
       const d = new Date();
       const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       const list = (state.comments[placeId] ||= []);
-      list.unshift(photo ? { author, text, date, photo } : { author, text, date });
+      const pwh = pw ? await pwHash(pw) : undefined;
+      list.unshift(photo ? { author, text, date, photo, pwh } : { author, text, date, pwh });
       try {
         saveComments();
       } catch (err) {
@@ -4389,7 +4415,57 @@
         showToast(t("tPhotoFail"));
       }
       if (!photo || list[0].photo) showToast(t("tReview"));
-      refreshDrawer();
+      after();
+    }
+
+    // ---- 후기 지우기: 남길 때 쓴 닉네임 + 비밀번호가 맞아야 지워져요 ----
+    async function pwHash(pw) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`melb:${pw}`));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+    // 서버 후기는 "s:번호", 이 브라우저 후기는 "l:장소:순서" (비밀번호 없이 남긴 기본 후기는 못 지워요)
+    function commentKey(placeId, c) {
+      if (c.id) return `s:${placeId}:${c.id}`;
+      const i = (state.comments[placeId] || []).indexOf(c);
+      return i >= 0 && c.pwh ? `l:${placeId}:${i}` : "";
+    }
+    const delFormHtml = key => `<form class="del-form" data-key="${key}" hidden>
+        <input class="input" name="author" type="text" placeholder="${t("nickname")}" required />
+        <input class="input" name="pw" type="password" placeholder="${t("pwPh")}" autocomplete="current-password" required />
+        <button type="submit" class="btn">${t("del")}</button>
+      </form>`;
+    function bindDeleteForms(root, after) {
+      root.querySelectorAll(".del-btn").forEach(b => (b.onclick = () => {
+        const f = root.querySelector(`.del-form[data-key="${b.dataset.key}"]`);
+        f.hidden = !f.hidden;
+        if (!f.hidden) f.author.focus();
+      }));
+      root.querySelectorAll(".del-form").forEach(f => (f.onsubmit = async e => {
+        e.preventDefault();
+        const ok = await deleteComment(f.dataset.key, f.author.value.trim(), f.pw.value);
+        if (ok) { showToast(t("tDeleted")); after(); }
+        else showToast(t("tDelFail"));
+      }));
+    }
+    async function deleteComment(key, author, pw) {
+      const [kind, pid, x] = key.split(":");
+      const placeId = Number(pid);
+      if (kind === "s") {
+        const id = Number(x);
+        try {
+          const ok = await sb("/rest/v1/rpc/delete_comment", { method: "POST", body: { p_id: id, p_author: author, p_pw: pw } });
+          if (!ok) return false;
+        } catch (err) { console.warn("후기 삭제 실패", err); return false; }
+        if (serverComments[placeId]) serverComments[placeId] = serverComments[placeId].filter(c => c.id !== id);
+        if (serverPhotos) serverPhotos = serverPhotos.filter(c => c.id !== id);
+        return true;
+      }
+      const list = state.comments[placeId] || [];
+      const c = list[Number(x)];
+      if (!c || c.author !== author || c.pwh !== await pwHash(pw)) return false;
+      list.splice(Number(x), 1);
+      saveComments();
+      return true;
     }
 
     // 올린 사진은 긴 변 480px JPEG 로 줄여서 저장해요 (한 장 30KB 안팎)

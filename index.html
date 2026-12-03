@@ -545,6 +545,18 @@
     .place-title { font-size: 23px; font-weight: 400; line-height: 1.2; }
     .place-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 3px; font-family: var(--font); }
     .place-address { font-size: 12px; color: var(--ink-sub); margin-top: 8px; line-height: 1.45; }
+    .place-hours { font-size: 12px; color: var(--ink-sub); margin-top: 6px; line-height: 1.45; }
+    .place-hours:empty { display: none; }
+    .place-hours summary { cursor: pointer; list-style: none; }
+    .place-hours summary::-webkit-details-marker { display: none; }
+    .place-hours summary::after { content: " ▾"; font-size: 10px; }
+    .place-hours details[open] summary::after { content: " ▴"; }
+    .hours-state { font-weight: 700; }
+    .hours-state.open { color: #4E7C5A; }
+    .hours-state.closed { color: #C9504B; }
+    .hours-week { display: grid; grid-template-columns: 34px 1fr; gap: 1px 8px; margin-top: 5px; }
+    .hours-week .today { color: var(--brown); font-weight: 700; }
+    .place-hours a { color: inherit; }
 
     .place-desc {
       margin-top: 14px;
@@ -2048,7 +2060,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -2076,7 +2088,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -3479,6 +3491,143 @@
       }
     }
 
+    // ---- 영업시간 (OpenStreetMap 의 opening_hours, 멜버른 시간 기준으로 지금 열었는지 계산) ----
+    const HOURS_KEY = "melb_hours_v1";
+    const hoursCache = safeJsonParse(localStorage.getItem(HOURS_KEY), {});
+    const DAY_KEYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+
+    const nameTokens = str => (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]+/g, " ").split(/\s+/)
+      .filter(w => w && !["the", "melbourne", "cafe", "restaurant", "bar", "and", "of", "st", "street"].includes(w));
+
+    function nameScore(a, b) {
+      const ta = nameTokens(a), tb = new Set(nameTokens(b));
+      if (!ta.length || !tb.size) return 0;
+      return ta.filter(w => tb.has(w)).length / Math.min(ta.length, tb.size);
+    }
+
+    async function lookupOpeningHours(place) {
+      const q = `[out:json][timeout:15];nwr(around:120,${place.lat},${place.lng})["opening_hours"]["name"];out tags 40;`;
+      const body = new URLSearchParams({ data: q });
+      let data = null;
+      for (const host of ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]) {
+        try {
+          const res = await fetch(host, { method: "POST", body });
+          if (res.ok) { data = await res.json(); break; }
+        } catch (err) { /* 다음 서버로 */ }
+      }
+      if (!data) throw new Error("overpass");
+      const want = place.engName || place.name;
+      let best = null, bestScore = 0;
+      for (const el of data.elements || []) {
+        const tags = el.tags || {};
+        const score = Math.max(nameScore(want, tags.name), nameScore(want, tags["name:en"]), nameScore(place.name, tags.name));
+        if (score > bestScore) { best = tags.opening_hours; bestScore = score; }
+      }
+      return bestScore >= 0.5 ? best : null;
+    }
+
+    async function getOpeningHours(place) {
+      const c = hoursCache[place.id];
+      const fresh = c && Date.now() - c.at < (c.oh ? 7 : 3) * 86400000;
+      if (fresh) return c.oh;
+      const oh = await lookupOpeningHours(place);
+      hoursCache[place.id] = { oh, at: Date.now() };
+      try { localStorage.setItem(HOURS_KEY, JSON.stringify(hoursCache)); } catch (err) {}
+      return oh;
+    }
+
+    // "Mo-Fr 07:00-16:00; Sa,Su 08:00-15:00" 같은 흔한 형식만 읽어요. 못 읽으면 null (원문을 그대로 보여줘요)
+    function parseOpeningHours(raw) {
+      const week = Array.from({ length: 7 }, () => []);
+      const text = raw.trim();
+      if (text === "24/7") return week.map(() => [[0, 1440]]);
+      const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+      for (let rule of text.split(";")) {
+        rule = rule.trim();
+        if (!rule || /^PH\b/.test(rule)) continue;
+        const m = rule.match(/^((?:(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)(?:,(?:Mo|Tu|We|Th|Fr|Sa|Su)(?:-(?:Mo|Tu|We|Th|Fr|Sa|Su))?)*)?(?:,PH)?\s*(.*)$/);
+        if (!m) return null;
+        const [, daySpec, timeSpec] = m;
+        let days = [0, 1, 2, 3, 4, 5, 6];
+        if (daySpec) {
+          days = [];
+          for (const part of daySpec.split(",")) {
+            const [a, b] = part.split("-").map(d => DAY_KEYS.indexOf(d));
+            if (b === undefined) days.push(a);
+            else for (let i = a; ; i = (i + 1) % 7) { days.push(i); if (i === b) break; }
+          }
+        }
+        const ts = timeSpec.trim();
+        if (/^(off|closed)$/i.test(ts)) { days.forEach(d => (week[d] = [])); continue; }
+        if (!/^\d{1,2}:\d{2}-\d{1,2}:\d{2}(\s*,\s*\d{1,2}:\d{2}-\d{1,2}:\d{2})*$/.test(ts)) return null;
+        const ranges = ts.split(",").map(r => {
+          const [a, b] = r.trim().split("-").map(toMin);
+          return [a, b <= a ? b + 1440 : b];
+        });
+        days.forEach(d => (week[d] = ranges));
+      }
+      return week;
+    }
+
+    function melbourneNow() {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-AU", {
+        timeZone: "Australia/Melbourne", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+      }).formatToParts(new Date()).map(p => [p.type, p.value]));
+      const day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(parts.weekday);
+      return { day, min: Number(parts.hour) * 60 + Number(parts.minute) };
+    }
+
+    const fmtMin = m => `${String(Math.floor((m % 1440) / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+    function hoursStatus(week) {
+      const { day, min } = melbourneNow();
+      // 어제 자정 넘어서까지 하는 곳도 확인
+      const yesterday = week[(day + 6) % 7].find(([a, b]) => b > 1440 && min < b - 1440);
+      if (yesterday) return { open: true, until: yesterday[1] - 1440 };
+      const now = week[day].find(([a, b]) => min >= a && min < b);
+      if (now) return { open: true, until: now[1] };
+      const later = week[day].find(([a]) => a > min);
+      if (later) return { open: false, opens: later[0], today: true, closedToday: false };
+      for (let i = 1; i <= 7; i++) {
+        const d = (day + i) % 7;
+        if (week[d].length) return { open: false, opens: week[d][0][0], day: d, closedToday: !week[day].length };
+      }
+      return null;
+    }
+
+    async function showPlaceHours(place) {
+      const el = document.getElementById("placeHours");
+      if (!el) return;
+      const mapsSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((place.engName || place.name) + " " + (place.address || "Melbourne"))}`;
+      const notListed = `🕒 ${t("hoursNA")} · <a href="${mapsSearch}" target="_blank" rel="noopener noreferrer">${t("checkGoogle")}</a>`;
+      if (!hoursCache[place.id]) el.textContent = `🕒 ${t("hoursLoading")}`;
+      let raw = null;
+      try {
+        raw = await getOpeningHours(place);
+      } catch (err) {
+        console.warn("영업시간을 못 불러왔어요", err);
+      }
+      if (state.selectedPlaceId !== place.id || !document.body.contains(el)) return;
+      // 골목·공원 같은 명소는 정보가 없으면 아무것도 안 보여요
+      if (!raw) { el.innerHTML = place.category === "attraction" ? "" : notListed; return; }
+      const week = parseOpeningHours(raw);
+      if (!week) { el.innerHTML = `🕒 ${escapeHtml(raw)}`; return; }
+      const st = hoursStatus(week);
+      const dayNames = t("dayNames").split(",");
+      let head;
+      if (!st) head = `<span class="hours-state closed">${t("closedNow")}</span>`;
+      else if (st.open) head = `<span class="hours-state open">${t("openNow")}</span> · ${t("until", st.until >= 1440 && st.until % 1440 === 0 ? "24:00" : fmtMin(st.until))}`;
+      else if (st.today) head = `<span class="hours-state closed">${t("closedNow")}</span> · ${t("opensAt", fmtMin(st.opens))}`;
+      else head = `<span class="hours-state closed">${st.closedToday ? t("closedToday") : t("closedNow")}</span> · ${t("opensDay", dayNames[st.day], fmtMin(st.opens))}`;
+      const today = melbourneNow().day;
+      const rows = week.map((ranges, d) => {
+        const txt = !ranges.length ? t("dayOff") : ranges[0][0] === 0 && ranges[0][1] === 1440 ? "24h" : ranges.map(([a, b]) => `${fmtMin(a)}–${b === 1440 ? "24:00" : fmtMin(b)}`).join(", ");
+        return `<span class="${d === today ? "today" : ""}">${dayNames[d]}</span><span class="${d === today ? "today" : ""}">${txt}</span>`;
+      }).join("");
+      el.innerHTML = `<details><summary>🕒 ${head}</summary><div class="hours-week">${rows}</div></details>`;
+    }
+
     async function showPlacePhoto(place) {
       if (bannerPhoto.dataset.placeId === String(place.id)) return; // 이미 보여주는 중
       bannerPhoto.dataset.placeId = place.id;
@@ -3522,6 +3671,7 @@
         <h2 class="place-title">${escapeHtml(displayName(place))}</h2>
         ${place.engName && lang === "ko" ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}
+        <div class="place-hours" id="placeHours"></div>
 
         <p class="place-desc">${escapeHtml(descFor(place))}</p>
         ${tipFor(place) ? `<div class="place-tip"><strong>${t("tip")}</strong> · ${escapeHtml(tipFor(place))}</div>` : ""}
@@ -3607,6 +3757,7 @@
       drawerBody.querySelectorAll(".report-btn").forEach(b => (b.onclick = () => reportComment(place.id, Number(b.dataset.id))));
 
       renderReviewFloat(place);
+      showPlaceHours(place);
 
       placeDrawer.classList.add("open");
       placeDrawer.setAttribute("aria-hidden", "false");

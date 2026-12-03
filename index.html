@@ -215,7 +215,12 @@
     .sheet-pane.gallery-mode .sheet,
     .sheet-pane.gallery-mode .chevron,
     .sheet-pane.gallery-mode .page-indicator,
-    .sheet-pane.gallery-mode .filter-note { display: none !important; }
+    .sheet-pane.gallery-mode .filter-note, .sheet-pane.gallery-mode .sort-pill { display: none !important; }
+    /* 정렬: 기본 / 인기순 / 최신순 / 오래된순 / 다녀온 곳만 */
+    .sort-pill { position: absolute; left: 132px; bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px 0 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--brown); font-size: 12px; cursor: pointer; }
+    .sort-pill svg { width: 13px; height: 13px; flex: none; }
+    .sort-pill select { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; outline: none; }
+    .sort-pill.on { background: var(--soft); border-color: var(--brown); }
     .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
     .sheet-pane.gallery-mode .g-fpager { display: flex; }
     .g-farrow { width: 26px; height: 26px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -1110,6 +1115,7 @@
       .footer-tip { font-size: 12.5px; }
       .chevron.prev { left: 10px; }
       .view-toggle { left: 10px; bottom: 10px; }
+      .sort-pill { left: 102px; bottom: 14px; }
       .g-fpager { right: 12px; bottom: 12px; }
       .visit-count { right: 14px; bottom: 12px; font-size: 12px; }
       .chevron.next { right: 10px; }
@@ -1176,6 +1182,7 @@
       .map-credit { display: block; }
       /* 아래 한 줄 가운데: ‹ 1 / 10 › */
       .page-indicator { bottom: 8px; right: 50%; transform: translateX(50%); height: 34px; display: flex; align-items: center; }
+      .sort-pill { left: 12px; bottom: 12px; height: 26px; font-size: 11px; padding: 0 8px 0 7px; }
       .chevron { top: auto; bottom: 5px; transform: none; }
       /* 목록/갤러리 페이지 표시: 같은 크기, 화살표는 가운데서 64px 씩 떨어져요 */
       .chevron { width: 40px; height: 40px; bottom: 5px; }
@@ -1325,6 +1332,16 @@
           <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="page-indicator" id="pageIndicator"></div>
+        <label class="sort-pill" id="sortPill">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3v10M2 10.5l2.5 2.5 2.5-2.5M11.5 13V3M9 5.5L11.5 3 14 5.5"/></svg>
+          <select id="sortSelect" aria-label="Sort">
+            <option value="default" data-i18n="sortDefault">Default</option>
+            <option value="popular" data-i18n="sortPopular">Popular</option>
+            <option value="newest" data-i18n="sortNewest">Newest</option>
+            <option value="oldest" data-i18n="sortOldest">Oldest</option>
+            <option value="visited" data-i18n="sortVisited">Visited only</option>
+          </select>
+        </label>
         <div class="gallery-wrap" id="galleryWrap">
           <div class="gallery" id="gallery">
             <div class="g-stack" id="gStack"></div>
@@ -1410,7 +1427,7 @@
         <aside class="course-panel" id="coursePanel" aria-hidden="true">
           <div class="course-header">
             <div>
-              <div class="course-title">My Course</div>
+              <div class="course-title" data-i18n="myCourse">My Course</div>
               <div class="course-stats" id="courseStats"></div>
             </div>
             <button class="mini-btn" id="closeCourseBtn" data-i18n-title="close" title="Close">✕</button>
@@ -1442,8 +1459,8 @@
           <span>Made by hyeym</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#652D17" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#652D17" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="#652D17"/></svg>
         </a>
-        <button class="pill solid" id="openAddModalBtn">+&nbsp; Add Site</button>
-        <button class="pill outline" id="toggleCourseBtn">My Course <span class="count-badge" id="courseCountBadge">0</span></button>
+        <button class="pill solid" id="openAddModalBtn">+&nbsp; <span data-i18n="addSite">Add Site</span></button>
+        <button class="pill outline" id="toggleCourseBtn"><span data-i18n="myCourse">My Course</span> <span class="count-badge" id="courseCountBadge">0</span></button>
       </div>
     </footer>
   </div>
@@ -1452,7 +1469,7 @@
   <div class="modal-backdrop" id="addPlaceModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">Add Site</div>
+        <div class="modal-title" data-i18n="addSite">Add Site</div>
         <button class="mini-btn" id="closeAddModalBtn" type="button">✕</button>
       </div>
       <form class="modal-body" id="addPlaceForm" autocomplete="off">
@@ -2246,6 +2263,78 @@
           <path d="M22 88a7 3 0 0 1 14 0z" fill="#3E3A36"/><rect x="28.5" y="88" width="1.2" height="7" fill="#3E3A36"/>
           <path d="M74 90a7 3 0 0 1 14 0z" fill="#3E3A36"/><rect x="80.5" y="90" width="1.2" height="6" fill="#3E3A36"/>
           <path d="M44 97l4-5h4l-2 5zM92 98l4-5h4l-2 5z" fill="#E9B44C"/></svg>`,
+      // 퍼핑 빌리: 빨간 테두리의 검은 증기기관차 + 다리 걸치고 타는 객차, 나무 트레슬 다리 위
+      puffingBilly: `<svg viewBox="0 0 120 120">
+          <circle cx="16" cy="22" r="6.5" fill="#ECE7DD"/><circle cx="9" cy="13" r="5" fill="#ECE7DD"/><circle cx="20" cy="10" r="4" fill="#F3EFE7"/>
+          <path d="M2 82H118" stroke="#8B5E3C" stroke-width="4"/>
+          <path d="M8 84V110M32 84V110M56 84V110M80 84V110M104 84V110" stroke="#8B5E3C" stroke-width="3"/>
+          <path d="M8 84L32 97L56 84L80 97L104 84M8 110L32 97L56 110L80 97L104 110M104 84L118 92M104 110L118 102" stroke="#A9774E" stroke-width="2" fill="none"/>
+          <path d="M8 79L14 70V79z" fill="#8E3B2A"/>
+          <rect x="12" y="63" width="6" height="9" rx="1" fill="#C9504B"/>
+          <rect x="16" y="48" width="42" height="18" rx="8" fill="#2F2F33"/>
+          <path d="M28 48v18M42 48v18" stroke="#D4A84A" stroke-width="1.6"/>
+          <path d="M20.5 48V35h-2l2.5-7h9l2.5 7h-2V48z" fill="#2F2F33"/><rect x="19" y="27" width="13" height="2.5" rx="1" fill="#C9504B"/>
+          <path d="M35 48a5.5 5.5 0 0 1 11 0z" fill="#D4A84A"/>
+          <rect x="56" y="38" width="22" height="28" rx="2" fill="#2F2F33"/>
+          <rect x="53" y="34" width="28" height="5" rx="2" fill="#C9504B"/>
+          <rect x="61" y="43" width="12" height="9" rx="2" fill="#F2D58A"/>
+          <rect x="13" y="65" width="67" height="4" fill="#C9504B"/>
+          <circle cx="30" cy="72" r="7" fill="#2F2F33"/><circle cx="48" cy="72" r="7" fill="#2F2F33"/><circle cx="66" cy="73" r="6" fill="#2F2F33"/>
+          <circle cx="30" cy="72" r="2.6" fill="#C9504B"/><circle cx="48" cy="72" r="2.6" fill="#C9504B"/><circle cx="66" cy="73" r="2.3" fill="#C9504B"/>
+          <path d="M30 72H66" stroke="#9AA0A6" stroke-width="1.6"/>
+          <rect x="82" y="40" width="38" height="5" rx="2" fill="#8E3B2A"/>
+          <path d="M85 45V63M101 45V63M117 45V63" stroke="#8E3B2A" stroke-width="2.2"/>
+          <rect x="82" y="62" width="38" height="8" rx="1.5" fill="#8E3B2A"/>
+          <circle cx="92" cy="57" r="3" fill="#E8B98F"/><circle cx="108" cy="57" r="3" fill="#E8B98F"/>
+          <path d="M90 70v6M94 70v6M106 70v6M110 70v6" stroke="#5A6E8C" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M89 76.5h3M93 76.5h3M105 76.5h3M109 76.5h3" stroke="#4A3B32" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="90" cy="76" r="1" fill="none"/><circle cx="98" cy="75" r="4.5" fill="#2F2F33"/><circle cx="113" cy="75" r="4.5" fill="#2F2F33"/></svg>`,
+      // 세인트 폴 대성당: 가운데가 제일 높은 뾰족탑 셋, 줄무늬 돌벽, 장미창
+      stPauls: `<svg viewBox="0 0 120 120">
+          <path d="M60 4L68.5 34H51.5z" fill="#8F8272"/><path d="M30 18L37.5 42H22.5z" fill="#8F8272"/><path d="M90 18L97.5 42H82.5z" fill="#8F8272"/><path d="M51 34l-2-6 3 6zM69 34l2-6-3 6zM22 42l-2-5 3 5zM38 42l2-5-3 5zM82 42l-2-5 3 5zM98 42l2-5-3 5z" fill="#8F8272"/>
+          <rect x="52" y="34" width="16" height="30" fill="#D8C39A"/>
+          <rect x="23" y="42" width="14" height="58" fill="#D8C39A"/><rect x="83" y="42" width="14" height="58" fill="#D8C39A"/>
+          <path d="M37 64L60 48L83 64V100H37z" fill="#E3D1AA"/>
+          <path d="M23 54h14M23 66h14M23 78h14M23 90h14M83 54h14M83 66h14M83 78h14M83 90h14M52 44h16M52 54h16M37 78h46M37 90h46" stroke="#B79E74" stroke-width="2"/>
+          <path d="M27 52v-4a3 3 0 0 1 6 0v4zM87 52v-4a3 3 0 0 1 6 0v4zM56.5 44v-4a3.5 3.5 0 0 1 7 0v4z" fill="#6E7F8F"/>
+          <circle cx="60" cy="66" r="8" fill="#6E7F8F"/><circle cx="60" cy="66" r="3" fill="#E9B44C"/>
+          <path d="M60 58v16M52 66h16M54.5 60.5l11 11M65.5 60.5l-11 11" stroke="#C9504B" stroke-width="1.2"/>
+          <path d="M53 100V86a7 7 0 0 1 14 0v14z" fill="#6B4A35"/>
+          <path d="M27 100v-9a3 3 0 0 1 6 0v9zM87 100v-9a3 3 0 0 1 6 0v9z" fill="#6B4A35"/>
+          <rect x="16" y="99" width="88" height="5" rx="2" fill="#C7B48E"/>
+          <ellipse cx="60" cy="106" rx="50" ry="3.5" fill="#E6D8BC"/></svg>`,
+      // 피츠로이 가든: 담쟁이 덮인 쿡 선장의 오두막 + 큰 느릅나무 + 꽃밭 길
+      fitzroyGardens: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="98" rx="56" ry="12" fill="#BFD39A"/>
+          <rect x="14" y="54" width="6" height="40" fill="#8B6A4E"/><circle cx="17" cy="40" r="15" fill="#7DAE6A"/><circle cx="8" cy="50" r="9" fill="#8CC07A"/><circle cx="26" cy="50" r="10" fill="#6E9F5E"/>
+          <rect x="99" y="54" width="6" height="40" fill="#8B6A4E"/><circle cx="102" cy="38" r="16" fill="#6E9F5E"/><circle cx="111" cy="50" r="9" fill="#7DAE6A"/><circle cx="93" cy="50" r="10" fill="#8CC07A"/>
+          <path d="M34 60L60 40L86 60z" fill="#7A5A44"/>
+          <rect x="42" y="38" width="6" height="12" fill="#9C8C78"/><rect x="72" y="38" width="6" height="12" fill="#9C8C78"/>
+          <rect x="38" y="60" width="44" height="30" fill="#B9AA92"/>
+          <path d="M38 66h44M38 72h44M38 78h44M38 84h44" stroke="#A3937A" stroke-width="1.2"/>
+          <path d="M38 60c4 6 0 12 4 18s-2 8 0 12h-4zM82 60c-5 5 0 10-4 16s3 9 0 14h4z" fill="#6E9F5E"/>
+          <rect x="45" y="66" width="8" height="8" fill="#F3E7CF"/><rect x="67" y="66" width="8" height="8" fill="#F3E7CF"/>
+          <path d="M45 70h8M49 66v8M67 70h8M71 66v8" stroke="#8B6A4E" stroke-width="1"/>
+          <rect x="56" y="74" width="9" height="16" fill="#6B4A35"/>
+          <path d="M60.5 90C58 96 50 100 46 110H75C70 100 62 96 60.5 90z" fill="#E9DCC0"/>
+          <circle cx="34" cy="96" r="2.4" fill="#E77FA0"/><circle cx="39" cy="99" r="2.4" fill="#F2C94C"/><circle cx="30" cy="101" r="2.4" fill="#C9504B"/>
+          <circle cx="86" cy="96" r="2.4" fill="#F2C94C"/><circle cx="82" cy="100" r="2.4" fill="#E77FA0"/><circle cx="90" cy="101" r="2.4" fill="#9C7FC9"/></svg>`,
+      // O3 사우스뱅크: 카페 + 코워킹. 펜던트 조명 아래 노트북, 라떼, 작은 화분
+      o3Southbank: `<svg viewBox="0 0 120 120">
+          <path d="M60 6V20" stroke="#6B4A35" stroke-width="1.6"/>
+          <path d="M48 30a12 10 0 0 1 24 0z" fill="#E9A23B"/><ellipse cx="60" cy="30.5" rx="5" ry="2" fill="#FBE7B0"/>
+          <path d="M44 40L52 32H68L76 40" fill="#FBF1D2" opacity="0.55"/>
+          <rect x="36" y="44" width="40" height="27" rx="3" fill="#5A6470"/>
+          <rect x="39.5" y="47.5" width="33" height="20" rx="1.5" fill="#BFE0E3"/>
+          <path d="M43 53h16M43 57.5h22M43 62h12" stroke="#FBF6EC" stroke-width="2" stroke-linecap="round"/>
+          <path d="M30 72h52l-4 5H34z" fill="#8A929C"/>
+          <rect x="84" y="61" width="13" height="15" rx="3" fill="#FBF6EC"/><path d="M97 64.5q5 0 5 4t-5 4" stroke="#FBF6EC" stroke-width="2.4" fill="none"/>
+          <ellipse cx="90.5" cy="62" rx="6" ry="2" fill="#B98552"/><path d="M88.5 61.6q2-1.4 4 0q-2 1.4-4 0z" fill="#F3E2C6"/>
+          <path d="M18 76h10l-1.5 -11h-7z" fill="#C9785A"/>
+          <path d="M23 65c-6-3-8-10-5-14 3 3 5 8 5 14zM23 65c1-8 5-13 10-13 0 6-4 11-10 13zM23 65c-1-6 0-12 2-16 2 4 2 10-2 16z" fill="#7DAE6A"/>
+          <rect x="12" y="76" width="96" height="7" rx="2" fill="#C4925E"/>
+          <path d="M20 83v20M100 83v20" stroke="#9C6B42" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="106" rx="46" ry="4" fill="#E6D8BC"/></svg>`,
       // 호지어 레인: 양쪽 벽이 그래피티로 꽉 찬 좁은 골목 + 블루스톤 바닥
       hosierLane: `<svg viewBox="0 0 120 120">
           <defs><clipPath id="hlL"><path d="M12 8L50 34V82L12 108z"/></clipPath><clipPath id="hlR"><path d="M108 16L70 38V82L108 104z"/></clipPath></defs>
@@ -2648,7 +2737,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited only", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "My Course", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -2657,7 +2746,7 @@
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
         tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", homeAddrPh: "Type your address", homeSearch: "Search", homePickMap: "Pick on map", homeNoResult: "No address found. Try adding the suburb, or pick on the map", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
-        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added", tDuplicate: n => `${n} is already on the map`,
+        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added", tOutside: "Only places in and around Melbourne can be added", tDuplicate: n => `${n} is already on the map`,
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
       ko: {
@@ -2676,7 +2765,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
-        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", visitAsk: "다녀왔어요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳만", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -2685,7 +2774,7 @@
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
         tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", homeAddrPh: "주소를 입력하세요", homeSearch: "찾기", homePickMap: "지도에서 찍기", homeNoResult: "주소를 못 찾았어요. 동네 이름을 붙이거나 지도에서 찍어주세요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
-        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tDuplicate: n => `${n} 은(는) 이미 지도에 있어요`, tAdded: "새 장소를 등록했어요",
+        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tDuplicate: n => `${n} 은(는) 이미 지도에 있어요`, tAdded: "새 장소를 등록했어요", tOutside: "멜버른과 근교 장소만 추가할 수 있어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
     };
@@ -2838,7 +2927,8 @@
       136: "A little book-swap shelf inside Melbourne Central. Leave a book, take a book.",
       137: "The lawn in front of the State Library, full of people resting on the steps or reading.",
       138: "A quiet neighbourhood library near Fitzroy Gardens.",
-      139: "Melbourne's oldest subscription library, opened in 1839, with a lovely classic feel."
+      139: "Melbourne's oldest subscription library, opened in 1839, with a lovely classic feel.",
+      140: "A 'third place' that's part café, part co-working space. Order a coffee and open your laptop — no membership needed for the café."
     };
 
     const EN_TIP = {
@@ -2889,7 +2979,7 @@
       "코피": "Kopi", "베트남": "Vietnamese", "로컬맛집": "LocalFavourite", "와플": "Waffles",
       "드라이브": "RoadTrip", "당일치기": "DayTrip", "공원": "Park", "기차": "Train", "온천": "HotSprings",
       "힐링": "Relax", "핑크호수": "PinkLake", "방탈출": "EscapeRoom",
-      "새로생김": "New", "책교환": "BookSwap", "쇼핑하다가": "WhileShopping", "잔디": "Lawn", "쉬어가기": "TakeABreak", "클래식": "Classic"
+      "코워킹": "CoWorking", "야간": "NightOwl", "늦게까지": "OpenLate", "새로생김": "New", "책교환": "BookSwap", "쇼핑하다가": "WhileShopping", "잔디": "Lawn", "쉬어가기": "TakeABreak", "클래식": "Classic"
     };
 
     const EN_COMMENTS = {
@@ -2993,6 +3083,9 @@
       langSwitch.setAttribute("aria-label", langSwitch.title);
     }
 
+    // 두 카테고리에 같이 속하는 장소 (기본 카테고리 + 여기 적은 것)
+    const ALSO_CATS = { 114: ["library"], 140: ["library"] };
+    const inCat = (p, c) => p.category === c || (p.also || []).includes(c);
     const CATEGORIES = {
       food: { label: "Eats", ko: "맛집", color: "#C9573C", art: "tomato" },
       cafe: { label: "Cafes", ko: "카페", color: "#B07A3C", art: "coffee" },
@@ -3005,8 +3098,8 @@
       50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
       1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "curry", 6: "pasta",
       7: "fedSquare", 8: "hosierLane", 9: "cafeTable", 10: "arcade", 11: "arcade", 12: "shoppingBag",
-      13: "church", 14: "stPatricks", 15: "ngv", 16: "rotunda", 17: "shrine", 18: "dinosaur",
-      19: "exhibition", 20: "cottage", 21: "parliament", 22: "chinaGate", 23: "stadium", 24: "tower",
+      13: "stPauls", 14: "stPatricks", 15: "ngv", 16: "rotunda", 17: "shrine", 18: "dinosaur",
+      19: "exhibition", 20: "fitzroyGardens", 21: "parliament", 22: "chinaGate", 23: "stadium", 24: "tower",
       25: "fireBridge", 26: "artsSpire", 27: "kite", 28: "fish", 29: "gaol", 30: "guitar",
       31: "graffiti", 32: "clockTower", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
       37: "graffiti", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
@@ -3314,9 +3407,10 @@
       [134, "library", "openBook", "남 응가르구 도서관", "narrm ngarrgu Library", -37.8078, 144.9585, "141 Therry St, Melbourne VIC 3000", "퀸 빅토리아 마켓 옆에 새로 생긴 큰 시립 도서관. 통창 아래 자리가 넓어요.", ["공부하기좋음", "무료와이파이", "새로생김"]],
       [135, "library", "books", "노스 멜버른 도서관", "North Melbourne Library", -37.8024, 144.9468, "66 Errol St, North Melbourne VIC 3051", "에롤 스트리트의 아늑한 동네 도서관. 조용히 공부하기 좋아요.", ["공부하기좋음", "조용함", "무료와이파이"]],
       [136, "library", "books", "리틀 라이브러리", "The Little Library (Melbourne Central)", -37.8104, 144.9634, "Melbourne Central, Cnr La Trobe & Swanston St, Melbourne VIC 3000", "멜버른 센트럴 안 작은 책 교환 서가. 책 한 권 놓고 한 권 가져가요.", ["책교환", "무료", "쇼핑하다가"]],
-      [137, "library", "openBook", "주립 도서관 앞마당", "State Library Forecourt", -37.8102, 144.9649, "328 Swanston St, Melbourne VIC 3000", "도서관 앞 잔디 마당. 계단에 앉아 쉬거나 책 읽는 사람들로 가득해요.", ["잔디", "쉬어가기", "피크닉"]],
+      [137, "attraction", "openBook", "주립 도서관 앞마당", "State Library Forecourt", -37.8102, 144.9649, "328 Swanston St, Melbourne VIC 3000", "도서관 앞 잔디 마당. 계단에 앉아 쉬거나 책 읽는 사람들로 가득해요.", ["잔디", "쉬어가기", "피크닉"]],
       [138, "library", "books", "이스트 멜버른 도서관", "East Melbourne Library", -37.8129, 144.9840, "122 George St, East Melbourne VIC 3002", "피츠로이 가든 근처의 조용한 동네 도서관.", ["조용함", "공부하기좋음", "무료와이파이"]],
       [139, "library", "openBook", "멜버른 아테네움 도서관", "Melbourne Athenaeum Library", -37.8147, 144.9697, "188 Collins St, Melbourne VIC 3000", "1839년에 생긴 멜버른에서 가장 오래된 회원제 도서관. 클래식한 분위기가 멋져요.", ["역사", "클래식", "조용함"]],
+      [140, "cafe", "o3Southbank", "O3 사우스뱅크", "O3 Southbank", -37.8238, 144.9591, "87 Queensbridge St, Southbank VIC 3006", "카페와 코워킹 공간이 함께 있는 '제3의 공간'. 커피 한 잔 시켜놓고 노트북 펴기 좋아요. 회원이 아니어도 카페는 이용할 수 있어요.", ["카공", "코워킹", "노트북", "카페"]],
 
       // ---------- 카페 ----------
       [54, "cafe", "coffee", "패트리샤 커피 브루어스", "Patricia Coffee Brewers", -37.8137, 144.9597, "Cnr Little Bourke & Little William St, Melbourne VIC 3000", "의자 없이 서서 마시는 작은 스탠딩 커피바.", ["스탠딩바", "커피맛집", "오픈런"]],
@@ -3381,7 +3475,7 @@
       [111, "food", "taco", "스탈락티츠", "Stalactites", -37.8117, 144.9669, "177-183 Lonsdale St, Melbourne VIC 3000", "그리스 동네의 24시간 수블라키 노포.", ["그리스요리", "24시간", "야식"]],
       [112, "food", "dumpling", "상하이 스트리트", "Shanghai Street Dumpling", -37.8127, 144.9634, "342 Little Bourke St, Melbourne VIC 3000", "푸짐하고 저렴한 만두와 국수.", ["만두", "가성비", "혼밥"]],
       [113, "food", "wine", "루프탑 바", "Rooftop Bar", -37.8113, 144.9656, "Level 7, Curtin House, 252 Swanston St, Melbourne VIC 3000", "커틴 하우스 옥상 바. 여름엔 루프탑 영화관도 열려요.", ["루프탑", "뷰맛집", "칵테일"]],
-      [114, "cafe", "cake", "우스", "WOOSS", -37.8095, 144.9648, "230 La Trobe St, Melbourne VIC 3000", "라트로브 거리의 디저트 카페. 예쁜 케이크랑 음료 한 잔 하기 좋아요.", ["디저트", "케이크", "카페"]],
+      [114, "cafe", "cake", "우스", "WOOSS", -37.8095, 144.9648, "230 La Trobe St, Melbourne VIC 3000", "라트로브 거리의 디저트 카페. 예쁜 케이크랑 음료 한 잔 하기 좋아요.", ["디저트", "케이크", "카페", "카공", "야간", "늦게까지"]],
       [115, "food", "noodleBowl", "퍼 틴", "Pho Thin", -37.8124, 144.9596, "Shop C, 389 Lonsdale St, Melbourne VIC 3000 (Hardware Lane 쪽 입구)", "하노이에서 온 유명 쌀국수집. 볶은 소고기를 올린 진한 국물이 특징이에요.", ["쌀국수", "하노이", "해장"]],
       [116, "cafe", "matcha", "말차 코보", "MATCHA KOBO", -37.8113, 144.9630, "Level 2, 258 Lonsdale St, Melbourne VIC 3000", "맷돌로 간 말차를 내주는 2층 말차 하우스. 말차 라떼랑 디저트가 인기예요.", ["말차", "말차라떼", "디저트"]],
       [117, "cafe", "bagel", "브레드 클럽", "Bread Club", -37.8031, 144.9447, "558 Queensberry St, North Melbourne VIC 3051", "노스 멜버른 동네 빵집. 사워도우랑 갓 구운 페이스트리가 맛있어요.", ["빵집", "사워도우", "페이스트리"]],
@@ -3393,7 +3487,7 @@
       [123, "attraction", "apostles", "그레이트 오션 로드", "Great Ocean Road", -38.4612, 144.0324, "Memorial Arch, Great Ocean Rd, Eastern View VIC 3231", "해안 절벽을 따라 달리는 세계적인 드라이브 길. 끝자락의 12사도 바위가 하이라이트예요.", ["드라이브", "당일치기", "투어", "뷰맛집"]],
       [124, "attraction", "carltonGardens", "칼턴 가든", "Carlton Gardens", -37.8062, 144.9712, "Carlton St & Nicholson St, Carlton VIC 3053", "왕립 전시관을 둘러싼 넓은 정원. 분수와 가로수길이 예뻐요.", ["공원", "산책", "피크닉"]],
       [125, "attraction", "penguin", "필립 아일랜드", "Phillip Island", -38.5097, 145.1497, "Summerland Beach, Phillip Island VIC 3922 (Penguin Parade)", "해 질 녘 작은 펭귄들이 바다에서 줄지어 올라오는 펭귄 퍼레이드로 유명한 섬.", ["펭귄", "당일치기", "노을"]],
-      [126, "attraction", "steamTrain", "퍼핑 빌리 증기기관차", "Puffing Billy Railway", -37.9102, 145.3554, "1 Old Monbulk Rd, Belgrave VIC 3160", "단데농 숲속을 달리는 100년 넘은 증기기관차. 창틀에 걸터앉아 타는 게 국룰.", ["기차", "당일치기", "아이랑"]],
+      [126, "attraction", "puffingBilly", "퍼핑 빌리 증기기관차", "Puffing Billy Railway", -37.9102, 145.3554, "1 Old Monbulk Rd, Belgrave VIC 3160", "단데농 숲속을 달리는 100년 넘은 증기기관차. 창틀에 걸터앉아 타는 게 국룰.", ["기차", "당일치기", "아이랑"]],
       [127, "attraction", "hotSpring", "알바 온천", "Alba Thermal Springs and Spa", -38.4101, 144.8659, "282 Browns Rd, Fingal VIC 3939", "모닝턴 반도의 천연 온천 스파. 크고 작은 노천탕이 30개 넘게 있어요.", ["온천", "힐링", "당일치기"]],
       [128, "attraction", "apostles", "더 필러스", "The Pillars", -38.2585, 145.0118, "The Esplanade, Mount Martha VIC 3934", "에메랄드빛 바다 위로 솟은 바위 절벽. 다이빙과 노을 포인트로 인기예요.", ["바다", "노을", "인생샷건짐"]],
       [129, "attraction", "bridge", "웨스트게이트 공원", "Westgate Park", -37.8306, 144.9093, "Todd Rd, Port Melbourne VIC 3207", "웨스트게이트 다리 아래 공원. 여름엔 호수가 분홍빛으로 물들어요.", ["핑크호수", "산책", "인생샷건짐"]],
@@ -3466,7 +3560,7 @@
     }
 
     function loadState() {
-      const builtIn = [...DEFAULT_PLACES, ...MORE_PLACES].map(p => ({ ...p, art: PLACE_ART[p.id] || p.art }));
+      const builtIn = [...DEFAULT_PLACES, ...MORE_PLACES].map(p => ({ ...p, art: PLACE_ART[p.id] || p.art, also: ALSO_CATS[p.id] }));
       let customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
       // 예전에 직접 추가한 장소 번호가 기본 장소와 겹치면 1000번대로 옮겨요
       let nextId = Math.max(CUSTOM_ID_START, ...customPlaces.map(p => p.id)) + 1;
@@ -3725,13 +3819,25 @@
     }
 
     const placeById = id => state.places.find(p => p.id === id);
-    const displayName = p => p.engName || p.name;
+    const displayName = p => (lang === "ko" ? p.name || p.engName : p.engName || p.name);
     const isMobile = () => window.matchMedia("(max-width: 820px)").matches;
 
     function getFilteredPlaces() {
+      return sortPlaces(filterPlaces());
+    }
+    // 정렬/보기: 인기순(저장 수), 최신순(나중에 추가된 곳 먼저), 오래된순, 다녀온 곳만
+    let sortMode = localStorage.getItem("melb_sort_v1") || "default";
+    function sortPlaces(list) {
+      if (sortMode === "visited") return list.filter(p => state.visited && state.visited[p.id]);
+      if (sortMode === "popular") return list.slice().sort((a, b) => (likeCounts[b.id] || 0) - (likeCounts[a.id] || 0));
+      if (sortMode === "newest") return list.slice().sort((a, b) => b.id - a.id);
+      if (sortMode === "oldest") return list.slice().sort((a, b) => a.id - b.id);
+      return list;
+    }
+    function filterPlaces() {
       let list = state.places;
       if (state.activeCategory === "bookmark") list = list.filter(p => state.bookmarks.has(p.id));
-      else if (state.activeCategory !== "all") list = list.filter(p => p.category === state.activeCategory);
+      else if (state.activeCategory !== "all") list = list.filter(p => inCat(p, state.activeCategory));
 
       const q = state.query.trim().toLowerCase();
       if (!q) return list;
@@ -3791,7 +3897,7 @@
       document.getElementById("filterNoteText").textContent = q ? `"${q}" ${t("results", all.length)}` : "";
 
       if (!pagePlaces.length) {
-        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : t("emptySearch")}</div>`;
+        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : sortMode === "visited" ? t("emptyVisited") : t("emptySearch")}</div>`;
       } else {
         const stickers = pagePlaces.map((place, i) => {
           const [x, y, size] = slotAt(i);
@@ -4797,9 +4903,9 @@
       renderVisitUI(place); // 버튼은 아래 drawerBody 를 그린 뒤에 다시 채워요
 
       drawerBody.innerHTML = `
-        <span class="cat-tag">${lang === "ko" ? cat.ko : cat.label}</span><button type="button" class="visit-btn" id="drawerVisitBtn"></button>${isHot(place.id) ? `<span class="hot-tag"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="${FLAME_D}" fill="#F08A3C"/></svg>Hot</span>` : ""}
+        ${[place.category, ...(place.also || [])].map(c => CATEGORIES[c]).filter(Boolean).map(c => `<span class="cat-tag">${lang === "ko" ? c.ko : c.label}</span>`).join(" ")}<button type="button" class="visit-btn" id="drawerVisitBtn"></button>${isHot(place.id) ? `<span class="hot-tag"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="${FLAME_D}" fill="#F08A3C"/></svg>Hot</span>` : ""}
         <h2 class="place-title">${escapeHtml(displayName(place))}</h2>
-        ${place.engName && lang === "ko" ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
+        ${place.engName && place.engName !== place.name ? `<div class="place-subtitle">${escapeHtml(lang === "ko" ? place.engName : place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}
         <div class="place-hours" id="placeHours"></div>
         ${state.home ? (() => { const leg = estimateLeg(state.home, place); return `<div class="place-home"><span style="width:14px;text-align:center">🏠</span>${t("fromHome")} · ${leg.icon} ${t("legTime", leg.min)}</div>`; })() : ""}
@@ -4807,7 +4913,7 @@
         <p class="place-desc">${escapeHtml(descFor(place))}</p>
         ${tipFor(place) ? `<div class="place-tip"><strong>${t("tip")}</strong> · ${escapeHtml(tipFor(place))}</div>` : ""}
 
-        ${(place.tags || []).length ? `<div class="tag-list">${place.tags.map(tg => `<button class="tag-bubble" data-tag="${escapeHtml(tagLabel(tg))}">#${escapeHtml(tagLabel(tg))}</button>`).join("")}</div>` : ""}
+        ${(place.tags || []).length ? `<div class="tag-list">${[...new Set(place.tags.map(tagLabel))].map(l => `<button class="tag-bubble" data-tag="${escapeHtml(l)}">#${escapeHtml(l)}</button>`).join("")}</div>` : ""}
 
         <div class="actions-grid">
           <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? `<span style="color:#D9415B">♥</span> Saved` : "♡ Save"}${likeCounts[place.id] ? `<span class="save-count">${likeCounts[place.id].toLocaleString()}</span>` : ""}</button>
@@ -5652,6 +5758,8 @@
       renderDraftTags();
     }
 
+    const MELB_BOUNDS = [[143.8, -38.75], [145.75, -37.45]]; // [서남 lng/lat, 동북 lng/lat]
+    const inMelbourne = (lat, lng) => lng >= MELB_BOUNDS[0][0] && lng <= MELB_BOUNDS[1][0] && lat >= MELB_BOUNDS[0][1] && lat <= MELB_BOUNDS[1][1];
     let pickPurpose = "add"; // "add": 장소 추가 / "home": 집 위치
     function startMapPickMode(purpose = "add") {
       if (!map) return;
@@ -5743,6 +5851,8 @@
         if (!manualEl.classList.contains("show") && !resultsEl.children.length) runPlaceSearch();
         return;
       }
+      // 멜버른(+ 근교 당일치기) 안의 장소만 올릴 수 있어요. 지도에서 보이는 범위와 같아요
+      if (!inMelbourne(lat, lng)) return showToast(t("tOutside"));
 
       // 이미 있는 장소는 다시 못 올려요: 이름이 같거나, 아주 가까운 곳(40m)에 이름이 겹치는 곳이 있으면 그 장소를 보여줘요
       const dup = findDuplicatePlace([name, foundPlace?.name], lat, lng);
@@ -5796,9 +5906,21 @@
       renderMarkers();
     }
 
+    const sortSelect = document.getElementById("sortSelect");
+    sortSelect.value = sortMode;
+    document.getElementById("sortPill").classList.toggle("on", sortMode !== "default");
+    sortSelect.addEventListener("change", () => {
+      sortMode = sortSelect.value;
+      localStorage.setItem("melb_sort_v1", sortMode);
+      document.getElementById("sortPill").classList.toggle("on", sortMode !== "default");
+      state.page = 0;
+      renderSheet();
+      renderMarkers();
+    });
+
     let toastTimer = null;
     // 안 된 일(에러·경고)은 빨간 말풍선으로 보여줘요
-    const ERROR_TOASTS = ["tDelFail", "tNeedLocation", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
+    const ERROR_TOASTS = ["tDelFail", "tNeedLocation", "tOutside", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
     function showToast(msg, isError) {
       const toast = document.getElementById("toast");
       toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));

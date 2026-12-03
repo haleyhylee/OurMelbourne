@@ -243,7 +243,6 @@
     .g-heart.on path { fill: #D9415B; stroke: #D9415B; }
     .g-heart.pop { animation: heartPop .35s ease; }
     @keyframes heartPop { 50% { transform: scale(1.35); } }
-    .g-place { position: absolute; top: 9px; left: 9px; z-index: 2; max-width: calc(100% - 70px); background: rgba(255,255,255,.88); color: var(--brown); font-size: 11px; padding: 4px 8px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .g-empty { position: absolute; inset: 40px 70px; border: 1.5px dashed var(--line); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--ink-sub); font-size: 14px; text-align: center; line-height: 1.5; padding: 20px; }
     .g-empty .big { font-size: 30px; }
     .g-nav #gPageText { font-size: calc(13px * var(--inv, 1)); }
@@ -3694,7 +3693,6 @@
       const pos = famous ? "" : `left:${left}px;top:${top}px;z-index:${z};`;
       return `<div class="g-card" role="button" tabindex="0" data-place="${c.placeId}" style="${pos}width:${size}px;height:${size}px;--rot:${rot}deg" aria-label="${escapeHtml(place ? displayName(place) : "")}">
         <span class="g-photo ${c.photo ? "" : "g-art"}">${c.photo ? `<img src="${escapeHtml(c.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : (place ? artFor(place) : "")}
-          ${famous ? "" : `<span class="g-place">📍 ${escapeHtml(place ? displayName(place) : "")}</span>`}
           ${heartBtn(c.placeId)}
           <span class="g-meta"><b>${escapeHtml(label)}</b>${date ? `<small>${escapeHtml(date)}</small>` : ""}</span>
         </span>

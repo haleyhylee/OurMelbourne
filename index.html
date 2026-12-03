@@ -3750,7 +3750,7 @@
       reviewFloat.innerHTML = items.slice().reverse().map((c, i) => `
         <div class="review-card" style="animation-delay:${0.15 + (items.length - 1 - i) * 0.08}s">
           ${c.photo ? `<div class="rc-photo"><img src="${c.photo}" alt="" /></div>` : ""}
-          <div class="rc-bubble"><b>↳</b>${escapeHtml(c.text)}</div>
+          <div class="rc-bubble">${escapeHtml(c.text)}</div>
         </div>`).join("");
       requestAnimationFrame(() => {
         const top = reviewFloat.getBoundingClientRect().top;

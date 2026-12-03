@@ -1117,7 +1117,9 @@
       .sheet-pane { order: 2; border-right: none; }
       .footer-tip, .made-by { display: none; }
       /* 방명록 (모바일) */
-      .main.gb-mode .gb-write { padding: 16px 20px; }
+      /* 쓰기 칸은 내용만큼만, 나머지는 쪽지들이 써요 */
+      .main.gb-mode { grid-template-rows: minmax(0, 1fr) auto; }
+      .main.gb-mode .gb-write { position: relative; inset: auto; padding: 14px 20px 8px; overflow: visible; }
       .gb-inner { gap: 9px; }
       .gb-title { font-size: 24px; }
       .gb-sub { font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

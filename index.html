@@ -3,37 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Our Melbourne | 우리의 멜버른 지도</title>
+  <title>OurMelbourne</title>
 
-  <!-- 파비콘: 테두리 없는 납작한 핀 -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C19.8 3 10 12.6 10 24.6 10 40.2 28.6 58.6 30.4 60.3a2.3 2.3 0 0 0 3.2 0C35.4 58.6 54 40.2 54 24.6 54 12.6 44.2 3 32 3z' fill='%23B5524F'/%3E%3Ccircle cx='32' cy='24' r='9' fill='%23FBF7EC'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3C19.8 3 10 12.6 10 24.6 10 40.2 28.6 58.6 30.4 60.3a2.3 2.3 0 0 0 3.2 0C35.4 58.6 54 40.2 54 24.6 54 12.6 44.2 3 32 3z' fill='%23652D17'/%3E%3Ccircle cx='32' cy='24' r='9' fill='%23FEFCF0'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Gowun+Dodum&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- MapLibre GL (무료 벡터 지도, API 키 불필요) -->
+  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Gowun+Dodum&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
 
   <style>
     :root {
-      --paper: #FBF7EC;
-      --paper-deep: #F4EDDB;
-      --frame: #D8CC9F;
-      --ink: #4A3B32;
-      --ink-sub: #8A7A6B;
-      --line: #E9DFC9;
-      --maroon: #B5524F;
-      --maroon-soft: #F5E2DC;
-
-      --cat-food: #E26D4F;
-      --cat-cafe: #C98A4B;
-      --cat-library: #6F9A73;
-      --cat-attraction: #B5524F;
-
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --shadow: 0 12px 30px rgba(74, 59, 50, 0.12);
+      --bg: #FEFCF0;
+      --brown: #652D17;
+      --brown-dark: #4E2211;
+      --line: #E6E6E6;
+      --soft: #F5F0DF;
+      --ink-sub: #8C6E5E;
+      --shadow: 0 12px 30px rgba(101, 45, 23, 0.12);
+      --header-h: 70px;
+      --footer-h: 80px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,286 +31,280 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: 'Gowun Dodum', 'Quicksand', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-      color: var(--ink);
-      background: var(--paper);
+      background: var(--bg);
+      color: var(--brown);
+      font-family: 'Faculty Glyphic', 'Gowun Dodum', 'Apple SD Gothic Neo', 'Malgun Gothic', serif;
       -webkit-font-smoothing: antialiased;
     }
 
-    button { font-family: inherit; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    a { color: inherit; }
 
-    /* ================= 2단 레이아웃 ================= */
     .app {
       display: grid;
-      grid-template-columns: minmax(360px, 44%) 1fr;
+      grid-template-rows: var(--header-h) 1fr var(--footer-h);
       height: 100vh;
       height: 100dvh;
     }
 
-    /* ================= 왼쪽: 아이콘 갤러리 ================= */
-    .left-pane {
-      overflow-y: auto;
-      padding: 30px 32px 40px;
-      background: var(--paper);
-      scrollbar-width: thin;
-      scrollbar-color: var(--line) transparent;
+    /* ================= 헤더 ================= */
+    .header {
+      display: grid;
+      grid-template-columns: 1fr 700px 1fr;
+      align-items: center;
+      padding: 0 70px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
+    .logo {
+      font-size: 24px;
+      text-decoration: none;
+      color: var(--brown);
+      white-space: nowrap;
       width: fit-content;
     }
 
-    .brand-title {
-      font-family: 'Fraunces', serif;
-      font-size: 30px;
-      font-weight: 600;
-      color: var(--maroon);
-      line-height: 1;
-      letter-spacing: -0.3px;
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      text-align: center;
     }
 
-    .brand-sub {
-      font-size: 12.5px;
-      color: var(--ink-sub);
-      margin-top: 5px;
+    .nav-btn {
+      border: none;
+      background: none;
+      font-size: 14px;
+      cursor: pointer;
+      padding: 6px 0;
+      opacity: 0.85;
     }
 
-    .toolbar {
-      margin-top: 22px;
+    .nav-btn:hover { opacity: 1; }
+    .nav-btn.active { opacity: 1; font-weight: 700; text-shadow: 0 0 0.4px currentColor; }
+
+    .header-tools {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
     }
 
-    .search-box {
-      position: relative;
+    .icon-btn {
+      border: none;
+      background: none;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 8px;
     }
 
-    .search-box svg {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
+    .icon-btn:hover { background: var(--soft); }
+
+    .search-wrap { display: flex; align-items: center; gap: 4px; }
 
     .search-input {
-      width: 100%;
+      width: 0;
+      opacity: 0;
       border: none;
-      background: var(--paper-deep);
-      border-radius: 999px;
-      padding: 11px 16px 11px 40px;
-      font-family: inherit;
-      font-size: 14px;
-      color: var(--ink);
-      outline: none;
-      transition: box-shadow 0.15s;
-    }
-
-    .search-input:focus { box-shadow: 0 0 0 2px var(--frame); }
-    .search-input::placeholder { color: #B3A592; }
-
-    .toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .chips {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .chip-btn {
-      border: none;
+      border-bottom: 1px solid var(--brown);
       background: transparent;
-      color: var(--ink-sub);
       font-size: 13px;
-      padding: 6px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s, color 0.15s;
+      padding: 3px 0;
+      outline: none;
+      transition: width 0.25s ease, opacity 0.2s ease;
     }
 
-    .chip-btn:hover { background: var(--paper-deep); color: var(--ink); }
-    .chip-btn.active { background: var(--ink); color: var(--paper); }
+    .search-wrap.open .search-input { width: 160px; opacity: 1; }
+    .search-input::placeholder { color: #B79A88; }
 
-    .chip-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      display: inline-block;
-    }
-
-    .actions { display: flex; gap: 6px; }
-
-    .pill-btn {
-      border: none;
-      background: var(--paper-deep);
-      color: var(--ink);
-      font-size: 13px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .pill-btn:hover { background: var(--line); }
-    .pill-btn.primary { background: var(--maroon); color: var(--paper); }
-    .pill-btn.primary:hover { background: #9C4340; }
-
-    .count-badge {
-      background: rgba(255, 255, 255, 0.25);
-      padding: 0 7px;
-      border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    /* 갤러리 그리드 */
-    .gallery {
-      margin-top: 26px;
+    /* ================= 본문 2단 ================= */
+    .main {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
-      gap: 18px 14px;
+      grid-template-columns: 1fr 1fr;
+      min-height: 0;
     }
 
-    .gallery-empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      color: var(--ink-sub);
-      font-size: 13.5px;
-      padding: 40px 0;
-    }
-
-    /* 뒤집히는 카드 */
-    .flip-card {
+    .sheet-pane {
       position: relative;
-      aspect-ratio: 1 / 1;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      perspective: 700px;
-      outline: none;
-    }
-
-    .flip-card:focus-visible .flip-face { box-shadow: 0 0 0 2px var(--frame); }
-
-    .flip-inner {
-      position: absolute;
-      inset: 0;
-      transform-style: preserve-3d;
-      transition: transform 0.75s cubic-bezier(0.34, 1.32, 0.52, 1);
-    }
-
-    .flip-card.flipped .flip-inner { transform: rotateX(180deg); }
-
-    .flip-card.hop { animation: hop 0.75s cubic-bezier(0.3, 0.7, 0.4, 1); }
-
-    @keyframes hop {
-      0% { transform: translateY(0); }
-      35% { transform: translateY(-18px); }
-      70% { transform: translateY(2px); }
-      100% { transform: translateY(0); }
-    }
-
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      border-right: 1px solid var(--line);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .flip-front { transition: transform 0.25s ease; }
-    .flip-card:not(.flipped):hover .flip-front { transform: rotate(-4deg) scale(1.05); }
-
-    .flip-front svg {
-      width: 86%;
-      height: 86%;
-    }
-
-    .gallery-heading {
-      grid-column: 1 / -1;
+    .chevron {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: none;
+      cursor: pointer;
       display: flex;
       align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      z-index: 3;
+    }
+
+    .chevron:hover { background: var(--soft); }
+    .chevron:disabled { opacity: 0.2; cursor: default; background: none; }
+    .chevron.prev { left: 40px; }
+    .chevron.next { right: 40px; }
+
+    .page-indicator {
+      position: absolute;
+      right: 42px;
+      bottom: 36px;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .filter-note {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
       gap: 8px;
-      font-family: 'Fraunces', 'Gowun Dodum', serif;
-      font-size: 17px;
-      font-weight: 600;
-      margin-top: 14px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--line);
+      font-size: 12.5px;
+      background: var(--soft);
+      padding: 6px 8px 6px 14px;
+      border-radius: 999px;
+      z-index: 3;
+      white-space: nowrap;
     }
 
-    .gallery-heading:first-child { margin-top: 0; }
-    .gallery-heading span:last-child { font-family: 'Quicksand', sans-serif; font-size: 13px; color: var(--ink-sub); }
+    .filter-note.show { display: flex; }
 
-    .flip-back {
-      transform: rotateX(180deg);
-      flex-direction: column;
-      gap: 6px;
-      padding: 12px;
-      text-align: center;
-      color: var(--paper);
+    .filter-note button {
+      border: none;
+      background: var(--brown);
+      color: var(--bg);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 10px;
+      cursor: pointer;
     }
 
-    .back-name {
-      font-family: 'Fraunces', serif;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.2;
+    /* 스티커 시트 (520 x 470 기준 좌표, 화면 크기에 맞춰 확대/축소) */
+    .sheet {
+      position: relative;
+      width: 520px;
+      height: 470px;
+      flex-shrink: 0;
+      transform-origin: center center;
     }
 
-    .back-sub {
+    .sticker {
+      position: absolute;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      transform: translate(-50%, -50%) rotate(var(--rot, 0deg));
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .sticker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .sticker:hover, .sticker.active { transform: translate(-50%, -50%) rotate(0deg) scale(1.1); z-index: 2; }
+    .sticker.hop { animation: hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1); }
+
+    @keyframes hop {
+      0% { transform: translate(-50%, -50%) rotate(var(--rot, 0deg)) scale(1.1); }
+      40% { transform: translate(-50%, calc(-50% - 16px)) rotate(0deg) scale(1.14); }
+      100% { transform: translate(-50%, -50%) rotate(0deg) scale(1.1); }
+    }
+
+    .badge {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 8px;
+      background: var(--bg);
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .legend {
+      position: absolute;
+      left: 249px;
+      top: 334px;
+      width: 268px;
+      display: grid;
+      grid-template-columns: 133px 135px;
+      grid-auto-flow: column;
+      grid-template-rows: repeat(7, 15px);
+      background: var(--bg);
+      padding: 0 2px;
+      z-index: 1;
+    }
+
+    .legend-item {
+      border: none;
+      background: none;
+      text-align: left;
       font-size: 11px;
-      opacity: 0.85;
-    }
-
-    /* ================= 오른쪽: 지도 ================= */
-    .map-pane {
-      position: relative;
-      background: var(--frame);
-      padding: 22px;
-      min-width: 0;
-    }
-
-    .map-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      border-radius: 6px;
+      line-height: 15px;
+      cursor: pointer;
+      white-space: nowrap;
       overflow: hidden;
-      background: #F6F0E1;
+      text-overflow: ellipsis;
+      padding-right: 6px;
     }
 
+    .legend-item .num { display: inline-block; min-width: 17px; }
+    .legend-item:hover, .legend-item.active { text-decoration: underline; text-underline-offset: 2px; }
+
+    .preview-bubble {
+      position: absolute;
+      background: var(--brown);
+      color: var(--bg);
+      font-size: 14px;
+      padding: 8px 20px;
+      border-radius: 17px;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      transform: translateY(-50%) scale(0.9);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .preview-bubble.show { opacity: 1; transform: translateY(-50%) scale(1); }
+
+    .sheet-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--ink-sub);
+    }
+
+    /* ================= 지도 ================= */
+    .map-pane { position: relative; min-width: 0; overflow: hidden; }
     #map { position: absolute; inset: 0; }
 
     .compass {
       position: absolute;
-      top: 18px;
-      left: 18px;
+      top: 24px;
+      left: 24px;
       z-index: 2;
       pointer-events: none;
-      opacity: 0.75;
+      opacity: 0.8;
     }
 
     .map-error {
@@ -332,61 +315,42 @@
       justify-content: center;
       text-align: center;
       padding: 30px;
-      color: var(--ink-sub);
       font-size: 14px;
       line-height: 1.6;
       z-index: 3;
     }
 
     .maplibregl-ctrl-group {
-      background: var(--paper) !important;
+      background: var(--bg) !important;
+      border: 1px solid var(--line);
       border-radius: 12px !important;
-      box-shadow: var(--shadow) !important;
+      box-shadow: none !important;
       overflow: hidden;
     }
 
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
+    .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }
 
-    .maplibregl-ctrl-attrib {
-      background: rgba(251, 247, 236, 0.8) !important;
-      font-size: 10px;
-      color: var(--ink-sub);
-    }
-
-    /* 지도 핀 (테두리 없는 납작한 스타일) */
-    /* position 은 지도 라이브러리(absolute)에 맡겨요 */
-    .map-pin {
-      width: 22px;
-      height: 30px;
-      cursor: pointer;
-    }
-
-    .map-pin svg {
-      display: block;
-      transform-origin: 50% 100%;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .map-pin:hover svg,
-    .map-pin.active svg { transform: scale(1.3); }
+    /* 지도 핀: position 은 지도 라이브러리(absolute)에 맡겨요 */
+    .map-pin { width: 18px; height: 25px; cursor: pointer; }
+    .map-pin svg { display: block; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .map-pin:hover svg, .map-pin.active svg { transform: scale(1.35); }
 
     .pin-label {
       position: absolute;
-      left: 27px;
-      top: 7px;
+      left: 23px;
+      top: 5px;
       white-space: nowrap;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 1.4px;
+      font-size: 10px;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: var(--ink);
-      text-shadow: 0 0 3px #F6F0E1, 0 0 3px #F6F0E1, 0 0 3px #F6F0E1;
+      color: var(--brown);
+      text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 3px var(--bg);
       pointer-events: none;
     }
 
     .zoom-far .map-pin:not(.active):not(:hover) .pin-label { display: none; }
-    .map-pin.active .pin-label { color: var(--maroon); }
+    .map-pin.active .pin-label { font-weight: 700; }
 
     .pin-order {
       position: absolute;
@@ -394,37 +358,29 @@
       left: -10px;
       width: 18px;
       height: 18px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: 'Quicksand', sans-serif;
-      font-size: 10.5px;
-      font-weight: 700;
+      border-radius: 8px;
+      background: var(--brown);
+      color: var(--bg);
+      font-size: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .pin-heart {
-      position: absolute;
-      top: -6px;
-      right: -8px;
-      font-size: 11px;
-      color: #E0607A;
-    }
-
+    .pin-heart { position: absolute; top: -7px; right: -8px; font-size: 11px; color: #D9415B; }
     .map-deco { pointer-events: none; }
 
-    /* ================= 장소 상세 카드 (지도 위) ================= */
+    /* ================= 상세 카드 (지도 위) ================= */
     .place-drawer {
       position: absolute;
-      top: 16px;
-      left: 16px;
-      bottom: 16px;
-      width: 340px;
-      max-width: calc(100% - 32px);
-      background: var(--paper);
-      border-radius: var(--radius-lg);
+      top: 20px;
+      left: 20px;
+      bottom: 20px;
+      width: 330px;
+      max-width: calc(100% - 40px);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       box-shadow: var(--shadow);
       z-index: 5;
       display: flex;
@@ -438,14 +394,15 @@
 
     .drawer-banner {
       position: relative;
-      height: 132px;
+      height: 130px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: var(--soft);
     }
 
-    .drawer-banner svg { height: 104px; width: 104px; }
+    .drawer-banner svg { width: 104px; height: 104px; overflow: visible; }
 
     .close-btn {
       position: absolute;
@@ -455,16 +412,12 @@
       height: 30px;
       border-radius: 50%;
       border: none;
-      background: rgba(251, 247, 236, 0.9);
-      color: var(--ink);
-      font-size: 14px;
+      background: var(--bg);
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 13px;
     }
 
-    .close-btn:hover { background: var(--ink); color: var(--paper); }
+    .close-btn:hover { background: var(--brown); color: var(--bg); }
 
     .drawer-body {
       padding: 18px 20px 22px;
@@ -476,162 +429,111 @@
 
     .cat-tag {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       padding: 3px 10px;
       border-radius: 999px;
-      color: var(--paper);
+      border: 1px solid var(--brown);
       margin-bottom: 8px;
     }
 
-    .place-title {
-      font-family: 'Fraunces', serif;
-      font-size: 24px;
-      font-weight: 600;
-      line-height: 1.15;
-    }
-
-    .place-subtitle {
-      font-size: 13.5px;
-      color: var(--ink-sub);
-      margin-top: 3px;
-    }
-
-    .place-address {
-      font-size: 12.5px;
-      color: var(--ink-sub);
-      margin-top: 8px;
-      line-height: 1.45;
-    }
+    .place-title { font-size: 23px; font-weight: 400; line-height: 1.2; }
+    .place-subtitle { font-size: 13.5px; color: var(--ink-sub); margin-top: 3px; font-family: 'Gowun Dodum', sans-serif; }
+    .place-address { font-size: 12px; color: var(--ink-sub); margin-top: 8px; line-height: 1.45; }
 
     .place-desc {
       margin-top: 14px;
       font-size: 14px;
       line-height: 1.7;
+      font-family: 'Gowun Dodum', sans-serif;
+      color: #4A2A1C;
     }
 
     .place-tip {
       margin-top: 10px;
       font-size: 12.8px;
-      color: #8A5A36;
-      background: var(--paper-deep);
+      background: var(--soft);
       padding: 9px 12px;
       border-radius: 12px;
       line-height: 1.5;
+      font-family: 'Gowun Dodum', sans-serif;
     }
 
-    .tag-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 12px;
-    }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 
     .tag-bubble {
       display: inline-flex;
       align-items: center;
       gap: 4px;
       border: none;
-      background: var(--maroon-soft);
-      color: var(--maroon);
+      background: var(--soft);
+      color: var(--brown);
       font-size: 12.5px;
+      font-family: 'Gowun Dodum', sans-serif;
       padding: 4px 10px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
     }
 
-    button.tag-bubble:hover { background: var(--maroon); color: var(--paper); }
+    button.tag-bubble:hover { background: var(--brown); color: var(--bg); }
 
-    .actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
 
     .btn {
-      border: none;
-      background: var(--paper-deep);
-      color: var(--ink);
+      border: 1px solid var(--line);
+      background: var(--bg);
       font-size: 13px;
       padding: 10px 12px;
-      border-radius: 12px;
+      border-radius: 22px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       text-decoration: none;
+      font-family: 'Gowun Dodum', sans-serif;
       transition: background 0.15s;
     }
 
-    .btn:hover { background: var(--line); }
-    .btn.on { background: var(--maroon-soft); color: var(--maroon); font-weight: 700; }
-    .btn.dark { grid-column: 1 / -1; background: var(--ink); color: var(--paper); }
-    .btn.dark:hover { background: #33271F; }
+    .btn:hover { background: var(--soft); }
+    .btn.on { background: var(--soft); border-color: var(--brown); font-weight: 700; }
+    .btn.dark { grid-column: 1 / -1; background: var(--brown); border-color: var(--brown); color: var(--bg); }
+    .btn.dark:hover { background: var(--brown-dark); }
 
-    .comments-section {
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-
-    .section-heading {
-      font-family: 'Fraunces', serif;
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-
-    .comment-item {
-      background: var(--paper-deep);
-      border-radius: 12px;
-      padding: 9px 11px;
-      font-size: 13px;
-      line-height: 1.5;
-    }
-
-    .comment-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--ink-sub);
-      margin-bottom: 2px;
-    }
-
-    .comment-author { font-weight: 700; color: var(--ink); }
-
+    .comments-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .section-heading { font-size: 15px; margin-bottom: 10px; }
+    .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; font-family: 'Gowun Dodum', sans-serif; }
+    .comment-item { background: var(--soft); border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.5; }
+    .comment-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-sub); margin-bottom: 2px; }
+    .comment-author { font-weight: 700; color: var(--brown); }
     .comment-form { display: flex; flex-direction: column; gap: 7px; }
     .comment-form-row { display: flex; gap: 6px; }
 
     .input {
       width: 100%;
-      border: none;
-      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      background: var(--bg);
       border-radius: 10px;
       padding: 9px 11px;
-      font-family: inherit;
       font-size: 13.5px;
-      color: var(--ink);
+      font-family: 'Gowun Dodum', sans-serif;
       outline: none;
-      transition: box-shadow 0.15s;
     }
 
-    .input:focus { box-shadow: 0 0 0 2px var(--frame); }
-    .input::placeholder { color: #B3A592; }
+    .input:focus { border-color: var(--brown); }
+    .input::placeholder { color: #B79A88; }
 
-    /* ================= 코스 패널 (지도 위 오른쪽) ================= */
+    /* ================= 코스 패널 ================= */
     .course-panel {
       position: absolute;
-      top: 16px;
-      right: 16px;
+      top: 20px;
+      right: 20px;
       width: 300px;
-      max-width: calc(100% - 32px);
-      max-height: calc(100% - 32px);
-      background: var(--paper);
-      border-radius: var(--radius-lg);
+      max-width: calc(100% - 40px);
+      max-height: calc(100% - 40px);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 20px;
       box-shadow: var(--shadow);
       z-index: 6;
       display: flex;
@@ -642,56 +544,21 @@
     }
 
     .course-panel.open { transform: translateX(0); }
-
-    .course-header {
-      padding: 16px 18px 12px;
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .course-title { font-family: 'Fraunces', serif; font-size: 19px; font-weight: 600; }
-    .course-stats { font-size: 12px; color: var(--ink-sub); margin-top: 3px; }
-
-    .course-list {
-      padding: 0 14px 10px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .course-empty {
-      text-align: center;
-      padding: 18px 10px 24px;
-      color: var(--ink-sub);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .course-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--paper-deep);
-      border-radius: 12px;
-      padding: 8px 10px;
-      cursor: pointer;
-    }
-
-    .course-item:hover { background: var(--line); }
+    .course-header { padding: 16px 18px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .course-title { font-size: 18px; }
+    .course-stats { font-size: 12px; color: var(--ink-sub); margin-top: 3px; font-family: 'Gowun Dodum', sans-serif; }
+    .course-list { padding: 0 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .course-empty { text-align: center; padding: 18px 10px 24px; color: var(--ink-sub); font-size: 13px; line-height: 1.6; font-family: 'Gowun Dodum', sans-serif; }
+    .course-item { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 12px; padding: 8px 10px; cursor: pointer; }
+    .course-item:hover { background: #EEE6CE; }
 
     .course-num {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: var(--paper);
-      font-family: 'Quicksand', sans-serif;
-      font-size: 11.5px;
-      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 8px;
+      background: var(--brown);
+      color: var(--bg);
+      font-size: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -699,38 +566,85 @@
     }
 
     .course-item-info { flex: 1; min-width: 0; }
-    .course-item-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .course-item-cat { font-size: 11px; color: var(--ink-sub); }
+    .course-item-name { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .course-item-cat { font-size: 11px; color: var(--ink-sub); font-family: 'Gowun Dodum', sans-serif; }
     .course-item-controls { display: flex; gap: 3px; }
 
     .mini-btn {
       width: 24px;
       height: 24px;
-      border-radius: 7px;
+      border-radius: 8px;
       border: none;
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 10.5px;
+      background: var(--bg);
+      font-size: 10px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .mini-btn:hover { background: var(--maroon-soft); color: var(--maroon); }
+    .mini-btn:hover { background: var(--brown); color: var(--bg); }
+    .course-footer { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
 
-    .course-footer {
-      padding: 10px 14px 14px;
+    /* ================= 푸터 ================= */
+    .footer {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 70px 0 48px;
+      border-top: 1px solid var(--line);
+      gap: 20px;
+    }
+
+    .footer-tip { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .footer-right { display: flex; align-items: center; gap: 20px; flex-shrink: 0; }
+
+    .made-by {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+
+    .made-by:hover { text-decoration: underline; }
+
+    .pill {
+      height: 44px;
+      padding: 10px 20px;
+      border-radius: 22px;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .pill.solid { background: var(--brown); color: var(--bg); border: 1px solid var(--brown); }
+    .pill.solid:hover { background: var(--brown-dark); }
+    .pill.outline { background: var(--bg); border: 1px solid var(--line); }
+    .pill.outline:hover { border-color: var(--brown); }
+
+    .count-badge {
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 8px;
+      background: var(--brown);
+      color: var(--bg);
+      font-size: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* ================= 장소 추가 모달 ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(74, 59, 50, 0.4);
+      background: rgba(60, 30, 15, 0.35);
       backdrop-filter: blur(3px);
       z-index: 1000;
       display: none;
@@ -745,35 +659,20 @@
       width: 100%;
       max-width: 440px;
       max-height: 90vh;
-      background: var(--paper);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 20px 50px rgba(74, 59, 50, 0.25);
+      background: var(--bg);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(60, 30, 15, 0.25);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
-    .modal-header {
-      padding: 18px 20px 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .modal-title { font-family: 'Fraunces', serif; font-size: 21px; font-weight: 600; }
-
-    .modal-body {
-      padding: 12px 20px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
+    .modal-header { padding: 18px 20px 6px; display: flex; align-items: center; justify-content: space-between; }
+    .modal-title { font-size: 20px; }
+    .modal-body { padding: 12px 20px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; font-family: 'Gowun Dodum', sans-serif; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-label { font-size: 12.5px; font-weight: 700; }
     .form-hint { font-size: 11.5px; color: var(--ink-sub); font-weight: 400; }
-
     .name-search { position: relative; }
     .name-search .input { padding-right: 46px; }
 
@@ -786,37 +685,21 @@
       height: 32px;
       border-radius: 8px;
       border: none;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--brown);
+      color: var(--bg);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .search-icon-btn:hover { background: var(--maroon); }
+    .search-icon-btn:hover { background: var(--brown-dark); }
     .search-icon-btn.loading { opacity: 0.6; pointer-events: none; }
-
-    .search-results {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .search-result {
-      text-align: left;
-      border: none;
-      background: var(--paper-deep);
-      border-radius: 10px;
-      padding: 8px 11px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-
-    .search-result:hover { background: var(--line); }
+    .search-results { display: flex; flex-direction: column; gap: 4px; }
+    .search-result { text-align: left; border: none; background: var(--soft); border-radius: 10px; padding: 8px 11px; cursor: pointer; }
+    .search-result:hover { background: #EEE6CE; }
     .search-result strong { display: block; font-size: 13.5px; }
     .search-result span { display: block; font-size: 11.5px; color: var(--ink-sub); margin-top: 1px; }
-
     .search-msg { font-size: 12.5px; color: var(--ink-sub); line-height: 1.5; }
 
     .found-location {
@@ -825,83 +708,34 @@
       justify-content: space-between;
       gap: 8px;
       font-size: 12.5px;
-      background: #E9F0E2;
+      background: #EEF1DE;
       color: #4E6B4C;
       padding: 8px 11px;
       border-radius: 10px;
       line-height: 1.4;
     }
 
-    .found-location button {
-      border: none;
-      background: none;
-      color: inherit;
-      text-decoration: underline;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .manual-location {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--paper-deep);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
+    .found-location button { border: none; background: none; color: inherit; text-decoration: underline; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .manual-location { display: none; flex-direction: column; gap: 8px; background: var(--soft); border-radius: 12px; padding: 12px; }
     .manual-location.show { display: flex; }
-    .manual-location .input { background: var(--paper); }
+    .coord-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
-    .coord-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    /* 태그 입력 */
     .tag-input {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
-      background: var(--paper-deep);
+      border: 1px solid var(--line);
       border-radius: 10px;
       padding: 7px 8px;
       cursor: text;
       min-height: 40px;
     }
 
-    .tag-input:focus-within { box-shadow: 0 0 0 2px var(--frame); }
-
-    .tag-input input {
-      flex: 1;
-      min-width: 120px;
-      border: none;
-      background: transparent;
-      outline: none;
-      font-family: inherit;
-      font-size: 13.5px;
-      color: var(--ink);
-      padding: 2px 4px;
-    }
-
-    .tag-input input::placeholder { color: #B3A592; }
-
-    .tag-bubble .tag-x {
-      border: none;
-      background: none;
-      color: inherit;
-      cursor: pointer;
-      font-size: 11px;
-      line-height: 1;
-      padding: 0 0 0 2px;
-      opacity: 0.7;
-    }
-
-    .tag-bubble .tag-x:hover { opacity: 1; }
-
+    .tag-input:focus-within { border-color: var(--brown); }
+    .tag-input input { flex: 1; min-width: 120px; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 2px 4px; }
+    .tag-input input::placeholder { color: #B79A88; }
+    .tag-bubble .tag-x { border: none; background: none; color: inherit; cursor: pointer; font-size: 11px; line-height: 1; padding: 0 0 0 2px; opacity: 0.7; }
     .tag-pop { animation: tagPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
     @keyframes tagPop {
@@ -909,48 +743,38 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    .submit-btn {
-      margin-top: 4px;
-      padding: 12px;
-      font-size: 14px;
-      background: var(--maroon);
-      color: var(--paper);
-    }
-
-    .submit-btn:hover { background: #9C4340; }
-
-    /* 지도에서 위치 찍기 안내 */
     .pick-banner {
       position: absolute;
       bottom: 24px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 8;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--brown);
+      color: var(--bg);
       padding: 10px 12px 10px 18px;
       border-radius: 999px;
-      box-shadow: var(--shadow);
       display: none;
       align-items: center;
       gap: 12px;
       font-size: 13.5px;
       white-space: nowrap;
+      font-family: 'Gowun Dodum', sans-serif;
     }
 
     .pick-banner.active { display: flex; }
-    .pick-banner .mini-btn { width: auto; padding: 2px 10px; }
+    .pick-banner .mini-btn { width: auto; padding: 2px 10px; color: var(--brown); }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: 96px;
       left: 50%;
       transform: translate(-50%, 20px);
-      background: rgba(74, 59, 50, 0.94);
-      color: var(--paper);
+      background: var(--brown);
+      color: var(--bg);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
+      font-family: 'Gowun Dodum', sans-serif;
       z-index: 1200;
       opacity: 0;
       pointer-events: none;
@@ -961,105 +785,123 @@
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @media (prefers-reduced-motion: reduce) {
-      .flip-inner { transition-duration: 0.01s; }
-      .flip-card.hop { animation: none; }
+      .sticker, .sticker.hop { transition: none; animation: none; }
     }
 
-    /* ================= 모바일: 지도 위, 갤러리 아래 ================= */
-    @media (max-width: 820px) {
-      .app {
-        grid-template-columns: 1fr;
-        grid-template-rows: 46vh 1fr;
-        grid-template-rows: 46dvh 1fr;
-      }
+    /* ================= 좁은 화면 ================= */
+    @media (max-width: 1100px) {
+      .header { grid-template-columns: auto 1fr auto; padding: 0 24px; gap: 16px; }
+      .nav { grid-template-columns: repeat(6, auto); justify-content: center; gap: 18px; }
+      .footer { padding: 0 24px; }
+      .footer-tip { font-size: 12.5px; }
+      .chevron.prev { left: 10px; }
+      .chevron.next { right: 10px; }
+    }
 
-      .map-pane { order: 1; padding: 10px; }
-      .left-pane { order: 2; padding: 20px 18px 32px; }
-      .brand-title { font-size: 24px; }
-      .gallery { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px 10px; }
-      .back-name { font-size: 13.5px; }
+    @media (max-width: 820px) {
+      :root { --header-h: 96px; --footer-h: 64px; }
+      .header { grid-template-columns: 1fr auto; grid-template-rows: 50px 40px; padding: 0 16px; }
+      .logo { font-size: 21px; }
+      .nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; justify-content: start; gap: 20px; scrollbar-width: none; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav-btn { white-space: nowrap; }
+      .header-tools { grid-column: 2; grid-row: 1; }
+      .main { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+      .map-pane { order: 1; border-bottom: 1px solid var(--line); }
+      .sheet-pane { order: 2; border-right: none; }
+      .footer-tip, .made-by span { display: none; }
+      .footer { justify-content: flex-end; }
+      .footer-right { gap: 8px; width: 100%; justify-content: space-between; }
+      .made-by { margin-right: 0; }
+      .pill { height: 40px; padding: 8px 16px; }
+      .compass { display: none; }
+      .page-indicator { bottom: 10px; right: 50%; transform: translateX(50%); }
 
       .place-drawer {
         position: fixed;
         top: auto;
         left: 10px;
         right: 10px;
-        bottom: 10px;
+        bottom: 74px;
         width: auto;
         max-width: none;
-        height: 62vh;
-        transform: translateY(calc(100% + 20px));
+        height: 60vh;
+        transform: translateY(calc(100% + 90px));
         z-index: 50;
       }
 
       .place-drawer.open { transform: translateY(0); }
       .drawer-banner { height: 96px; }
-      .drawer-banner svg { height: 78px; width: 78px; }
-      .compass { display: none; }
+      .drawer-banner svg { width: 78px; height: 78px; }
     }
   </style>
 </head>
 <body>
+  <!-- 크레용 질감 필터 (모든 스티커 그림에 적용) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="crayon" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="3" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="8" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.7 1.2" result="mask"/>
+      <feComposite in="soft" in2="mask" operator="in" result="textured"/>
+      <feGaussianBlur in="textured" stdDeviation="0.25"/>
+    </filter>
+  </svg>
+
   <div class="app">
-    <!-- ============ 왼쪽: 장소 아이콘 갤러리 ============ -->
-    <main class="left-pane">
-      <div class="brand" id="recenterBtn" title="지도를 처음 위치로">
-        <svg width="34" height="46" viewBox="0 0 22 30" aria-hidden="true">
-          <path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.6 9.3 28.4 10.2 29.4a1.1 1.1 0 0 0 1.6 0C12.7 28.4 22 18.6 22 10.8 22 4.8 17.1 0 11 0z" fill="#B5524F"/>
-          <circle cx="11" cy="10.6" r="4" fill="#FBF7EC"/>
-        </svg>
-        <div>
-          <div class="brand-title">Our Melbourne</div>
-          <div class="brand-sub">우리가 다녀온 멜버른, 하나씩 모아두는 지도</div>
+    <!-- ============ 헤더 ============ -->
+    <header class="header">
+      <a class="logo" id="logoLink" href="./" title="처음 화면으로">OurMelbourne</a>
+
+      <nav class="nav" id="filterBar" aria-label="카테고리">
+        <button class="nav-btn active" data-cat="all">All</button>
+        <button class="nav-btn" data-cat="food">Eats</button>
+        <button class="nav-btn" data-cat="cafe">Cafes</button>
+        <button class="nav-btn" data-cat="library">Study</button>
+        <button class="nav-btn" data-cat="attraction">Sights</button>
+        <button class="nav-btn" data-cat="bookmark">Saved <span style="color:#D9415B">♥</span></button>
+      </nav>
+
+      <div class="header-tools">
+        <div class="search-wrap" id="searchWrap">
+          <input class="search-input" id="searchInput" type="search" placeholder="이름이나 #태그" autocomplete="off" />
+          <button class="icon-btn" id="searchToggle" title="검색">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#652D17" stroke-width="1.8"/><path d="M15.5 15.5L20 20" stroke="#652D17" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
         </div>
+        <button class="icon-btn" id="fullscreenBtn" title="전체 화면">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
+    </header>
 
-      <div class="toolbar">
-        <label class="search-box">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" stroke="#B3A592" stroke-width="2.4"/>
-            <path d="M15.5 15.5L20 20" stroke="#B3A592" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <input class="search-input" id="searchInput" type="search" placeholder="장소 이름이나 #태그로 찾기" autocomplete="off" />
-        </label>
+    <!-- ============ 본문 ============ -->
+    <div class="main">
+      <section class="sheet-pane" id="sheetPane" aria-label="장소 스티커">
+        <div class="filter-note" id="filterNote"><span id="filterNoteText"></span><button id="clearSearchBtn" title="검색 지우기">✕</button></div>
+        <button class="chevron prev" id="prevPageBtn" title="이전">
+          <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="sheet" id="sheet"></div>
+        <button class="chevron next" id="nextPageBtn" title="다음">
+          <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="page-indicator" id="pageIndicator"></div>
+      </section>
 
-        <div class="toolbar-row">
-          <nav class="chips" id="filterBar" aria-label="카테고리">
-            <button class="chip-btn active" data-cat="all">전체</button>
-            <button class="chip-btn" data-cat="food"><span class="chip-dot" style="background:var(--cat-food)"></span>맛집</button>
-            <button class="chip-btn" data-cat="cafe"><span class="chip-dot" style="background:var(--cat-cafe)"></span>카페</button>
-            <button class="chip-btn" data-cat="library"><span class="chip-dot" style="background:var(--cat-library)"></span>도서관</button>
-            <button class="chip-btn" data-cat="attraction"><span class="chip-dot" style="background:var(--cat-attraction)"></span>명소</button>
-            <button class="chip-btn" data-cat="bookmark">♥ 북마크</button>
-          </nav>
-          <div class="actions">
-            <button class="pill-btn" id="openAddModalBtn">＋ 장소 추가</button>
-            <button class="pill-btn primary" id="toggleCourseBtn">코스 <span class="count-badge" id="courseCountBadge">0</span></button>
-          </div>
-        </div>
-      </div>
-
-      <section class="gallery" id="gallery" aria-label="장소 목록"></section>
-    </main>
-
-    <!-- ============ 오른쪽: 지도 ============ -->
-    <section class="map-pane">
-      <div class="map-frame" id="mapFrame">
+      <section class="map-pane" id="mapFrame">
         <div id="map"></div>
         <div class="map-error" id="mapError">지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.</div>
 
         <svg class="compass" width="74" height="74" viewBox="0 0 74 74" aria-hidden="true">
-          <g stroke="#6B5B4E" stroke-width="1.2" stroke-linecap="round" fill="none">
-            <path d="M37 14V60M14 37H60"/>
-            <circle cx="37" cy="37" r="5"/>
-          </g>
-          <path d="M37 10l3 6h-6z M37 64l3-6h-6z M10 37l6-3v6z M64 37l-6-3v6z" fill="#6B5B4E"/>
-          <g font-family="Fraunces, serif" font-size="9" fill="#6B5B4E" text-anchor="middle">
+          <g stroke="#652D17" stroke-width="1" stroke-linecap="round" fill="none"><path d="M37 14V60M14 37H60"/><circle cx="37" cy="37" r="5"/></g>
+          <path d="M37 10l3 6h-6z M37 64l3-6h-6z M10 37l6-3v6z M64 37l-6-3v6z" fill="#652D17"/>
+          <g font-family="Faculty Glyphic, serif" font-size="8" fill="#652D17" text-anchor="middle">
             <text x="37" y="8">N</text><text x="37" y="73">S</text><text x="5" y="40">W</text><text x="69" y="40">E</text>
           </g>
         </svg>
 
-        <!-- 장소 상세 카드 -->
         <aside class="place-drawer" id="placeDrawer" aria-hidden="true">
           <div class="drawer-banner" id="drawerBanner">
             <button class="close-btn" id="closeDrawerBtn" title="닫기">✕</button>
@@ -1068,11 +910,10 @@
           <div class="drawer-body" id="drawerBody"></div>
         </aside>
 
-        <!-- 나만의 코스 -->
         <aside class="course-panel" id="coursePanel" aria-hidden="true">
           <div class="course-header">
             <div>
-              <div class="course-title">나만의 코스</div>
+              <div class="course-title">My Course</div>
               <div class="course-stats" id="courseStats">장소를 골라 코스에 담아보세요</div>
             </div>
             <button class="mini-btn" id="closeCourseBtn" title="닫기">✕</button>
@@ -1088,15 +929,28 @@
           <span>지도에서 위치를 눌러주세요</span>
           <button class="mini-btn" id="cancelPickBtn">취소</button>
         </div>
+      </section>
+    </div>
+
+    <!-- ============ 푸터 ============ -->
+    <footer class="footer">
+      <p class="footer-tip">💡 Click a sticker to jump to the spot. Leave your recommendations or reviews!</p>
+      <div class="footer-right">
+        <a class="made-by" href="https://www.instagram.com/hyeym/" target="_blank" rel="noopener noreferrer">
+          <span>Made by hyeym</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#652D17" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="#652D17" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="#652D17"/></svg>
+        </a>
+        <button class="pill solid" id="openAddModalBtn">+&nbsp; Add Site</button>
+        <button class="pill outline" id="toggleCourseBtn">My Course <span class="count-badge" id="courseCountBadge">0</span></button>
       </div>
-    </section>
+    </footer>
   </div>
 
   <!-- ============ 장소 추가 모달 ============ -->
   <div class="modal-backdrop" id="addPlaceModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <div class="modal-header">
-        <div class="modal-title">새 장소 추가하기</div>
+        <div class="modal-title">Add Site</div>
         <button class="mini-btn" id="closeAddModalBtn" type="button">✕</button>
       </div>
       <form class="modal-body" id="addPlaceForm" autocomplete="off">
@@ -1105,10 +959,7 @@
           <div class="name-search">
             <input class="input" id="newPlaceName" type="text" placeholder="예: Patricia Coffee Brewers" required />
             <button type="button" class="search-icon-btn" id="placeSearchBtn" title="지도에서 찾기">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/>
-                <path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-              </svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
             </button>
           </div>
           <div class="search-results" id="placeSearchResults"></div>
@@ -1116,8 +967,6 @@
             <span id="foundLocationText"></span>
             <button type="button" id="resetLocationBtn">다시 찾기</button>
           </div>
-
-          <!-- 검색으로 못 찾았을 때만 나타나는 직접 입력 -->
           <div class="manual-location" id="manualLocation">
             <div class="search-msg">못 찾았어요. 위치를 직접 알려주세요.</div>
             <div class="coord-row">
@@ -1131,10 +980,10 @@
         <div class="form-group">
           <label class="form-label" for="newPlaceCat">카테고리 *</label>
           <select class="input" id="newPlaceCat">
-            <option value="cafe">카페</option>
-            <option value="food">맛집</option>
-            <option value="library">도서관</option>
-            <option value="attraction">명소</option>
+            <option value="food">Eats · 맛집</option>
+            <option value="cafe">Cafes · 카페</option>
+            <option value="library">Study · 도서관</option>
+            <option value="attraction">Sights · 명소</option>
           </select>
         </div>
 
@@ -1155,7 +1004,7 @@
           </div>
         </div>
 
-        <button type="submit" class="btn submit-btn">지도에 등록하기</button>
+        <button type="submit" class="btn dark" style="padding:12px;font-size:14px;">지도에 등록하기</button>
       </form>
     </div>
   </div>
@@ -1168,13 +1017,11 @@
     // =========================================================================
     // [0] 설정
     // =========================================================================
-    // 구글 지도 장소 검색을 쓰려면 Google Cloud 에서 "Places API (New)" 키를 발급받아 여기에 넣으세요.
-    // (키 제한: HTTP 리퍼러를 이 사이트 주소로 제한 권장)
-    // 비워두면 무료 OpenStreetMap 검색으로 찾습니다.
+    // 구글 장소 검색을 쓰려면 Google Cloud 의 "Places API (New)" 키를 넣으세요. 비워두면 무료 OpenStreetMap 검색을 써요.
     const GOOGLE_MAPS_API_KEY = "";
 
     // =========================================================================
-    // [1] 테두리 없는 일러스트
+    // [1] 스티커 그림 (크레용 질감은 #crayon 필터가 입혀요)
     // =========================================================================
     const ART = {
       stateLibrary: `
@@ -1529,22 +1376,443 @@
           <circle cx="26" cy="52" r="5" fill="#9BBF5A"/>
           <circle cx="60" cy="86" r="5" fill="#E26D4F"/>
           <path d="M44 100l16-48 16 48z" fill="#C98A4B"/>
-        </svg>`
+        </svg>`,
+      ramen: `<svg viewBox="0 0 120 120">
+          <rect x="70" y="14" width="5" height="52" rx="2.5" transform="rotate(30 72 40)" fill="#6B4A35"/>
+          <ellipse cx="60" cy="58" rx="42" ry="9" fill="#F3DDB0"/>
+          <circle cx="44" cy="56" r="8" fill="#FBF3E2"/><circle cx="44" cy="56" r="4" fill="#F2B53C"/>
+          <path d="M60 52h18v8H60z" fill="#C98463"/>
+          <ellipse cx="80" cy="56" rx="5" ry="3" fill="#7FA06A"/>
+          <path d="M18 60h84a42 36 0 0 1-84 0z" fill="#2F3E4E"/>
+          <path d="M30 72h60" stroke="#C9504B" stroke-width="3" stroke-dasharray="6 6"/>
+          <rect x="46" y="94" width="28" height="6" rx="3" fill="#24313E"/></svg>`,
+      sushi: `<svg viewBox="0 0 120 120">
+          <rect x="10" y="78" width="100" height="10" rx="4" fill="#B98B5C"/>
+          <rect x="18" y="88" width="10" height="8" fill="#A07548"/><rect x="92" y="88" width="10" height="8" fill="#A07548"/>
+          <rect x="20" y="58" width="36" height="20" rx="9" fill="#FBF6EC"/>
+          <path d="M18 60c4-12 36-12 40 0-8 6-32 6-40 0z" fill="#F08C6A"/>
+          <path d="M26 56l4 6M36 54l4 7M46 55l4 6" stroke="#FBD3C2" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="64" y="56" width="36" height="22" rx="10" fill="#FBF6EC"/>
+          <path d="M62 60c4-12 38-12 40 0-8 6-32 6-40 0z" fill="#F7C9C0"/>
+          <rect x="78" y="54" width="8" height="24" fill="#2F3E4E"/></svg>`,
+      curry: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="74" rx="48" ry="26" fill="#EEE4D0"/>
+          <ellipse cx="60" cy="70" rx="38" ry="18" fill="#E39C3E"/>
+          <circle cx="48" cy="66" r="6" fill="#C9673A"/><circle cx="68" cy="72" r="6" fill="#C9673A"/><circle cx="74" cy="62" r="4.5" fill="#F2C96B"/>
+          <ellipse cx="56" cy="76" rx="5" ry="3" fill="#7FA06A"/>
+          <path d="M86 30c14 4 20 14 18 26-10-2-18-10-18-26z" fill="#F1E2C0"/>
+          <path d="M90 36l6 6M92 46l7 3" stroke="#D9BE88" stroke-width="2"/></svg>`,
+      souvlaki: `<svg viewBox="0 0 120 120">
+          <path d="M28 96L60 22l32 74z" fill="#F4E1B8"/>
+          <path d="M44 72c6-10 26-10 32 0" fill="#9BBF5A"/>
+          <path d="M42 66c8-12 28-12 36 0l-4 8H46z" fill="#B9764A"/>
+          <circle cx="52" cy="62" r="4" fill="#E26D4F"/><circle cx="66" cy="60" r="4" fill="#FBF6EC"/>
+          <path d="M28 96l32-36 32 36z" fill="#F0D4A0"/>
+          <rect x="40" y="84" width="40" height="12" fill="#FBF1E0"/>
+          <path d="M44 88h32" stroke="#7FA6C9" stroke-width="3"/></svg>`,
+      duck: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="88" rx="48" ry="12" fill="#EEE4D0"/>
+          <ellipse cx="58" cy="70" rx="34" ry="20" fill="#B9592F"/>
+          <circle cx="86" cy="50" r="12" fill="#B9592F"/>
+          <path d="M96 50l14 3-14 4z" fill="#E9A24B"/>
+          <circle cx="89" cy="47" r="1.8" fill="#2F2A28"/>
+          <path d="M40 62c8-6 24-6 32 0" stroke="#D98455" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M22 18v18M28 18v18" stroke="#C9504B" stroke-width="3"/><rect x="18" y="14" width="14" height="6" rx="2" fill="#C9504B"/></svg>`,
+      lobsterRoll: `<svg viewBox="0 0 120 120">
+          <path d="M14 70c0-10 8-16 18-16h56c10 0 18 6 18 16v6c0 10-8 16-18 16H32c-10 0-18-6-18-16z" fill="#E9B56A"/>
+          <path d="M22 60c6-12 70-12 76 0z" fill="#F3D9A0"/>
+          <circle cx="36" cy="56" r="9" fill="#EE7F5E"/><circle cx="54" cy="52" r="10" fill="#F28C6A"/><circle cx="72" cy="52" r="10" fill="#EE7F5E"/><circle cx="88" cy="56" r="8" fill="#F28C6A"/>
+          <circle cx="46" cy="48" r="2" fill="#7FA06A"/><circle cx="66" cy="46" r="2" fill="#7FA06A"/><circle cx="82" cy="49" r="2" fill="#7FA06A"/></svg>`,
+      steak: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="76" rx="50" ry="24" fill="#EEE4D0"/>
+          <path d="M30 70c0-14 18-20 34-18s28 8 26 20-20 16-36 14-24-4-24-16z" fill="#8A4A32"/>
+          <path d="M40 66l30-8M42 76l34-8" stroke="#6E3825" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="96" cy="68" r="5" fill="#E26D4F"/><circle cx="92" cy="80" r="4" fill="#9BBF5A"/>
+          <rect x="94" y="22" width="4" height="40" rx="2" transform="rotate(20 96 42)" fill="#B9A88F"/></svg>`,
+      cocktail: `<svg viewBox="0 0 120 120">
+          <path d="M28 26h64L60 62z" fill="#F2B1A6"/>
+          <path d="M28 26h64l-6 6H34z" fill="#F7D0C8"/>
+          <rect x="58" y="60" width="4" height="30" fill="#E2D6BE"/>
+          <ellipse cx="60" cy="92" rx="18" ry="5" fill="#E2D6BE"/>
+          <circle cx="78" cy="22" r="9" fill="#F2C94C"/><circle cx="78" cy="22" r="5" fill="#F7DE87"/>
+          <path d="M50 40l-14-24" stroke="#C9504B" stroke-width="2.5"/><circle cx="50" cy="40" r="4" fill="#C9504B"/></svg>`,
+      paella: `<svg viewBox="0 0 120 120">
+          <rect x="4" y="66" width="20" height="6" rx="3" fill="#3E3A36"/><rect x="96" y="66" width="20" height="6" rx="3" fill="#3E3A36"/>
+          <ellipse cx="60" cy="70" rx="44" ry="22" fill="#3E3A36"/>
+          <ellipse cx="60" cy="68" rx="38" ry="17" fill="#F2B53C"/>
+          <path d="M40 62c6-4 10 4 14 0M64 74c6-4 10 4 14 0" stroke="#E26D4F" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="72" cy="60" r="4" fill="#9BBF5A"/><circle cx="46" cy="74" r="4" fill="#9BBF5A"/>
+          <path d="M80 66l10-6 2 6z" fill="#F7E7A0"/></svg>`,
+      pancakes: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="94" rx="46" ry="8" fill="#EEE4D0"/>
+          <rect x="24" y="76" width="72" height="14" rx="7" fill="#E3A04E"/>
+          <rect x="26" y="64" width="68" height="14" rx="7" fill="#EBB062"/>
+          <rect x="24" y="52" width="72" height="14" rx="7" fill="#E3A04E"/>
+          <path d="M30 52c10-4 50-4 60 0-4 8-8 2-10 12-3-8-8-4-12 2-2-8-8-6-10 0-4-10-12-4-16-2-2-6-6-8-12-12z" fill="#F7D488"/>
+          <circle cx="50" cy="44" r="6" fill="#5A6FA8"/><circle cx="62" cy="42" r="6" fill="#6A7FB8"/><circle cx="72" cy="46" r="5" fill="#5A6FA8"/></svg>`,
+      bagel: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="74" rx="42" ry="26" fill="#D59A55"/>
+          <ellipse cx="60" cy="66" rx="42" ry="10" fill="#9BBF5A"/>
+          <ellipse cx="60" cy="62" rx="40" ry="9" fill="#F28C7A"/>
+          <path d="M18 58c0-16 20-26 42-26s42 10 42 26c-12 4-72 4-84 0z" fill="#E3A866"/>
+          <ellipse cx="60" cy="46" rx="10" ry="4" fill="#C98A4B"/>
+          <circle cx="40" cy="44" r="1.6" fill="#FBF3E2"/><circle cx="78" cy="42" r="1.6" fill="#FBF3E2"/><circle cx="58" cy="38" r="1.6" fill="#FBF3E2"/></svg>`,
+      avoToast: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="94" rx="46" ry="8" fill="#EEE4D0"/>
+          <path d="M26 90V50c0-16 12-24 34-24s34 8 34 24v40z" fill="#D9A15E"/>
+          <path d="M32 86V52c0-12 10-20 28-20s28 8 28 20v34z" fill="#F1D7A2"/>
+          <ellipse cx="60" cy="62" rx="24" ry="18" fill="#A8C46A"/>
+          <ellipse cx="54" cy="58" rx="8" ry="5" fill="#C4D98A"/>
+          <circle cx="66" cy="70" r="7" fill="#FBF6EC"/><circle cx="66" cy="70" r="3.5" fill="#F2B53C"/>
+          <circle cx="44" cy="70" r="1.5" fill="#C9504B"/><circle cx="72" cy="56" r="1.5" fill="#C9504B"/></svg>`,
+      skillet: `<svg viewBox="0 0 120 120">
+          <rect x="84" y="56" width="32" height="8" rx="4" fill="#3E3A36"/>
+          <circle cx="52" cy="62" r="40" fill="#3E3A36"/>
+          <circle cx="52" cy="62" r="33" fill="#D9573F"/>
+          <circle cx="40" cy="54" r="10" fill="#FBF6EC"/><circle cx="40" cy="54" r="5" fill="#F2B53C"/>
+          <circle cx="62" cy="72" r="10" fill="#FBF6EC"/><circle cx="62" cy="72" r="5" fill="#F2B53C"/>
+          <circle cx="62" cy="48" r="3" fill="#9BBF5A"/><circle cx="38" cy="74" r="3" fill="#9BBF5A"/></svg>`,
+      takeaway: `<svg viewBox="0 0 120 120">
+          <path d="M36 34h48l-7 66H43z" fill="#F4EEE2"/>
+          <path d="M40 58h40l-2 22H42z" fill="#C98A4B"/>
+          <rect x="32" y="24" width="56" height="12" rx="5" fill="#4A3B32"/>
+          <rect x="40" y="18" width="40" height="8" rx="4" fill="#5C4A3E"/></svg>`,
+      espresso: `<svg viewBox="0 0 120 120">
+          <ellipse cx="58" cy="90" rx="36" ry="9" fill="#E9DFC9"/>
+          <path d="M80 62h4a8 8 0 0 1 0 16h-4" stroke="#C9504B" stroke-width="5" fill="none"/>
+          <path d="M36 54h46v14c0 12-10 20-23 20s-23-8-23-20z" fill="#C9504B"/>
+          <ellipse cx="59" cy="54" rx="23" ry="5" fill="#5A3A28"/>
+          <ellipse cx="55" cy="53" rx="8" ry="2" fill="#C99A6A"/>
+          <path d="M50 42c-3-4 3-6 0-11M62 40c-3-4 3-6 0-11" stroke="#DCC7A6" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`,
+      beans: `<svg viewBox="0 0 120 120">
+          <path d="M32 30h56l6 66H26z" fill="#C9A77A"/>
+          <path d="M32 30l8-10h40l8 10z" fill="#B89366"/>
+          <rect x="40" y="50" width="40" height="28" rx="4" fill="#FBF3E2"/>
+          <ellipse cx="54" cy="64" rx="5" ry="7" transform="rotate(-20 54 64)" fill="#6B4A35"/>
+          <ellipse cx="66" cy="64" rx="5" ry="7" transform="rotate(20 66 64)" fill="#6B4A35"/>
+          <ellipse cx="20" cy="98" rx="5" ry="7" transform="rotate(-40 20 98)" fill="#6B4A35"/>
+          <ellipse cx="102" cy="100" rx="5" ry="7" transform="rotate(30 102 100)" fill="#7E5A42"/></svg>`,
+      pourOver: `<svg viewBox="0 0 120 120">
+          <path d="M32 26h56L66 58H54z" fill="#F4EEE2"/>
+          <rect x="28" y="22" width="64" height="7" rx="3" fill="#E2D6BE"/>
+          <path d="M38 64h44v26c0 6-4 10-10 10H48c-6 0-10-4-10-10z" fill="#C9DDE3"/>
+          <path d="M38 80h44v10c0 6-4 10-10 10H48c-6 0-10-4-10-10z" fill="#8A5A3B"/>
+          <rect x="56" y="58" width="8" height="8" fill="#E2D6BE"/></svg>`,
+      hotChoc: `<svg viewBox="0 0 120 120">
+          <path d="M86 52h6a12 12 0 0 1 0 24h-6" stroke="#5E8F8A" stroke-width="7" fill="none"/>
+          <path d="M28 40h60v40c0 12-10 20-22 20H50c-12 0-22-8-22-20z" fill="#6FA39C"/>
+          <ellipse cx="58" cy="40" rx="30" ry="7" fill="#5C3524"/>
+          <circle cx="48" cy="36" r="7" fill="#FBF6EC"/><circle cx="62" cy="34" r="8" fill="#FFFDF6"/><circle cx="72" cy="38" r="6" fill="#F7E7E1"/>
+          <rect x="34" y="60" width="48" height="4" fill="#8FC0B8"/></svg>`,
+      matcha: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="96" rx="40" ry="7" fill="#E9DFC9"/>
+          <path d="M22 50h76c0 26-16 44-38 44S22 76 22 50z" fill="#E7DCC6"/>
+          <ellipse cx="60" cy="50" rx="38" ry="9" fill="#8DB45A"/>
+          <path d="M44 48c6-4 12 4 18 0s12 4 18 0" stroke="#B6D38A" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M30 66c10 6 50 6 60 0" stroke="#D7C8A9" stroke-width="3" fill="none"/></svg>`,
+      cannoli: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="92" rx="44" ry="8" fill="#EEE4D0"/>
+          <rect x="26" y="52" width="68" height="28" rx="14" transform="rotate(-12 60 66)" fill="#D9A15E"/>
+          <ellipse cx="28" cy="72" rx="9" ry="14" transform="rotate(-12 28 72)" fill="#FBF3E2"/>
+          <ellipse cx="92" cy="58" rx="9" ry="14" transform="rotate(-12 92 58)" fill="#FBF3E2"/>
+          <circle cx="24" cy="70" r="2" fill="#7FA06A"/><circle cx="94" cy="56" r="2" fill="#7FA06A"/>
+          <path d="M44 60l4 14M60 56l4 14M76 52l4 14" stroke="#C48A48" stroke-width="2.4"/></svg>`,
+      fedSquare: `<svg viewBox="0 0 120 120">
+          <path d="M10 98V54l30-14 14 20v38z" fill="#D7B98A"/>
+          <path d="M54 98V48l22-24 34 30v44z" fill="#C9A27A"/>
+          <path d="M18 60l14-6v12l-14 6zM62 54l10-10v14l-10 8zM82 46l14 12v12L82 60z" fill="#8A6A4A"/>
+          <path d="M28 80l20-8v12l-20 6zM70 78l24-4v12l-24 4z" fill="#EBD8B6"/>
+          <rect x="6" y="96" width="108" height="5" rx="2" fill="#E2D6BE"/></svg>`,
+      sprayCan: `<svg viewBox="0 0 120 120">
+          <rect x="10" y="20" width="62" height="78" rx="4" fill="#E9DFC9"/>
+          <circle cx="30" cy="42" r="11" fill="#E26D4F"/><circle cx="52" cy="58" r="12" fill="#7FA6C9"/>
+          <rect x="27" y="50" width="4" height="18" rx="2" fill="#E26D4F"/>
+          <path d="M18 84c8-8 16 4 24-2s14 4 20-4" stroke="#F2C94C" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="78" y="44" width="28" height="56" rx="8" fill="#9BBF5A"/>
+          <rect x="84" y="34" width="16" height="12" rx="3" fill="#6E8F5A"/>
+          <rect x="88" y="26" width="8" height="8" rx="2" fill="#4A3B32"/>
+          <rect x="78" y="62" width="28" height="12" fill="#B4CF6E"/></svg>`,
+      cafeTable: `<svg viewBox="0 0 120 120">
+          <path d="M60 18L104 42H16z" fill="#C9504B"/>
+          <path d="M16 42h88l-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6-6-6-6 6z" fill="#FBF1E0"/>
+          <rect x="58" y="42" width="4" height="54" fill="#6B4A35"/>
+          <ellipse cx="60" cy="74" rx="24" ry="5" fill="#8A6A4A"/>
+          <rect x="58" y="74" width="4" height="24" fill="#8A6A4A"/>
+          <path d="M22 98V72h14v26M30 72V58" stroke="#6B4A35" stroke-width="3" fill="none"/>
+          <path d="M98 98V72H84v26M90 72V58" stroke="#6B4A35" stroke-width="3" fill="none"/>
+          <circle cx="54" cy="66" r="4" fill="#FBF6EC"/></svg>`,
+      shoppingBag: `<svg viewBox="0 0 120 120">
+          <path d="M42 40c0-14 8-20 18-20s18 6 18 20" stroke="#8A5A3B" stroke-width="4" fill="none"/>
+          <path d="M26 38h68l6 60H20z" fill="#E9B44C"/>
+          <rect x="26" y="38" width="68" height="10" fill="#D99F3E"/>
+          <path d="M70 52c6-6 16-6 18 2-4 4-14 4-18-2z" fill="#C9504B"/>
+          <path d="M62 104l8-30h36l4 30z" fill="#E7A3A0"/>
+          <path d="M76 74c0-8 4-12 10-12s10 4 10 12" stroke="#B5524F" stroke-width="3" fill="none"/></svg>`,
+      shrine: `<svg viewBox="0 0 120 120">
+          <path d="M44 26h32l10 18H34z" fill="#B9A47E"/>
+          <rect x="56" y="14" width="8" height="12" fill="#9C8466"/>
+          <rect x="30" y="44" width="60" height="8" fill="#D9C39A"/>
+          <rect x="34" y="52" width="6" height="34" fill="#EBDDC2"/><rect x="48" y="52" width="6" height="34" fill="#EBDDC2"/><rect x="66" y="52" width="6" height="34" fill="#EBDDC2"/><rect x="80" y="52" width="6" height="34" fill="#EBDDC2"/>
+          <path d="M20 86h80v6H20zM12 92h96v6H12z" fill="#D9C39A"/>
+          <rect x="6" y="98" width="108" height="4" fill="#CFDCAE"/></svg>`,
+      dinosaur: `<svg viewBox="0 0 120 120">
+          <path d="M26 72c0-18 16-28 36-28 16 0 22-10 26-22 8 0 14 4 14 10s-6 8-12 8c-2 14-6 26-14 34l6 22h-10l-6-16H44l-4 16H30l2-18c-6-2-10-4-14 2-4-4 0-10 8-8z" fill="#9DBCA8"/>
+          <circle cx="94" cy="28" r="2" fill="#3E3A36"/>
+          <path d="M40 50l4-8 4 8M52 46l4-9 4 9M64 46l4-8 3 8" fill="#7FA090"/>
+          <ellipse cx="60" cy="102" rx="44" ry="4" fill="#E2D6BE"/></svg>`,
+      exhibition: `<svg viewBox="0 0 120 120">
+          <rect x="56" y="10" width="8" height="10" rx="2" fill="#C98463"/>
+          <path d="M40 42a20 24 0 0 1 40 0z" fill="#C98463"/>
+          <rect x="42" y="40" width="36" height="8" fill="#E6D0A8"/>
+          <rect x="12" y="52" width="96" height="36" fill="#EBD8B6"/>
+          <path d="M8 54L60 44l52 10z" fill="#D9BE90"/>
+          <path d="M48 88V72a12 12 0 0 1 24 0v16z" fill="#A56B4A"/>
+          <rect x="20" y="62" width="8" height="14" rx="4" fill="#D9BE90"/><rect x="92" y="62" width="8" height="14" rx="4" fill="#D9BE90"/>
+          <ellipse cx="60" cy="102" rx="24" ry="5" fill="#A9C4CF"/>
+          <path d="M60 100V90M54 94c2-4 10-4 12 0" stroke="#A9C4CF" stroke-width="3" fill="none"/></svg>`,
+      cottage: `<svg viewBox="0 0 120 120">
+          <rect x="76" y="26" width="10" height="22" fill="#B9643F"/>
+          <path d="M18 56L60 26l42 30z" fill="#8A6A4A"/>
+          <rect x="26" y="56" width="68" height="40" fill="#E3B98C"/>
+          <rect x="54" y="72" width="14" height="24" fill="#6B4A35"/>
+          <rect x="34" y="66" width="12" height="12" fill="#FBF1E0"/><rect x="76" y="66" width="12" height="12" fill="#FBF1E0"/>
+          <circle cx="16" cy="88" r="10" fill="#A9C28A"/><circle cx="104" cy="88" r="10" fill="#A9C28A"/>
+          <ellipse cx="60" cy="100" rx="52" ry="5" fill="#CFDCAE"/></svg>`,
+      parliament: `<svg viewBox="0 0 120 120">
+          <path d="M20 40L60 22l40 18z" fill="#D9C39A"/>
+          <rect x="20" y="40" width="80" height="6" fill="#E6D3AE"/>
+          <rect x="24" y="46" width="7" height="30" fill="#F3E7CF"/><rect x="37" y="46" width="7" height="30" fill="#F3E7CF"/><rect x="50" y="46" width="7" height="30" fill="#F3E7CF"/><rect x="63" y="46" width="7" height="30" fill="#F3E7CF"/><rect x="76" y="46" width="7" height="30" fill="#F3E7CF"/><rect x="89" y="46" width="7" height="30" fill="#F3E7CF"/>
+          <path d="M16 76h88v5H16zM12 81h96v5H12zM8 86h104v5H8zM4 91h112v5H4z" fill="#E2D2B0"/></svg>`,
+      chinaGate: `<svg viewBox="0 0 120 120">
+          <path d="M8 34q52-14 104 0l-6 8H14z" fill="#3F6B5C"/>
+          <rect x="18" y="42" width="84" height="10" fill="#C9504B"/>
+          <rect x="44" y="44" width="32" height="6" fill="#F2C94C"/>
+          <rect x="24" y="52" width="10" height="46" fill="#C9504B"/><rect x="86" y="52" width="10" height="46" fill="#C9504B"/>
+          <rect x="16" y="94" width="26" height="6" fill="#8A6A4A"/><rect x="78" y="94" width="26" height="6" fill="#8A6A4A"/>
+          <ellipse cx="60" cy="72" rx="10" ry="12" fill="#E26D4F"/>
+          <rect x="56" y="58" width="8" height="4" fill="#F2C94C"/><rect x="56" y="82" width="8" height="4" fill="#F2C94C"/></svg>`,
+      penguin: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="66" rx="26" ry="34" fill="#3E4A5A"/>
+          <ellipse cx="60" cy="72" rx="17" ry="26" fill="#FBF6EC"/>
+          <circle cx="60" cy="38" r="17" fill="#3E4A5A"/>
+          <ellipse cx="60" cy="42" rx="10" ry="9" fill="#FBF6EC"/>
+          <circle cx="56" cy="38" r="2" fill="#2F2A28"/><circle cx="64" cy="38" r="2" fill="#2F2A28"/>
+          <path d="M56 44h8l-4 5z" fill="#E9A24B"/>
+          <ellipse cx="50" cy="100" rx="8" ry="3" fill="#E9A24B"/><ellipse cx="70" cy="100" rx="8" ry="3" fill="#E9A24B"/>
+          <path d="M34 60c-8 8-10 18-6 22M86 60c8 8 10 18 6 22" stroke="#3E4A5A" stroke-width="7" stroke-linecap="round" fill="none"/></svg>`,
+      fish: `<svg viewBox="0 0 120 120">
+          <rect x="10" y="20" width="100" height="80" rx="8" fill="#BFD6DE"/>
+          <path d="M30 56c8-12 30-12 40 0-10 12-32 12-40 0z" fill="#E9A24B"/>
+          <path d="M70 56l12-9v18z" fill="#E9A24B"/>
+          <circle cx="40" cy="54" r="2" fill="#2F2A28"/>
+          <path d="M60 80c6-8 18-8 24 0-6 8-18 8-24 0z" fill="#7FA6C9"/>
+          <path d="M84 80l8-6v12z" fill="#7FA6C9"/>
+          <path d="M20 96c4-14 0-24 6-34M98 96c-2-10 4-18 0-26" stroke="#8DB45A" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <circle cx="78" cy="38" r="3" fill="#FBF6EC"/><circle cx="84" cy="30" r="2" fill="#FBF6EC"/></svg>`,
+      gaol: `<svg viewBox="0 0 120 120">
+          <rect x="14" y="26" width="92" height="72" fill="#A8A096"/>
+          <path d="M14 40h92M14 56h92M14 72h92M14 88h92" stroke="#958C82" stroke-width="2"/>
+          <path d="M38 98V58a22 22 0 0 1 44 0v40z" fill="#4A4440"/>
+          <path d="M48 98V48M60 98V36M72 98V48" stroke="#8C8378" stroke-width="4"/>
+          <circle cx="98" cy="20" r="9" fill="none" stroke="#E9B44C" stroke-width="4"/>
+          <path d="M98 29v18h6M98 40h5" stroke="#E9B44C" stroke-width="4" fill="none"/></svg>`,
+      guitar: `<svg viewBox="0 0 120 120">
+          <rect x="62" y="14" width="8" height="54" rx="2" transform="rotate(30 66 41)" fill="#6B4A35"/>
+          <rect x="80" y="8" width="12" height="14" rx="3" transform="rotate(30 86 15)" fill="#4A3B32"/>
+          <circle cx="44" cy="74" r="22" fill="#C9504B"/>
+          <circle cx="58" cy="56" r="15" fill="#C9504B"/>
+          <circle cx="48" cy="68" r="6" fill="#4A3B32"/>
+          <rect x="30" y="80" width="18" height="5" rx="2" transform="rotate(30 39 82)" fill="#F2C94C"/>
+          <path d="M96 52l-12 18h10l-8 18" stroke="#F2C94C" stroke-width="5" stroke-linejoin="round" fill="none"/></svg>`,
+      clockTower: `<svg viewBox="0 0 120 120">
+          <rect x="44" y="22" width="32" height="76" fill="#E2C99B"/>
+          <path d="M40 24L60 6l20 18z" fill="#8A6A4A"/>
+          <circle cx="60" cy="40" r="11" fill="#FBF6EC"/>
+          <path d="M60 33v7l5 3" stroke="#4A3B32" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          <rect x="14" y="62" width="30" height="36" fill="#EBD8B6"/><rect x="76" y="62" width="30" height="36" fill="#EBD8B6"/>
+          <rect x="20" y="70" width="8" height="12" rx="4" fill="#C9B38C"/><rect x="92" y="70" width="8" height="12" rx="4" fill="#C9B38C"/>
+          <path d="M52 98V80a8 8 0 0 1 16 0v18z" fill="#8A6A4A"/></svg>`,
+      lunaFace: `<svg viewBox="0 0 120 120">
+          <rect x="10" y="20" width="22" height="78" fill="#E9B44C"/><rect x="88" y="20" width="22" height="78" fill="#E9B44C"/>
+          <circle cx="60" cy="54" r="34" fill="#F3E4C0"/>
+          <ellipse cx="46" cy="44" rx="6" ry="8" fill="#FBF6EC"/><ellipse cx="74" cy="44" rx="6" ry="8" fill="#FBF6EC"/>
+          <circle cx="46" cy="46" r="3.5" fill="#3E4A5A"/><circle cx="74" cy="46" r="3.5" fill="#3E4A5A"/>
+          <path d="M36 62c8 14 40 14 48 0z" fill="#C9504B"/>
+          <path d="M44 63h32v5H44z" fill="#FBF6EC"/>
+          <path d="M40 98V82a20 20 0 0 1 40 0v16z" fill="#4A3B32"/></svg>`,
+      bathingBoxes: `<svg viewBox="0 0 120 120">
+          <path d="M6 100q54-16 108 0z" fill="#F0DDB2"/>
+          <path d="M10 50l12-12 12 12z" fill="#C9504B"/><rect x="12" y="50" width="20" height="38" fill="#FBF1E0"/><rect x="12" y="50" width="5" height="38" fill="#E26D4F"/><rect x="22" y="50" width="5" height="38" fill="#E26D4F"/>
+          <path d="M40 44l12-12 12 12z" fill="#5A7FA8"/><rect x="42" y="44" width="20" height="42" fill="#7FA6C9"/><rect x="48" y="60" width="8" height="26" fill="#FBF1E0"/>
+          <path d="M70 50l12-12 12 12z" fill="#7FA06A"/><rect x="72" y="50" width="20" height="38" fill="#F2C94C"/><rect x="72" y="62" width="20" height="5" fill="#E9A24B"/>
+          <path d="M96 56l10-10 10 10z" fill="#E26D4F"/><rect x="98" y="56" width="16" height="32" fill="#F4C2C2"/></svg>`,
+      swan: `<svg viewBox="0 0 120 120">
+          <rect x="6" y="76" width="108" height="24" rx="10" fill="#A9C4CF"/>
+          <path d="M18 88q8-4 16 0t16 0 16 0 16 0 16 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M30 74c0-12 14-18 30-16 10 2 18 0 22-6-6-2-8-10-4-24 4-12 18-10 18 0 0 6-6 8-8 14 10 12 4 32-24 34-18 1-34 6-34-2z" fill="#3E3A3A"/>
+          <path d="M96 30l12 4-12 3z" fill="#C9504B"/>
+          <circle cx="92" cy="30" r="1.8" fill="#FBF6EC"/></svg>`,
+      gradCap: `<svg viewBox="0 0 120 120">
+          <path d="M60 24L110 46 60 68 10 46z" fill="#3E4A5A"/>
+          <path d="M30 56v20c0 10 14 16 30 16s30-6 30-16V56L60 68z" fill="#4E5B6C"/>
+          <path d="M96 52v26" stroke="#E9B44C" stroke-width="3"/>
+          <path d="M92 78h8l-2 12h-4z" fill="#E9B44C"/>
+          <circle cx="60" cy="46" r="3" fill="#E9B44C"/></svg>`,
+      veggieBasket: `<svg viewBox="0 0 120 120">
+          <circle cx="40" cy="50" r="13" fill="#E8673F"/>
+          <path d="M40 38l-3-8 6 4z" fill="#2D4A63"/>
+          <path d="M60 58c-4-20 2-34 10-40 4 10 2 26-4 40z" fill="#E9A24B"/>
+          <path d="M68 20c4-6 10-8 14-6-4 4-8 6-14 6z" fill="#7FA06A"/>
+          <circle cx="84" cy="50" r="12" fill="#9BBF5A"/><circle cx="80" cy="46" r="4" fill="#B4CF6E"/>
+          <path d="M18 56h84l-10 42H28z" fill="#C9A06A"/>
+          <path d="M24 70h72M27 84h66" stroke="#B48B56" stroke-width="3"/>
+          <path d="M30 56c0-30 60-30 60 0" stroke="#B48B56" stroke-width="4" fill="none"/></svg>`,
+      elephant: `<svg viewBox="0 0 120 120">
+          <ellipse cx="62" cy="62" rx="34" ry="24" fill="#A9A6B2"/>
+          <circle cx="32" cy="52" r="18" fill="#A9A6B2"/>
+          <ellipse cx="42" cy="50" rx="11" ry="14" fill="#BAB7C2"/>
+          <path d="M20 56c-6 6-8 18-2 26 3 4 8 2 6-2-4-6-2-14 4-18z" fill="#A9A6B2"/>
+          <circle cx="28" cy="48" r="2" fill="#3E3A36"/>
+          <rect x="40" y="76" width="12" height="22" rx="4" fill="#A9A6B2"/><rect x="74" y="76" width="12" height="22" rx="4" fill="#A9A6B2"/>
+          <path d="M96 56c6 2 8 8 6 12" stroke="#A9A6B2" stroke-width="3" fill="none"/>
+          <ellipse cx="60" cy="100" rx="40" ry="4" fill="#CFDCAE"/></svg>`,
+      suitcase: `<svg viewBox="0 0 120 120">
+          <rect x="46" y="22" width="28" height="12" rx="5" fill="none" stroke="#6B4A35" stroke-width="5"/>
+          <rect x="16" y="32" width="88" height="62" rx="8" fill="#B9643F"/>
+          <rect x="16" y="54" width="88" height="6" fill="#9C5034"/>
+          <rect x="30" y="32" width="6" height="62" fill="#E9B44C"/><rect x="84" y="32" width="6" height="62" fill="#E9B44C"/>
+          <circle cx="60" cy="74" r="9" fill="#FBF1E0"/><path d="M56 74h8" stroke="#7FA6C9" stroke-width="3"/>
+          <rect x="44" y="40" width="24" height="10" rx="2" fill="#F2C94C" transform="rotate(-8 56 45)"/></svg>`,
+      shotTower: `<svg viewBox="0 0 120 120">
+          <path d="M18 98L60 20l42 78z" fill="#BFD6DE"/>
+          <path d="M60 20L40 58M60 20l20 38M30 78h60M24 90h72" stroke="#DCE9EE" stroke-width="3"/>
+          <rect x="52" y="44" width="16" height="54" fill="#B9643F"/>
+          <path d="M50 44h20l-4-8h-12z" fill="#8A4A32"/>
+          <rect x="56" y="54" width="8" height="6" fill="#E9C9A6"/><rect x="56" y="70" width="8" height="6" fill="#E9C9A6"/></svg>`,
+      convent: `<svg viewBox="0 0 120 120">
+          <rect x="52" y="14" width="16" height="30" fill="#D9A98A"/>
+          <path d="M50 16l10-10 10 10z" fill="#8A6A4A"/>
+          <rect x="12" y="44" width="96" height="54" fill="#E3B98C"/>
+          <path d="M8 46l52-14 52 14z" fill="#9C6B4A"/>
+          <path d="M20 98V72a8 8 0 0 1 16 0v26M44 98V72a8 8 0 0 1 16 0v26M68 98V72a8 8 0 0 1 16 0v26M92 98V72a8 8 0 0 1 12-6v32" fill="#B98060"/>
+          <circle cx="60" cy="56" r="5" fill="#FBF1E0"/></svg>`,
+      lantern: `<svg viewBox="0 0 120 120">
+          <rect x="8" y="24" width="104" height="74" fill="#C9775A"/>
+          <path d="M8 40h104M8 56h104M8 72h104M8 88h104M30 24v16M60 40v16M30 56v16M60 72v16M90 24v16M90 56v16" stroke="#B5644A" stroke-width="2"/>
+          <path d="M20 20h80" stroke="#4A3B32" stroke-width="2"/>
+          <circle cx="34" cy="30" r="7" fill="#F2C94C"/><circle cx="60" cy="34" r="7" fill="#F2C94C"/><circle cx="86" cy="30" r="7" fill="#F2C94C"/>
+          <rect x="26" y="74" width="68" height="6" rx="3" fill="#6B4A35"/>
+          <rect x="30" y="80" width="4" height="18" fill="#6B4A35"/><rect x="86" y="80" width="4" height="18" fill="#6B4A35"/>
+          <circle cx="48" cy="70" r="4" fill="#FBF6EC"/><circle cx="72" cy="70" r="4" fill="#FBF6EC"/></svg>`,
+      kite: `<svg viewBox="0 0 120 120">
+          <path d="M6 100q30-30 60-18t48 4v14z" fill="#B7CC98"/>
+          <path d="M72 14l22 18-14 30-22-26z" fill="#E26D4F"/>
+          <path d="M72 14l8 48M58 36l36-4" stroke="#F4A58E" stroke-width="2.4"/>
+          <path d="M80 62c-6 10 4 14-2 22s-14 6-18 14" stroke="#8A6A4A" stroke-width="2" fill="none"/>
+          <path d="M80 70l-6 2 4 4zM76 82l-6-1 3 5z" fill="#F2C94C"/></svg>`,
+      openBook: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="96" rx="46" ry="6" fill="#E9DFC9"/>
+          <path d="M12 34c18-6 34-4 48 6v52c-14-10-30-12-48-6z" fill="#FBF6EC"/>
+          <path d="M108 34c-18-6-34-4-48 6v52c14-10 30-12 48-6z" fill="#F3EAD6"/>
+          <path d="M10 88c18-6 34-4 50 6 16-10 32-12 50-6v6c-18-6-34-4-50 6-16-10-32-12-50-6z" fill="#6F9A73"/>
+          <path d="M22 48c10-2 20-1 28 3M22 60c10-2 20-1 28 3M70 51c8-4 18-5 28-3M70 63c8-4 18-5 28-3" stroke="#D7C8A9" stroke-width="3" stroke-linecap="round"/></svg>`,
+      bookBoat: `<svg viewBox="0 0 120 120">
+          <rect x="6" y="80" width="108" height="20" rx="8" fill="#A9C4CF"/>
+          <path d="M18 90q8-4 16 0t16 0 16 0 16 0 16 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <rect x="22" y="34" width="76" height="46" fill="#C7A57A"/>
+          <path d="M22 44h76M22 56h76M22 68h76" stroke="#B48F62" stroke-width="2"/>
+          <rect x="32" y="42" width="56" height="30" fill="#FBF1E0"/>
+          <rect x="36" y="48" width="6" height="20" fill="#7FA06A"/><rect x="44" y="50" width="6" height="18" fill="#E26D4F"/><rect x="52" y="46" width="6" height="22" fill="#E9B44C"/><rect x="60" y="50" width="6" height="18" fill="#7FA6C9"/><rect x="68" y="48" width="6" height="20" fill="#C9504B"/></svg>`,
+      artsSpire: `<svg viewBox="0 0 120 120">
+          <path d="M60 6l3 30h-6z" fill="#B9A88F"/>
+          <path d="M60 30L84 82H36z" fill="none" stroke="#9C8F7C" stroke-width="3"/>
+          <path d="M60 30L72 82M60 30L48 82M42 66h36M46 52h28" stroke="#9C8F7C" stroke-width="2"/>
+          <rect x="22" y="80" width="76" height="18" rx="3" fill="#E6D3AE"/>
+          <rect x="30" y="86" width="60" height="6" rx="3" fill="#C9504B"/></svg>`,
+      fireBridge: `<svg viewBox="0 0 120 120">
+          <rect x="6" y="80" width="108" height="20" rx="8" fill="#A9C4CF"/>
+          <rect x="20" y="52" width="10" height="30" fill="#7F96A8"/><rect x="55" y="52" width="10" height="30" fill="#7F96A8"/><rect x="90" y="52" width="10" height="30" fill="#7F96A8"/>
+          <path d="M25 50c-8-8-2-18 0-26 4 8 10 14 0 26zM60 50c-8-10 0-20 0-30 4 10 10 18 0 30zM95 50c-8-8-2-18 0-26 4 8 10 14 0 26z" fill="#F08A3C"/>
+          <path d="M25 48c-3-4 0-8 0-12 2 4 3 8 0 12zM60 48c-3-5 0-10 0-14 2 5 3 9 0 14zM95 48c-3-4 0-8 0-12 2 4 3 8 0 12z" fill="#F7D04C"/></svg>`,
+      vespa: `<svg viewBox="0 0 120 120">
+          <circle cx="30" cy="86" r="12" fill="#4A3B32"/><circle cx="90" cy="86" r="12" fill="#4A3B32"/>
+          <circle cx="30" cy="86" r="5" fill="#D8CDB6"/><circle cx="90" cy="86" r="5" fill="#D8CDB6"/>
+          <path d="M70 84H38c0-14 8-22 20-22h14c10 0 18 8 20 22z" fill="#9DCBC0"/>
+          <path d="M28 84c0-12 4-24 12-30l6 4c-6 6-8 16-8 26z" fill="#9DCBC0"/>
+          <rect x="54" y="52" width="24" height="7" rx="3" fill="#6B4A35"/>
+          <path d="M40 54l-6-22h10" stroke="#4A3B32" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <circle cx="36" cy="40" r="4" fill="#F2C94C"/></svg>`,
+      xlb: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="74" rx="48" ry="22" fill="#D9B57A"/>
+          <ellipse cx="60" cy="66" rx="44" ry="16" fill="#C49A5E"/>
+          <path d="M28 70a14 14 0 0 1 28 0zM64 70a14 14 0 0 1 28 0zM46 60a14 14 0 0 1 28 0z" fill="#FBF3E2"/>
+          <circle cx="42" cy="56" r="2" fill="#EADBC0"/><circle cx="78" cy="56" r="2" fill="#EADBC0"/><circle cx="60" cy="46" r="2" fill="#EADBC0"/>
+          <rect x="12" y="84" width="96" height="6" rx="3" fill="#B48B56"/></svg>`,
+      scallop: `<svg viewBox="0 0 120 120">
+          <path d="M60 96L18 50c4-20 22-32 42-32s38 12 42 32z" fill="#F4C2A6"/>
+          <path d="M60 96L34 30M60 96V22M60 96L86 30M60 96L22 44M60 96l38-52" stroke="#E8A486" stroke-width="3"/>
+          <rect x="50" y="90" width="20" height="10" rx="3" fill="#E8A486"/>
+          <circle cx="94" cy="88" r="9" fill="#F2C94C"/><path d="M94 82v12" stroke="#E9B44C" stroke-width="2"/></svg>`
     };
 
     const CATEGORIES = {
-      food: { label: "맛집", color: "#E26D4F", bg: "#FBE3DA", art: "tomato" },
-      cafe: { label: "카페", color: "#C98A4B", bg: "#F6E6D0", art: "coffee" },
-      library: { label: "도서관", color: "#6F9A73", bg: "#E4EEDD", art: "books" },
-      attraction: { label: "명소", color: "#B5524F", bg: "#F5E2DC", art: "tram" }
+      food: { label: "Eats", ko: "맛집", color: "#C9573C", art: "tomato" },
+      cafe: { label: "Cafes", ko: "카페", color: "#B07A3C", art: "coffee" },
+      library: { label: "Study", ko: "도서관", color: "#5E8A62", art: "books" },
+      attraction: { label: "Sights", ko: "명소", color: "#8E3B2A", art: "tram" }
     };
 
-    // 같은 그림이 반복되지 않게 장소마다 색을 살짝 바꿔요
+    // 장소마다 그 장소에 맞는 그림
+    const PLACE_ART = {
+      1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "curry", 6: "pasta",
+      7: "fedSquare", 8: "sprayCan", 9: "cafeTable", 10: "arcade", 11: "arcade", 12: "shoppingBag",
+      13: "church", 14: "church", 15: "museum", 16: "tree", 17: "shrine", 18: "dinosaur",
+      19: "exhibition", 20: "cottage", 21: "parliament", 22: "chinaGate", 23: "stadium", 24: "tower",
+      25: "fireBridge", 26: "artsSpire", 27: "kite", 28: "fish", 29: "gaol", 30: "guitar",
+      31: "graffiti", 32: "clockTower", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
+      37: "graffiti", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
+      43: "bridge", 44: "tree", 45: "elephant", 46: "suitcase", 47: "shotTower", 48: "convent", 49: "lantern",
+      50: "books", 51: "bookBoat", 52: "openBook", 53: "books",
+      54: "takeaway", 55: "beans", 56: "coffee", 57: "espresso", 58: "skillet", 59: "beans",
+      60: "pancakes", 61: "pourOver", 62: "avoToast", 63: "avoToast", 64: "pancakes", 65: "coffee",
+      66: "espresso", 67: "cake", 68: "takeaway", 69: "beans", 70: "bagel", 71: "coffee",
+      72: "espresso", 73: "coffee", 74: "hotChoc", 75: "donut", 76: "avoToast", 77: "gelato",
+      78: "gelato", 79: "cannoli", 80: "pourOver", 81: "takeaway", 82: "skillet", 83: "donut",
+      84: "duck", 85: "paella", 86: "lobsterRoll", 87: "pasta", 88: "ramen", 89: "ramen",
+      90: "dumpling", 91: "xlb", 92: "cocktail", 93: "wine", 94: "cloche", 95: "wine",
+      96: "curry", 97: "noodleBowl", 98: "dumpling", 99: "taco", 100: "souvlaki", 101: "sushi",
+      102: "noodleBowl", 103: "burger", 104: "pasta", 105: "pizza", 106: "pizza", 107: "cloche",
+      108: "cloche", 109: "sushi", 110: "steak", 111: "souvlaki", 112: "dumpling", 113: "cocktail"
+    };
+
+    // 같은 그림이 나란히 있어도 달라 보이게 색을 바꿔요
     const VARIANT_COLORS = {
-      coffee: { from: "#C98A4B", to: ["#C98A4B", "#7FA6C9", "#E26D4F", "#86A894", "#E9B44C", "#C9504B", "#B39B66"] },
-      museum: { from: "#D9C39A", to: ["#D9C39A", "#9DBCA8", "#E2A3A0", "#A9BFD3", "#E9C47A"] },
-      cake: { from: "#F4B6B6", to: ["#F4B6B6", "#B7D3A0", "#F2C94C", "#C9B2DE"] },
-      lune: { from: "#F2B85E", to: ["#F2B85E", "#EBA956", "#F5C57A"] }
+      coffee: { from: "#C98A4B", to: ["#C98A4B", "#7FA6C9", "#E26D4F", "#86A894", "#3E3A36", "#C9504B"] },
+      takeaway: { from: "#4A3B32", to: ["#4A3B32", "#5E8F8A", "#C9504B", "#B07A3C"] },
+      espresso: { from: "#C9504B", to: ["#C9504B", "#7FA6C9", "#86A894", "#E9B44C"] },
+      beans: { from: "#C9A77A", to: ["#C9A77A", "#9DBCA8", "#E2A3A0", "#A9BFD3"] },
+      museum: { from: "#D9C39A", to: ["#D9C39A", "#9DBCA8", "#E2A3A0", "#A9BFD3"] },
+      arcade: { from: "#B8CEBE", to: ["#B8CEBE", "#E7C49A", "#C9D6E3"] },
+      church: { from: "#D9C39A", to: ["#D9C39A", "#A9BFD3"] },
+      cake: { from: "#F4B6B6", to: ["#F4B6B6", "#B7D3A0", "#F2C94C"] },
+      gelato: { from: "#F4C2C2", to: ["#F4C2C2", "#C9B2DE"] },
+      pizza: { from: "#C9504B", to: ["#C9504B", "#9BBF5A"] },
+      books: { from: "#C9504B", to: ["#C9504B", "#7FA6C9"] },
+      avoToast: { from: "#F1D7A2", to: ["#F1D7A2", "#EBCB92", "#F5DFB4"] },
+      tree: { from: "#7FA06A", to: ["#7FA06A", "#93B27C"] },
+      graffiti: { from: "#E26D4F", to: ["#E26D4F", "#C9B2DE", "#7FA06A"] },
+      pasta: { from: "#F0BF5C", to: ["#F0BF5C", "#E8A84A", "#F5CF7A"] },
+      ramen: { from: "#2F3E4E", to: ["#2F3E4E", "#C9504B"] },
+      sushi: { from: "#F08C6A", to: ["#F08C6A", "#F2C94C"] },
+      dumpling: { from: "#D9B57A", to: ["#D9B57A", "#C9A06A", "#E2C08A"] },
+      cloche: { from: "#C9B07A", to: ["#C9B07A", "#B9C3C6", "#D7B58A"] },
+      wine: { from: "#9E3B4A", to: ["#9E3B4A", "#E9C46A"] },
+      cocktail: { from: "#F2B1A6", to: ["#F2B1A6", "#A9D3C9"] },
+      souvlaki: { from: "#7FA6C9", to: ["#7FA6C9", "#C9504B"] },
+      pancakes: { from: "#5A6FA8", to: ["#5A6FA8", "#C9504B"] },
+      donut: { from: "#EE9AAE", to: ["#EE9AAE", "#7A4B32"] },
+      skillet: { from: "#D9573F", to: ["#D9573F", "#E39C3E"] },
+      curry: { from: "#E39C3E", to: ["#E39C3E", "#C9573C"] }
     };
 
     function artFor(place) {
@@ -1553,18 +1821,18 @@
       let svg = ART[key];
       const v = VARIANT_COLORS[key];
       if (v) svg = svg.split(v.from).join(v.to[Math.abs(place.id) % v.to.length]);
-      return svg;
+      return svg.replace(/(<svg[^>]*>)/, '$1<g filter="url(#crayon)">').replace(/<\/svg>\s*$/, "</g></svg>");
     }
 
     function pinSvg(color) {
-      return `<svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true">
+      return `<svg width="18" height="25" viewBox="0 0 22 30" aria-hidden="true">
         <path d="M11 0C4.9 0 0 4.8 0 10.8 0 18.6 9.3 28.4 10.2 29.4a1.1 1.1 0 0 0 1.6 0C12.7 28.4 22 18.6 22 10.8 22 4.8 17.1 0 11 0z" fill="${color}"/>
-        <circle cx="11" cy="10.6" r="4" fill="#FBF7EC"/>
+        <circle cx="11" cy="10.6" r="4" fill="#FEFCF0"/>
       </svg>`;
     }
 
     // =========================================================================
-    // [2] 기본 장소 데이터
+    // [2] 장소 데이터
     // =========================================================================
     const DEFAULT_PLACES = [
       {
@@ -1772,6 +2040,7 @@
       4: [{ author: "트램여행", text: "35번 무료 시티 서클 트램 타고 지나가며 사진 찍기 좋아요", date: "2026.11.25" }]
     };
 
+
     // =========================================================================
     // [3] 상태 (localStorage & ?course=1,2,3)
     // =========================================================================
@@ -1783,6 +2052,7 @@
     };
 
     const CUSTOM_ID_START = 1000;
+    const PER_PAGE = 14;
 
     const state = {
       places: [],
@@ -1791,6 +2061,7 @@
       comments: {},
       activeCategory: "all",
       query: "",
+      page: 0,
       selectedPlaceId: null,
       isPickMode: false
     };
@@ -1800,7 +2071,7 @@
     }
 
     function loadState() {
-      const builtIn = [...DEFAULT_PLACES, ...MORE_PLACES];
+      const builtIn = [...DEFAULT_PLACES, ...MORE_PLACES].map(p => ({ ...p, art: PLACE_ART[p.id] || p.art }));
       let customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
       // 예전에 직접 추가한 장소 번호가 기본 장소와 겹치면 1000번대로 옮겨요
       let nextId = Math.max(CUSTOM_ID_START, ...customPlaces.map(p => p.id)) + 1;
@@ -1846,11 +2117,9 @@
     }
 
     const placeById = id => state.places.find(p => p.id === id);
+    const displayName = p => p.engName || p.name;
     const isMobile = () => window.matchMedia("(max-width: 820px)").matches;
 
-    // =========================================================================
-    // [4] 필터 & 검색 (이름 / 태그)
-    // =========================================================================
     function getFilteredPlaces() {
       let list = state.places;
       if (state.activeCategory === "bookmark") list = list.filter(p => state.bookmarks.has(p.id));
@@ -1858,99 +2127,183 @@
 
       const q = state.query.trim().toLowerCase();
       if (!q) return list;
-
       if (q.startsWith("#")) {
         const tagQ = q.slice(1);
         return list.filter(p => (p.tags || []).some(t => t.toLowerCase().includes(tagQ)));
       }
-      return list.filter(p => {
-        const hay = [p.name, p.engName, p.address, p.desc, (CATEGORIES[p.category] || {}).label, ...(p.tags || [])]
-          .join(" ")
-          .toLowerCase();
-        return hay.includes(q);
-      });
+      return list.filter(p =>
+        [p.name, p.engName, p.address, p.desc, ...(p.tags || [])].join(" ").toLowerCase().includes(q)
+      );
     }
 
     // =========================================================================
-    // [5] 왼쪽 갤러리 (백플립 카드)
+    // [4] 왼쪽 스티커 시트 (한 페이지 14개, 시안 배치 그대로)
     // =========================================================================
-    const galleryEl = document.getElementById("gallery");
+    // [가운데 x, 가운데 y, 크기] — 520 x 470 시트 기준
+    const SLOTS = [
+      [111, 68, 92], [258, 54, 76], [385, 82, 124], [97, 152, 62], [188, 117, 84], [212, 190, 58], [300, 159, 100],
+      [406, 166, 80], [118, 223, 100], [195, 272, 64], [300, 265, 84], [399, 265, 92], [139, 328, 76], [132, 398, 100]
+    ];
+    // 번호 배지 위치 (왼쪽 위)
+    const BADGES = [
+      [144, 55], [269, 77], [368, 35], [112, 168], [158, 148], [224, 165], [304, 130],
+      [365, 193], [155, 235], [219, 244], [311, 229], [433, 255], [77, 294], [167, 364]
+    ];
 
-    const CATEGORY_ORDER = ["attraction", "food", "cafe", "library"];
+    const sheetPane = document.getElementById("sheetPane");
+    const sheetEl = document.getElementById("sheet");
+    const pageIndicator = document.getElementById("pageIndicator");
+    const prevPageBtn = document.getElementById("prevPageBtn");
+    const nextPageBtn = document.getElementById("nextPageBtn");
+    const filterNote = document.getElementById("filterNote");
+    let previewBubble = null;
+    let pagePlaces = [];
 
-    function cardHtml(place) {
-      const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
-      const flipped = state.selectedPlaceId === place.id;
-      return `
-        <button class="flip-card ${flipped ? "flipped" : ""}" data-id="${place.id}" aria-pressed="${flipped}" aria-label="${escapeHtml(place.engName || place.name)}" title="${escapeHtml(place.name)}">
-          <div class="flip-inner">
-            <div class="flip-face flip-front">${artFor(place)}</div>
-            <div class="flip-face flip-back" style="background:${cat.color}">
-              <div class="back-name">${escapeHtml(place.engName || place.name)}</div>
-              ${place.engName ? `<div class="back-sub">${escapeHtml(place.name)}</div>` : ""}
-            </div>
-          </div>
-        </button>`;
+    function pageCount() {
+      return Math.max(1, Math.ceil(getFilteredPlaces().length / PER_PAGE));
     }
 
-    function renderGallery() {
-      const visible = getFilteredPlaces();
-      if (!visible.length) {
-        galleryEl.innerHTML = `<div class="gallery-empty">찾는 장소가 없어요.</div>`;
-        return;
-      }
-      // 전체 보기에서는 종류별로 묶어서 보여줘요
-      if (state.activeCategory === "all" && !state.query.trim()) {
-        galleryEl.innerHTML = CATEGORY_ORDER.map(key => {
-          const group = visible.filter(p => p.category === key);
-          if (!group.length) return "";
-          return `<h3 class="gallery-heading"><span class="chip-dot" style="background:${CATEGORIES[key].color}"></span>${CATEGORIES[key].label} <span>${group.length}</span></h3>` + group.map(cardHtml).join("");
+    function rotationFor(id) {
+      return ((id * 37) % 13) - 6; // -6° ~ 6°
+    }
+
+    function renderSheet() {
+      const all = getFilteredPlaces();
+      const pages = pageCount();
+      state.page = Math.min(state.page, pages - 1);
+      pagePlaces = all.slice(state.page * PER_PAGE, state.page * PER_PAGE + PER_PAGE);
+
+      const q = state.query.trim();
+      filterNote.classList.toggle("show", !!q);
+      document.getElementById("filterNoteText").textContent = q ? `"${q}" ${all.length}곳` : "";
+
+      if (!pagePlaces.length) {
+        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? "아직 저장한 곳이 없어요." : "찾는 장소가 없어요."}</div>`;
+      } else {
+        const stickers = pagePlaces.map((place, i) => {
+          const [x, y, size] = SLOTS[i];
+          const [bx, by] = BADGES[i];
+          const active = state.selectedPlaceId === place.id;
+          return `
+            <button class="sticker ${active ? "active" : ""}" data-id="${place.id}" data-slot="${i}"
+              style="left:${x}px;top:${y}px;width:${size}px;height:${size}px;--rot:${rotationFor(place.id)}deg"
+              aria-label="${escapeHtml(displayName(place))}">${artFor(place)}</button>
+            <span class="badge" style="left:${bx}px;top:${by}px">${i + 1}</span>`;
         }).join("");
-        return;
+
+        const legend = pagePlaces.map((place, i) => `
+          <button class="legend-item ${state.selectedPlaceId === place.id ? "active" : ""}" data-id="${place.id}" title="${escapeHtml(place.name)}">
+            <span class="num">${i + 1}</span>${escapeHtml(displayName(place))}
+          </button>`).join("");
+
+        sheetEl.innerHTML = `${stickers}<div class="legend">${legend}</div><div class="preview-bubble" id="previewBubble"></div>`;
       }
-      galleryEl.innerHTML = visible.map(cardHtml).join("");
+      previewBubble = document.getElementById("previewBubble");
+
+      pageIndicator.textContent = `${state.page + 1} / ${pages}`;
+      prevPageBtn.disabled = state.page === 0;
+      nextPageBtn.disabled = state.page >= pages - 1;
+      fitSheet();
     }
 
-    function syncCardFlips(hopId) {
-      galleryEl.querySelectorAll(".flip-card").forEach(card => {
-        const id = Number(card.dataset.id);
-        const flipped = id === state.selectedPlaceId;
-        card.classList.toggle("flipped", flipped);
-        card.setAttribute("aria-pressed", String(flipped));
-        if (id === hopId) {
-          card.classList.remove("hop");
-          void card.offsetWidth;
-          card.classList.add("hop");
+    function fitSheet() {
+      const pad = isMobile() ? 40 : 160;
+      const scale = Math.min((sheetPane.clientWidth - pad) / 520, (sheetPane.clientHeight - 70) / 470, 1.35);
+      sheetEl.style.transform = `scale(${Math.max(scale, 0.45)})`;
+    }
+
+    function showPreview(placeId) {
+      if (!previewBubble) return;
+      const index = pagePlaces.findIndex(p => p.id === placeId);
+      if (index === -1) return hidePreview();
+      const [x, y, size] = SLOTS[index];
+      previewBubble.textContent = displayName(pagePlaces[index]);
+      // 오른쪽에 자리가 없으면 왼쪽에 띄워요
+      const right = x + size / 2 + 4;
+      previewBubble.style.top = `${y}px`;
+      previewBubble.style.left = `${right}px`;
+      previewBubble.classList.add("show");
+      requestAnimationFrame(() => {
+        if (right + previewBubble.offsetWidth > 560) {
+          previewBubble.style.left = `${x - size / 2 - 4 - previewBubble.offsetWidth}px`;
         }
       });
     }
 
-    galleryEl.addEventListener("click", e => {
-      const card = e.target.closest(".flip-card");
-      if (!card) return;
-      const id = Number(card.dataset.id);
+    function hidePreview() {
+      if (!previewBubble) return;
+      const selectedOnPage = pagePlaces.some(p => p.id === state.selectedPlaceId);
+      if (selectedOnPage) showPreview(state.selectedPlaceId);
+      else previewBubble.classList.remove("show");
+    }
+
+    function syncSheetSelection(hopId) {
+      sheetEl.querySelectorAll("[data-id]").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.id) === state.selectedPlaceId);
+      });
+      if (hopId) {
+        const sticker = sheetEl.querySelector(`.sticker[data-id="${hopId}"]`);
+        if (sticker) {
+          sticker.classList.remove("hop");
+          void sticker.offsetWidth;
+          sticker.classList.add("hop");
+        }
+      }
+      hidePreview();
+    }
+
+    sheetEl.addEventListener("mouseover", e => {
+      const target = e.target.closest("[data-id]");
+      if (target) showPreview(Number(target.dataset.id));
+    });
+
+    sheetEl.addEventListener("mouseout", e => {
+      const target = e.target.closest("[data-id]");
+      if (target && !target.contains(e.relatedTarget)) hidePreview();
+    });
+
+    sheetEl.addEventListener("click", e => {
+      const target = e.target.closest("[data-id]");
+      if (!target) return;
+      const id = Number(target.dataset.id);
       if (state.selectedPlaceId === id) deselectPlace();
       else selectPlace(id);
     });
 
-    galleryEl.addEventListener("animationend", e => {
-      if (e.target.classList.contains("flip-card")) e.target.classList.remove("hop");
-    });
+    sheetEl.addEventListener("animationend", e => e.target.classList.remove("hop"));
+
+    function goToPage(page) {
+      state.page = Math.max(0, Math.min(page, pageCount() - 1));
+      renderSheet();
+    }
+
+    prevPageBtn.addEventListener("click", () => goToPage(state.page - 1));
+    nextPageBtn.addEventListener("click", () => goToPage(state.page + 1));
+
+    // 선택한 장소가 있는 페이지로 넘겨요 (지도 핀을 눌렀을 때)
+    function revealInSheet(placeId) {
+      const index = getFilteredPlaces().findIndex(p => p.id === placeId);
+      if (index === -1) return;
+      const page = Math.floor(index / PER_PAGE);
+      if (page !== state.page) goToPage(page);
+    }
+
+    window.addEventListener("resize", fitSheet);
 
     // =========================================================================
-    // [6] 지도 (MapLibre + OpenFreeMap 벡터 타일, 일러스트 톤 커스텀 스타일)
+    // [5] 지도 (MapLibre + OpenFreeMap 벡터 타일, 시안 색감 스타일)
     // =========================================================================
     const MELBOURNE_CBD = [144.9655, -37.8143]; // [경도, 위도]
-    const START_ZOOM = window.matchMedia("(max-width: 820px)").matches ? 14.2 : 15;
+    const START_ZOOM = isMobile() ? 14 : 14.6;
     const COLORS = {
-      paper: "#F6F0E1",
-      green: "#E2E5C4",
-      water: "#C9D7D3",
+      paper: "#FEFCF0",
+      green: "#E4E8C8",
+      water: "#CBD8D2",
       waterText: "#8DA39D",
-      road: "#E7DBC2",
-      roadMinor: "#EEE5D2",
-      roadText: "#A08F72",
-      rail: "#E0D3B8"
+      road: "#EDE2CB",
+      roadMinor: "#F3ECDB",
+      roadText: "#A8917D",
+      rail: "#E3D7BE"
     };
 
     const nameExpr = ["coalesce", ["get", "name:en"], ["get", "name:latin"], ["get", "name"]];
@@ -1958,9 +2311,7 @@
     const MAP_STYLE = {
       version: 8,
       glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-      sources: {
-        omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" }
-      },
+      sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet" } },
       layers: [
         { id: "background", type: "background", paint: { "background-color": COLORS.paper } },
         {
@@ -1973,10 +2324,7 @@
           filter: ["match", ["get", "class"], ["pitch", "stadium", "cemetery", "playground", "zoo"], true, false],
           paint: { "fill-color": COLORS.green, "fill-opacity": 0.7 }
         },
-        {
-          id: "park", type: "fill", source: "omt", "source-layer": "park",
-          paint: { "fill-color": COLORS.green, "fill-opacity": 0.85 }
-        },
+        { id: "park", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": COLORS.green, "fill-opacity": 0.85 } },
         { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": COLORS.water } },
         {
           id: "waterway", type: "line", source: "omt", "source-layer": "waterway",
@@ -1991,40 +2339,23 @@
           id: "roads-minor", type: "line", source: "omt", "source-layer": "transportation", minzoom: 14,
           filter: ["match", ["get", "class"], ["minor", "service"], true, false],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: {
-            "line-color": COLORS.roadMinor,
-            "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 14, 1.5, 18, 12]
-          }
+          paint: { "line-color": COLORS.roadMinor, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 14, 1.5, 18, 12] }
         },
         {
           id: "roads-major", type: "line", source: "omt", "source-layer": "transportation",
           filter: ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary"], true, false],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: {
-            "line-color": COLORS.road,
-            "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 10, 1.2, 14, 5, 18, 26]
-          }
+          paint: { "line-color": COLORS.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 10, 1.2, 14, 5, 18, 26] }
         },
         {
           id: "water-name", type: "symbol", source: "omt", "source-layer": "waterway", minzoom: 12,
-          layout: {
-            "symbol-placement": "line",
-            "text-field": nameExpr,
-            "text-font": ["Noto Sans Italic"],
-            "text-size": 12,
-            "text-letter-spacing": 0.1
-          },
+          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["Noto Sans Italic"], "text-size": 12, "text-letter-spacing": 0.1 },
           paint: { "text-color": COLORS.waterText, "text-halo-color": COLORS.water, "text-halo-width": 1 }
         },
         {
           id: "road-name", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15,
           filter: ["match", ["get", "class"], ["primary", "secondary", "tertiary"], true, false],
-          layout: {
-            "symbol-placement": "line",
-            "text-field": nameExpr,
-            "text-font": ["Noto Sans Italic"],
-            "text-size": 11
-          },
+          layout: { "symbol-placement": "line", "text-field": nameExpr, "text-font": ["Noto Sans Italic"], "text-size": 11 },
           paint: { "text-color": COLORS.roadText, "text-halo-color": COLORS.paper, "text-halo-width": 1.4 }
         }
       ]
@@ -2054,7 +2385,7 @@
         map.addLayer({
           id: "course-line", type: "line", source: "course",
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#B5524F", "line-width": 3, "line-dasharray": [1.5, 2] }
+          paint: { "line-color": "#652D17", "line-width": 2.5, "line-dasharray": [1.5, 2] }
         });
       });
 
@@ -2065,14 +2396,12 @@
     }
 
     function updateZoomClass() {
-      if (!map) return;
-      mapFrame.classList.toggle("zoom-far", map.getZoom() < 16);
+      if (map) mapFrame.classList.toggle("zoom-far", map.getZoom() < 16);
     }
 
-    // 장식용 나무 (공원들)
     const TREE_SVGS = [
-      `<svg width="16" height="26" viewBox="0 0 16 26"><path d="M8 0L15 18H1z" fill="#A9BE8E"/><rect x="7" y="17" width="2" height="9" fill="#9C8466"/></svg>`,
-      `<svg width="18" height="24" viewBox="0 0 18 24"><circle cx="9" cy="9" r="8.5" fill="#B7C79A"/><rect x="8" y="15" width="2" height="9" fill="#9C8466"/></svg>`
+      `<svg width="14" height="24" viewBox="0 0 16 26"><path d="M8 0L15 18H1z" fill="#9FB487"/><rect x="7" y="17" width="2" height="9" fill="#9C8466"/></svg>`,
+      `<svg width="16" height="22" viewBox="0 0 18 24"><circle cx="9" cy="9" r="8.5" fill="#B2C496"/><rect x="8" y="15" width="2" height="9" fill="#9C8466"/></svg>`
     ];
 
     const TREES = [
@@ -2107,7 +2436,7 @@
         el.className = `map-pin ${state.selectedPlaceId === place.id ? "active" : ""}`;
         el.innerHTML = `
           ${pinSvg(cat.color)}
-          <span class="pin-label">${escapeHtml(place.engName || place.name)}</span>
+          <span class="pin-label">${escapeHtml(displayName(place))}</span>
           ${order !== -1 ? `<span class="pin-order">${order + 1}</span>` : ""}
           ${state.bookmarks.has(place.id) ? `<span class="pin-heart">♥</span>` : ""}
         `;
@@ -2115,12 +2444,10 @@
           ev.stopPropagation();
           if (state.isPickMode) return;
           if (state.selectedPlaceId === place.id) deselectPlace();
-          else selectPlace(place.id, { scrollCard: true });
+          else selectPlace(place.id, { fromMap: true });
         });
 
-        const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
-          .setLngLat([place.lng, place.lat])
-          .addTo(map);
+        const marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([place.lng, place.lat]).addTo(map);
         if (state.selectedPlaceId === place.id) marker.getElement().style.zIndex = "5";
         placeMarkers.push(marker);
       });
@@ -2144,13 +2471,8 @@
       if (!map) return;
       const padding = isMobile()
         ? { top: 20, bottom: 20, left: 20, right: 20 }
-        : { top: 40, bottom: 40, left: Math.min(380, mapFrame.clientWidth * 0.5), right: 40 };
-      map.easeTo({
-        center: [place.lng, place.lat],
-        zoom: Math.max(map.getZoom(), 16),
-        padding,
-        duration: 900
-      });
+        : { top: 40, bottom: 40, left: Math.min(370, mapFrame.clientWidth * 0.5), right: 40 };
+      map.easeTo({ center: [place.lng, place.lat], zoom: Math.max(map.getZoom(), 16), padding, duration: 900 });
     }
 
     function calcCourseDistanceKm() {
@@ -2167,31 +2489,26 @@
     }
 
     // =========================================================================
-    // [7] 선택 / 상세 카드
+    // [6] 선택 / 상세 카드
     // =========================================================================
     const placeDrawer = document.getElementById("placeDrawer");
-    const drawerBanner = document.getElementById("drawerBanner");
     const drawerIllustration = document.getElementById("drawerIllustration");
     const drawerBody = document.getElementById("drawerBody");
 
-    function selectPlace(placeId, { scrollCard = false, focus = true } = {}) {
+    function selectPlace(placeId, { fromMap = false } = {}) {
       const place = placeById(placeId);
       if (!place) return;
       state.selectedPlaceId = placeId;
-      syncCardFlips(placeId);
+      if (fromMap) revealInSheet(placeId);
+      syncSheetSelection(placeId);
       renderMarkers();
       renderDrawer(place);
-      if (focus) focusOnPlace(place);
-
-      if (scrollCard) {
-        const card = galleryEl.querySelector(`.flip-card[data-id="${placeId}"]`);
-        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      focusOnPlace(place);
     }
 
     function deselectPlace() {
       state.selectedPlaceId = null;
-      syncCardFlips();
+      syncSheetSelection();
       renderMarkers();
       placeDrawer.classList.remove("open");
       placeDrawer.setAttribute("aria-hidden", "true");
@@ -2205,12 +2522,11 @@
       const comments = state.comments[place.id] || [];
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
 
-      drawerBanner.style.backgroundColor = cat.bg;
       drawerIllustration.innerHTML = artFor(place);
 
       drawerBody.innerHTML = `
-        <span class="cat-tag" style="background:${cat.color}">${cat.label}</span>
-        <h2 class="place-title">${escapeHtml(place.engName || place.name)}</h2>
+        <span class="cat-tag">${cat.label}</span>
+        <h2 class="place-title">${escapeHtml(displayName(place))}</h2>
         ${place.engName ? `<div class="place-subtitle">${escapeHtml(place.name)}</div>` : ""}
         ${place.address ? `<div class="place-address">${escapeHtml(place.address)}</div>` : ""}
 
@@ -2220,13 +2536,13 @@
         ${(place.tags || []).length ? `<div class="tag-list">${place.tags.map(t => `<button class="tag-bubble" data-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join("")}</div>` : ""}
 
         <div class="actions-grid">
-          <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? "♥ 북마크됨" : "♡ 북마크"}</button>
+          <button class="btn ${isBookmarked ? "on" : ""}" id="drawerBookmarkBtn">${isBookmarked ? "♥ Saved" : "♡ Save"}</button>
           <button class="btn ${inCourse ? "on" : ""}" id="drawerCourseBtn">${inCourse ? `코스 ${courseOrder + 1}번 · 빼기` : "코스에 담기"}</button>
           <a class="btn dark" href="${mapsUrl}" target="_blank" rel="noopener noreferrer">구글 지도로 길찾기</a>
         </div>
 
         <section class="comments-section">
-          <div class="section-heading">한 줄 메모</div>
+          <div class="section-heading">Reviews</div>
           <div class="comment-list">
             ${
               comments.length
@@ -2235,13 +2551,13 @@
                     <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(c.date)}</span></div>
                     <div>${escapeHtml(c.text)}</div>
                   </div>`).join("")
-                : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">아직 메모가 없어요.</div>`
+                : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">아직 후기가 없어요. 첫 추천을 남겨주세요.</div>`
             }
           </div>
           <form class="comment-form" id="commentForm">
             <div class="comment-form-row">
               <input class="input" id="commentAuthor" type="text" placeholder="닉네임" style="max-width:100px;" required />
-              <input class="input" id="commentText" type="text" placeholder="한 줄 남기기" required />
+              <input class="input" id="commentText" type="text" placeholder="추천이나 후기 한 줄" required />
             </div>
             <button type="submit" class="btn">남기기</button>
           </form>
@@ -2250,9 +2566,7 @@
 
       document.getElementById("drawerBookmarkBtn").onclick = () => toggleBookmark(place.id);
       document.getElementById("drawerCourseBtn").onclick = () => toggleCoursePlace(place.id);
-      drawerBody.querySelectorAll(".tag-bubble").forEach(b => {
-        b.onclick = () => searchByTag(b.dataset.tag);
-      });
+      drawerBody.querySelectorAll(".tag-bubble").forEach(b => (b.onclick = () => searchByTag(b.dataset.tag)));
       document.getElementById("commentForm").onsubmit = e => {
         e.preventDefault();
         const author = document.getElementById("commentAuthor").value.trim();
@@ -2272,14 +2586,14 @@
     function toggleBookmark(placeId) {
       if (state.bookmarks.has(placeId)) {
         state.bookmarks.delete(placeId);
-        showToast("북마크를 해제했어요");
+        showToast("Saved 에서 뺐어요");
       } else {
         state.bookmarks.add(placeId);
-        showToast("북마크에 저장했어요");
+        showToast("Saved 에 담았어요");
       }
       saveBookmarks();
       renderMarkers();
-      if (state.activeCategory === "bookmark") renderGallery();
+      if (state.activeCategory === "bookmark") renderSheet();
       refreshDrawer();
     }
 
@@ -2288,18 +2602,37 @@
       const date = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
       (state.comments[placeId] ||= []).unshift({ author, text, date });
       saveComments();
-      showToast("메모를 남겼어요");
+      showToast("후기를 남겼어요");
       refreshDrawer();
     }
 
-    function searchByTag(tag) {
-      const input = document.getElementById("searchInput");
-      input.value = `#${tag}`;
-      state.query = input.value;
-      renderGallery();
+    // =========================================================================
+    // [7] 검색 (이름 / #태그)
+    // =========================================================================
+    const searchWrap = document.getElementById("searchWrap");
+    const searchInput = document.getElementById("searchInput");
+
+    function setQuery(q) {
+      state.query = q;
+      searchInput.value = q;
+      state.page = 0;
+      renderSheet();
       renderMarkers();
-      input.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+
+    function searchByTag(tag) {
+      searchWrap.classList.add("open");
+      setQuery(`#${tag}`);
+    }
+
+    document.getElementById("searchToggle").addEventListener("click", () => {
+      const open = searchWrap.classList.toggle("open");
+      if (open) searchInput.focus();
+      else if (state.query) setQuery("");
+    });
+
+    searchInput.addEventListener("input", () => setQuery(searchInput.value));
+    document.getElementById("clearSearchBtn").addEventListener("click", () => setQuery(""));
 
     // =========================================================================
     // [8] 나만의 코스
@@ -2341,47 +2674,41 @@
 
       if (!state.course.length) {
         courseStatsEl.textContent = "장소를 골라 코스에 담아보세요";
-        courseListEl.innerHTML = `<div class="course-empty">왼쪽 아이콘을 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.</div>`;
+        courseListEl.innerHTML = `<div class="course-empty">스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.</div>`;
         return;
       }
 
       courseStatsEl.textContent = `${state.course.length}곳 · 직선 거리 약 ${calcCourseDistanceKm().toFixed(2)} km`;
-      courseListEl.innerHTML = state.course
-        .map((id, idx) => {
-          const place = placeById(id);
-          if (!place) return "";
-          const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
-          return `
-            <div class="course-item" data-id="${place.id}">
-              <div class="course-num">${idx + 1}</div>
-              <div class="course-item-info">
-                <div class="course-item-name">${escapeHtml(place.engName || place.name)}</div>
-                <div class="course-item-cat">${cat.label}</div>
-              </div>
-              <div class="course-item-controls">
-                <button class="mini-btn" data-move="${idx},-1" title="위로">▲</button>
-                <button class="mini-btn" data-move="${idx},1" title="아래로">▼</button>
-                <button class="mini-btn" data-remove="${place.id}" title="빼기">✕</button>
-              </div>
-            </div>`;
-        })
-        .join("");
+      courseListEl.innerHTML = state.course.map((id, idx) => {
+        const place = placeById(id);
+        if (!place) return "";
+        const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
+        return `
+          <div class="course-item" data-id="${place.id}">
+            <div class="course-num">${idx + 1}</div>
+            <div class="course-item-info">
+              <div class="course-item-name">${escapeHtml(displayName(place))}</div>
+              <div class="course-item-cat">${cat.ko}</div>
+            </div>
+            <div class="course-item-controls">
+              <button class="mini-btn" data-move="${idx},-1" title="위로">▲</button>
+              <button class="mini-btn" data-move="${idx},1" title="아래로">▼</button>
+              <button class="mini-btn" data-remove="${place.id}" title="빼기">✕</button>
+            </div>
+          </div>`;
+      }).join("");
     }
 
     courseListEl.addEventListener("click", e => {
       const move = e.target.closest("[data-move]");
       if (move) {
         const [i, d] = move.dataset.move.split(",").map(Number);
-        moveCourseItem(i, d);
-        return;
+        return moveCourseItem(i, d);
       }
       const remove = e.target.closest("[data-remove]");
-      if (remove) {
-        toggleCoursePlace(Number(remove.dataset.remove));
-        return;
-      }
+      if (remove) return toggleCoursePlace(Number(remove.dataset.remove));
       const item = e.target.closest(".course-item");
-      if (item) selectPlace(Number(item.dataset.id), { scrollCard: true });
+      if (item) selectPlace(Number(item.dataset.id), { fromMap: true });
     });
 
     function setCoursePanel(open) {
@@ -2390,10 +2717,7 @@
     }
 
     function shareCourseUrl() {
-      if (!state.course.length) {
-        showToast("먼저 코스에 장소를 담아주세요");
-        return;
-      }
+      if (!state.course.length) return showToast("먼저 코스에 장소를 담아주세요");
       const url = `${window.location.origin}${window.location.pathname}?course=${state.course.join(",")}`;
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(url).then(() => showToast("코스 링크를 복사했어요")).catch(() => window.prompt("코스 링크를 복사해 주세요:", url));
@@ -2418,7 +2742,7 @@
     const lngInput = document.getElementById("newPlaceLng");
     const addressInput = document.getElementById("newPlaceAddress");
 
-    let foundPlace = null; // { name, address, lat, lng }
+    let foundPlace = null;
 
     async function searchGoogle(query) {
       const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
@@ -2446,31 +2770,18 @@
 
     async function searchOsm(query) {
       const params = new URLSearchParams({
-        q: query,
-        format: "jsonv2",
-        limit: "5",
-        countrycodes: "au",
-        viewbox: "144.55,-37.55,145.35,-38.05",
-        bounded: "1",
-        "accept-language": "en"
+        q: query, format: "jsonv2", limit: "5", countrycodes: "au",
+        viewbox: "144.55,-37.55,145.35,-38.05", bounded: "1", "accept-language": "en"
       });
       const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
       if (!res.ok) throw new Error(`OSM ${res.status}`);
       const data = await res.json();
-      return data.map(r => ({
-        name: r.name || r.display_name.split(",")[0],
-        address: r.display_name,
-        lat: Number(r.lat),
-        lng: Number(r.lon)
-      }));
+      return data.map(r => ({ name: r.name || r.display_name.split(",")[0], address: r.display_name, lat: Number(r.lat), lng: Number(r.lon) }));
     }
 
     async function runPlaceSearch() {
       const query = nameInput.value.trim();
-      if (!query) {
-        nameInput.focus();
-        return;
-      }
+      if (!query) return nameInput.focus();
       searchBtn.classList.add("loading");
       resultsEl.innerHTML = `<div class="search-msg">찾는 중…</div>`;
       clearFoundPlace(false);
@@ -2533,9 +2844,7 @@
         runPlaceSearch();
       }
     });
-    nameInput.addEventListener("input", () => {
-      if (foundPlace) clearFoundPlace();
-    });
+    nameInput.addEventListener("input", () => { if (foundPlace) clearFoundPlace(); });
     document.getElementById("resetLocationBtn").addEventListener("click", () => {
       clearFoundPlace();
       addressInput.value = "";
@@ -2547,9 +2856,7 @@
     const tagEntry = document.getElementById("tagEntry");
     let draftTags = [];
 
-    function normalizeTag(raw) {
-      return raw.replace(/^#+/, "").replace(/\s+/g, "").slice(0, 20);
-    }
+    const normalizeTag = raw => raw.replace(/^#+/, "").replace(/\s+/g, "").slice(0, 20);
 
     function addDraftTag(raw) {
       const tag = normalizeTag(raw);
@@ -2602,19 +2909,14 @@
       }
     });
 
-    tagInputEl.addEventListener("click", e => {
-      if (e.target === tagInputEl) tagEntry.focus();
-    });
+    tagInputEl.addEventListener("click", e => { if (e.target === tagInputEl) tagEntry.focus(); });
 
-    // ---- 모달 열고 닫기 / 지도에서 핀 찍기 ----
     function openAddModal() {
       addPlaceModal.classList.add("open");
       setTimeout(() => nameInput.focus(), 50);
     }
 
-    function closeAddModal() {
-      addPlaceModal.classList.remove("open");
-    }
+    const closeAddModal = () => addPlaceModal.classList.remove("open");
 
     function resetAddForm() {
       addPlaceForm.reset();
@@ -2630,7 +2932,6 @@
       closeAddModal();
       pickBanner.classList.add("active");
       map.getCanvas().style.cursor = "crosshair";
-
       map.once("click", e => {
         if (!state.isPickMode) return;
         latInput.value = e.lngLat.lat.toFixed(6);
@@ -2660,10 +2961,7 @@
       const lng = parseFloat(lngInput.value);
       const desc = document.getElementById("newPlaceDesc").value.trim();
 
-      if (!name || !desc) {
-        showToast("이름과 한 줄 소개를 적어주세요");
-        return;
-      }
+      if (!name || !desc) return showToast("이름과 한 줄 소개를 적어주세요");
       if (Number.isNaN(lat) || Number.isNaN(lng)) {
         showToast("돋보기를 눌러 위치를 먼저 찾아주세요");
         if (!manualEl.classList.contains("show") && !resultsEl.children.length) runPlaceSearch();
@@ -2671,33 +2969,23 @@
       }
 
       const maxId = state.places.reduce((m, p) => Math.max(m, p.id), CUSTOM_ID_START);
-      // 영어 이름: 검색 결과 이름 → 입력한 이름이 영어면 그대로
       const hasLatin = str => /[a-z]/i.test(str || "");
       let engName = hasLatin(foundPlace?.name) ? foundPlace.name : hasLatin(name) ? name : "";
       if (engName === name) engName = "";
       const newPlace = {
-        id: maxId + 1,
-        name,
-        engName,
-        category,
-        lat,
-        lng,
-        address: addressInput.value.trim(),
-        desc,
-        tip: "",
-        tags: [...draftTags]
+        id: maxId + 1, name, engName, category, lat, lng,
+        address: addressInput.value.trim(), desc, tip: "", tags: [...draftTags]
       };
 
       state.places.push(newPlace);
       saveCustomPlace(newPlace);
-
       resetAddForm();
       closeAddModal();
 
-      state.query = "";
-      document.getElementById("searchInput").value = "";
-      setActiveCategory("all");
-      selectPlace(newPlace.id, { scrollCard: true });
+      state.activeCategory = "all";
+      document.querySelectorAll("#filterBar .nav-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+      setQuery("");
+      selectPlace(newPlace.id, { fromMap: true });
       showToast("새 장소를 등록했어요");
     });
 
@@ -2706,8 +2994,9 @@
     // =========================================================================
     function setActiveCategory(cat) {
       state.activeCategory = cat;
-      document.querySelectorAll("#filterBar .chip-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
-      renderGallery();
+      state.page = 0;
+      document.querySelectorAll("#filterBar .nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
+      renderSheet();
       renderMarkers();
     }
 
@@ -2721,19 +3010,19 @@
     }
 
     document.getElementById("filterBar").addEventListener("click", e => {
-      const btn = e.target.closest(".chip-btn");
+      const btn = e.target.closest(".nav-btn");
       if (btn) setActiveCategory(btn.dataset.cat);
     });
 
-    document.getElementById("searchInput").addEventListener("input", e => {
-      state.query = e.target.value;
-      renderGallery();
-      renderMarkers();
+    // 로고: 처음 화면으로 새로고침 (공유 코스 주소 등은 떼고)
+    document.getElementById("logoLink").addEventListener("click", e => {
+      e.preventDefault();
+      window.location.href = window.location.pathname;
     });
 
-    document.getElementById("recenterBtn").addEventListener("click", () => {
-      deselectPlace();
-      if (map) map.easeTo({ center: MELBOURNE_CBD, zoom: START_ZOOM, padding: { top: 0, bottom: 0, left: 0, right: 0 }, duration: 800 });
+    document.getElementById("fullscreenBtn").addEventListener("click", () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen?.();
     });
 
     document.getElementById("closeDrawerBtn").addEventListener("click", deselectPlace);
@@ -2749,9 +3038,7 @@
 
     document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
     document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
-    addPlaceModal.addEventListener("click", e => {
-      if (e.target === addPlaceModal) closeAddModal();
-    });
+    addPlaceModal.addEventListener("click", e => { if (e.target === addPlaceModal) closeAddModal(); });
     document.getElementById("pickOnMapBtn").addEventListener("click", startMapPickMode);
     document.getElementById("cancelPickBtn").addEventListener("click", () => {
       stopMapPickMode();
@@ -2759,6 +3046,12 @@
     });
 
     document.addEventListener("keydown", e => {
+      if (e.target.matches("input, textarea")) {
+        if (e.key === "Escape" && e.target === searchInput) { setQuery(""); searchWrap.classList.remove("open"); }
+        if (e.key !== "Escape") return;
+      }
+      if (e.key === "ArrowLeft" && !addPlaceModal.classList.contains("open")) goToPage(state.page - 1);
+      if (e.key === "ArrowRight" && !addPlaceModal.classList.contains("open")) goToPage(state.page + 1);
       if (e.key !== "Escape") return;
       if (addPlaceModal.classList.contains("open")) closeAddModal();
       else if (state.isPickMode) { stopMapPickMode(); openAddModal(); }
@@ -2766,7 +3059,7 @@
     });
 
     loadState();
-    renderGallery();
+    renderSheet();
     renderMarkers();
     addDecorations();
     renderCourseUI();

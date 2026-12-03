@@ -281,7 +281,7 @@
       padding-right: 6px;
     }
 
-    .legend-item .num { display: inline-block; min-width: 17px; }
+    .legend-item .num { display: inline-block; width: 14px; margin-right: 5px; text-align: right; font-variant-numeric: tabular-nums; }
     .legend-item:hover, .legend-item.active { text-decoration: underline; text-underline-offset: 2px; }
 
     .preview-bubble {
@@ -3245,7 +3245,8 @@
       placeMarkers.forEach(m => m.remove());
       placeMarkers = [];
 
-      getFilteredPlaces().forEach(place => {
+      // 남쪽(화면 아래)에 있는 핀이 나중에 그려져서 위로 겹쳐요
+      [...getFilteredPlaces()].sort((a, b) => b.lat - a.lat).forEach(place => {
         const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
         const order = state.course.indexOf(place.id);
         const el = document.createElement("div");

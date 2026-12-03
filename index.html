@@ -1104,6 +1104,7 @@
       .nav { grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
       .nav::-webkit-scrollbar { display: none; }
       .nav-btn { white-space: nowrap; font-size: 13px; }
+      .nav-btn:not(:first-child):not(:last-child) { position: relative; left: 5px; } /* All·하트는 그대로, 가운데 넷만 살짝 오른쪽 */
       .nav-btn .nav-label { display: none; } /* 폰에서는 Saved 글자 없이 하트만 */
       .nav-btn .nav-heart { font-size: 1.1em; }
       .header-tools { grid-column: 2; grid-row: 1; gap: 4px; min-width: 0; }

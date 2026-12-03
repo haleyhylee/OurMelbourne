@@ -1099,6 +1099,8 @@
       .nav { grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
       .nav::-webkit-scrollbar { display: none; }
       .nav-btn { white-space: nowrap; }
+      .nav-btn .nav-label { display: none; } /* 폰에서는 Saved 글자 없이 하트만 */
+      .nav-btn .nav-heart { font-size: 1.1em; }
       .header-tools { grid-column: 2; grid-row: 1; gap: 4px; min-width: 0; }
       .header-tools .icon-btn, .header-tools .lang-switch { padding-left: 4px; padding-right: 4px; }
       .search-input { width: 62px; }
@@ -1194,7 +1196,7 @@
         <button class="nav-btn" data-cat="cafe">Cafes</button>
         <button class="nav-btn" data-cat="library">Study</button>
         <button class="nav-btn" data-cat="attraction">Sights</button>
-        <button class="nav-btn" data-cat="bookmark">Saved <span style="color:#D9415B">♥</span></button>
+        <button class="nav-btn" data-cat="bookmark" aria-label="Saved" title="Saved"><span class="nav-label">Saved </span><span class="nav-heart" style="color:#D9415B">♥</span></button>
       </nav>
 
       <div class="header-tools">

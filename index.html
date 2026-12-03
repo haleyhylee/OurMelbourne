@@ -2113,12 +2113,80 @@
       curry: { from: "#E39C3E", to: ["#E39C3E", "#C9573C"] }
     };
 
+
+    // 같은 그림을 쓰는 장소는 색 조합을 따로 줘요 (원래 색 → 새 색)
+    const PLACE_COLORS = {
+      // 커피잔
+      65: { "#C98A4B": "#86A894", "#E9C894": "#C9DCC8" },
+      71: { "#C98A4B": "#7FA6C9", "#E9C894": "#C9DAE8" },
+      73: { "#C98A4B": "#2B2826", "#E9C894": "#55504C", "#F3E0C2": "#3E3A36", "#DCC7A6": "#2B2826", "#6B4A35": "#B98B5C" }, // Code Black
+      // 원두 봉투
+      59: { "#C9A77A": "#A9BFD3", "#B89366": "#93AAC0" },
+      69: { "#C9A77A": "#E2A3A0", "#B89366": "#CF8D8A" },
+      // 테이크아웃 컵
+      68: { "#4A3B32": "#5E8F8A", "#5C4A3E": "#4E7C77", "#C98A4B": "#E2C08A" },
+      81: { "#4A3B32": "#C9504B", "#5C4A3E": "#B04440", "#C98A4B": "#F2C94C" },
+      // 에스프레소
+      66: { "#C9504B": "#4E7C5A" },
+      72: { "#C9504B": "#7FA6C9" },
+      120: { "#C9504B": "#E9B44C" },
+      // 핫케이크 / 와플
+      64: { "#5A6FA8": "#C9504B", "#6A7FB8": "#D9655F", "#F7D488": "#F7C9C0" },
+      122: { "#E3A04E": "#D9A15E", "#EBB062": "#E3AE6A", "#F7D488": "#7A4B32", "#5A6FA8": "#F2C94C", "#6A7FB8": "#F7DE87" },
+      // 국수 그릇
+      102: { "#E26D4F": "#5E8F8A", "#C2553B": "#4E7C77", "#F5E0B8": "#F2C08A" },
+      115: { "#E26D4F": "#7FA6C9", "#C2553B": "#5E86AE", "#F5E0B8": "#F3E3C2" },
+      121: { "#E26D4F": "#E9B44C", "#C2553B": "#D49E35" },
+      // 만두 찜기
+      98: { "#D9B57A": "#3E3A36", "#C49A5E": "#2B2826", "#FBF1DE": "#FBE0E4", "#FFF8EA": "#FDECEF" },
+      112: { "#D9B57A": "#C9504B", "#C49A5E": "#A83F3B" },
+      // 초밥
+      109: { "#B98B5C": "#3E3A36", "#A07548": "#2B2826", "#F08C6A": "#F2C94C" },
+      119: { "#B98B5C": "#C9504B", "#A07548": "#A83F3B", "#F7C9C0": "#F08C6A" },
+      // 파인다이닝 접시
+      107: { "#C9B07A": "#B9C3C6", "#E2CE9F": "#DDE3E5", "#A88E5A": "#8E9AA0", "#B39B66": "#9DA8AD" },
+      108: { "#C9B07A": "#3E3A36", "#E2CE9F": "#6A6460", "#A88E5A": "#2B2826", "#B39B66": "#2B2826" },
+      // 커리
+      5: { "#E39C3E": "#A8C46A", "#EEE4D0": "#F7D0D6" },
+      96: { "#E39C3E": "#C9573C", "#C9673A": "#F2C96B" },
+      // 파스타
+      6: { "#F0BF5C": "#3E3A36", "#F8D88E": "#5A5450" }, // 오징어 먹물
+      87: { "#E9DCC0": "#C9D6E3", "#E26D4F": "#C9504B" },
+      104: { "#E9DCC0": "#F2C2C8", "#E26D4F": "#9BBF5A" },
+      // 건물·공원·거리
+      11: { "#B8CEBE": "#C9D6E3", "#EADBC0": "#F2D9C0", "#D9C3A0": "#D9A88A" },
+      14: { "#B9A47E": "#7E8A93", "#D9C39A": "#9AA6AE", "#E6D3AE": "#B9C3C9" },
+      44: { "#7FA06A": "#E3A04E", "#A9C28A": "#D9573F", "#B7CC98": "#F2C94C" },
+      37: { "#E26D4F": "#C9B2DE", "#7FA6C9": "#F28C7A", "#F2C94C": "#7FA06A" },
+      53: { "#C9504B": "#7FA6C9", "#E9B44C": "#E28A84", "#7FA06A": "#E9B44C" },
+      // 그 밖의 음식
+      82: { "#3E3A36": "#2F3E4E", "#D9573F": "#E39C3E" },
+      80: { "#C9DDE3": "#F2D9C0", "#E2D6BE": "#3E3A36" },
+      63: { "#D9A15E": "#5A4A3E", "#F1D7A2": "#8A7462" },
+      76: { "#A8C46A": "#C9607A", "#C4D98A": "#E28AA0" },
+      114: { "#F4B6B6": "#B7D3A0", "#D9534F": "#F2C94C" },
+      117: { "#D59A55": "#B9763F", "#E3A866": "#C98A4B", "#F28C7A": "#F7E3B8", "#9BBF5A": "#E9DCC0" },
+      83: { "#EE9AAE": "#F7E3B8" },
+      78: { "#B7D3A0": "#C9B2DE", "#F4C2C2": "#F2C94C" },
+      89: { "#2F3E4E": "#C9504B", "#24313E": "#A83F3B" },
+      113: { "#F2B1A6": "#A9D3C9", "#F7D0C8": "#CBE6DF", "#C9504B": "#7FA06A" },
+      95: { "#9E3B4A": "#F2D98A" },
+      111: { "#7FA6C9": "#C9504B", "#E26D4F": "#7FA6C9" },
+      106: { "#C9504B": "#9BBF5A" }
+    };
+
     function artFor(place) {
       const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
       const key = ART[place.art] ? place.art : cat.art;
       let svg = ART[key];
-      const v = VARIANT_COLORS[key];
-      if (v) svg = svg.split(v.from).join(v.to[Math.abs(place.id) % v.to.length]);
+      const swap = PLACE_COLORS[place.id];
+      if (swap) {
+        svg = svg.replace(/#[0-9A-Fa-f]{6}/g, c => swap[c.toUpperCase()] || c);
+      } else if (place.id >= CUSTOM_ID_START && VARIANT_COLORS[key]) {
+        // 직접 추가한 장소는 번호에 따라 색을 바꿔요
+        const v = VARIANT_COLORS[key];
+        svg = svg.split(v.from).join(v.to[Math.abs(place.id) % v.to.length]);
+      }
       return svg.replace(/(<svg[^>]*>)/, '$1<g filter="url(#crayon)">').replace(/<\/svg>\s*$/, "</g></svg>");
     }
 

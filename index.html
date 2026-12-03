@@ -184,6 +184,10 @@
     .gb-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .gb-close { display: flex; flex: none; width: 36px; height: 36px; margin-right: -9px; border: none; background: none; color: var(--brown); font-size: 21px; cursor: pointer; align-items: center; justify-content: center; }
     .gb-close:hover { opacity: .6; }
+    .gb-head .gb-title { flex: 1; min-width: 0; }
+    .gb-fold { display: none; flex: none; width: 36px; height: 36px; border: none; background: none; color: var(--brown); cursor: pointer; align-items: center; justify-content: center; }
+    .gb-fold svg { transition: transform .2s; }
+    .gb-fold:hover { opacity: .6; }
     .gb-sub { margin: 0 0 6px; color: var(--ink-sub); font-size: 14px; line-height: 1.5; }
     .gb-form { display: flex; flex-direction: column; gap: 8px; }
     .gb-form textarea { resize: vertical; min-height: 110px; line-height: 1.5; background: #FFFFFF; }
@@ -1119,7 +1123,7 @@
       /* 방명록 (모바일) */
       /* 쓰기 칸은 내용만큼만, 나머지는 쪽지들이 써요 */
       .main.gb-mode { grid-template-rows: minmax(0, 1fr) auto; }
-      .main.gb-mode .gb-write { position: relative; inset: auto; padding: 14px 20px 8px; overflow: visible; }
+      .main.gb-mode .gb-write { position: relative; inset: auto; width: 100%; box-sizing: border-box; padding: 14px 20px 8px; overflow: visible; }
       .gb-inner { gap: 9px; }
       .gb-title { font-size: 24px; }
       .gb-sub { font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1127,6 +1131,11 @@
       .gb-write .visit-count { display: none; }
       .gb-foot .made-by { display: flex; }
       .gb-foot .gb-back { font-size: 10.5px; }
+      /* 접기: 제목 줄만 남기고 쪽지를 크게 봐요 */
+      .gb-fold { display: flex; }
+      .gb-write.folded .gb-inner > :not(.gb-head) { display: none; }
+      .gb-write.folded .gb-fold svg { transform: rotate(180deg); }
+      .main.gb-mode .gb-write.folded { padding-bottom: 10px; }
       .gb-empty { position: absolute; inset: 0; margin: 0; padding: 20px; display: flex; align-items: center; justify-content: center; }
       .footer { justify-content: space-between; }
       .sheet-pane .view-toggle { display: none; }
@@ -1270,6 +1279,7 @@
           <div class="gb-inner">
             <div class="gb-head">
               <h2 class="gb-title" data-i18n="gbTitle">Guestbook</h2>
+              <button type="button" class="gb-fold" id="gbFold" data-i18n-title="gbFold" title="Fold" aria-label="Fold" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 22 22" fill="none"><path d="M5 8l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <button type="button" class="gb-close" id="gbClose" data-i18n-title="close" title="Close" aria-label="Close">✕</button>
             </div>
             <p class="gb-sub" data-i18n="gbSub">Ideas for the site, places we missed, or just say hi!</p>
@@ -2432,7 +2442,7 @@
     const STRINGS = {
       en: {
         footerTip: "Click a sticker to jump to the spot. Leave your recommendations or reviews!",
-        home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", guestbook: "Guestbook", visits: (a, b) => `Today ${a} · Total ${b}`, gbTitle: "Guestbook", gbSub: "Ideas for the site, places we missed, or just say hi!", gbPh: "Leave a note about OurMelbourne", gbPost: "Post note", gbBack: "← Back to the map", gbEmpty: "No notes yet. Be the first to say hi!", clearSearch: "Clear search",
+        home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", guestbook: "Guestbook", visits: (a, b) => `Today ${a} · Total ${b}`, gbTitle: "Guestbook", gbSub: "Ideas for the site, places we missed, or just say hi!", gbPh: "Leave a note about OurMelbourne", gbPost: "Post note", gbBack: "← Back to the map", gbFold: "Fold", gbUnfold: "Show the form", gbEmpty: "No notes yet. Be the first to say hi!", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
         shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
@@ -2460,7 +2470,7 @@
       },
       ko: {
         footerTip: "스티커를 누르면 그 장소로 가요. 추천이나 후기도 남겨주세요!",
-        home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
+        home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbFold: "접기", gbUnfold: "펼치기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
         shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
@@ -5447,6 +5457,14 @@
     document.getElementById("guestbookBtn").addEventListener("click", () => setGuestbook(!mainEl.classList.contains("gb-mode")));
     document.getElementById("gbBack").addEventListener("click", () => setGuestbook(false));
     document.getElementById("gbClose").addEventListener("click", () => setGuestbook(false));
+    document.getElementById("gbFold").addEventListener("click", e => {
+      const folded = document.getElementById("gbWrite").classList.toggle("folded");
+      e.currentTarget.setAttribute("aria-expanded", String(!folded));
+      e.currentTarget.dataset.i18nTitle = folded ? "gbUnfold" : "gbFold";
+      const label = t(e.currentTarget.dataset.i18nTitle);
+      e.currentTarget.title = label;
+      e.currentTarget.setAttribute("aria-label", label);
+    });
 
     document.getElementById("closeDrawerBtn").addEventListener("click", deselectPlace);
     document.getElementById("toggleCourseBtn").addEventListener("click", () => setCoursePanel(!coursePanel.classList.contains("open")));

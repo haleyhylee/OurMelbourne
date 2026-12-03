@@ -481,8 +481,7 @@
       background: linear-gradient(transparent, rgba(40, 20, 10, 0.45));
       pointer-events: none;
     }
-    .drawer-banner.has-photo #drawerIllustration { position: absolute; left: 10px; bottom: -6px; z-index: 1; }
-    .drawer-banner.has-photo #drawerIllustration svg { width: 70px; height: 70px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
+    .drawer-banner.has-photo #drawerIllustration { display: none; } /* 사진이 있으면 그림은 숨겨요 */
     .drawer-banner .close-btn { z-index: 2; }
 
     .photo-credit {
@@ -817,6 +816,9 @@
     .found-location button { border: none; background: none; color: inherit; text-decoration: underline; font-size: 12px; cursor: pointer; white-space: nowrap; }
     .manual-location { display: none; flex-direction: column; gap: 8px; background: var(--soft); border-radius: 12px; padding: 12px; }
     .manual-location.show { display: flex; }
+    .pick-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; border: none; background: none; padding: 0; color: var(--ink-sub); font-family: inherit; font-size: 12px; cursor: pointer; }
+    .pick-link span { text-decoration: underline; text-underline-offset: 2px; }
+    .pick-link:hover { color: var(--brown); }
     .coord-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .tag-input {
@@ -832,6 +834,8 @@
     }
 
     .tag-input:focus-within { border-color: var(--brown); }
+    /* 직접 쓰는 칸(이름·한 줄 소개·태그)은 흰 바탕 */
+    #newPlaceName, #newPlaceDesc, .tag-input { background: #FFFFFF; }
     .tag-input input { flex: 1; min-width: 120px; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 2px 4px; }
     .tag-input input::placeholder { color: #B79A88; }
     .tag-bubble .tag-x { border: none; background: none; color: inherit; cursor: pointer; font-size: 11px; line-height: 1; padding: 0 0 0 2px; opacity: 0.7; }
@@ -1073,6 +1077,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.6"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
             </button>
           </div>
+          <button type="button" class="pick-link" id="pickDirectBtn">📍 <span data-i18n="pickDirect">Can't find it? Drop a pin on the map</span></button>
           <div class="search-results" id="placeSearchResults"></div>
           <div class="found-location" id="foundLocation" style="display:none;">
             <span id="foundLocationText"></span>
@@ -1153,6 +1158,48 @@
           <rect x="64" y="54" width="11" height="3" fill="#A89F8E"/><rect x="78" y="54" width="11" height="3" fill="#A89F8E"/>
           <rect x="26" y="88" width="68" height="5" rx="1.5" fill="#B3AA99"/>
           <rect x="20" y="93" width="80" height="6" rx="2" fill="#968D7C"/></svg>`,
+      flagstaff: `<svg viewBox="0 0 120 120">
+          <circle cx="60" cy="58" r="46" fill="#CFE0EA"/>
+          <circle cx="24" cy="40" r="16" fill="#93B27C"/><circle cx="40" cy="30" r="14" fill="#7FA06A"/>
+          <circle cx="92" cy="34" r="17" fill="#7FA06A"/><circle cx="106" cy="46" r="12" fill="#A9C28A"/>
+          <rect x="38" y="40" width="4" height="46" fill="#9C8466"/><rect x="94" y="46" width="4" height="40" fill="#9C8466"/>
+          <ellipse cx="60" cy="100" rx="56" ry="12" fill="#A9C28A"/>
+          <path d="M18 98h84l-6-7H24z" fill="#71695F"/>
+          <path d="M26 91h68l-6-7H32z" fill="#8A8176"/>
+          <path d="M34 84h52l-5-6H39z" fill="#9D9488"/>
+          <ellipse cx="60" cy="81" rx="13" ry="2.4" fill="#F4EEDF"/>
+          <rect x="52" y="70" width="16" height="8" rx="1" fill="#C2B7A2"/>
+          <rect x="54" y="38" width="12" height="32" fill="#D2C8B4"/>
+          <rect x="61" y="38" width="5" height="32" fill="#B3A893"/>
+          <rect x="51" y="34" width="18" height="5" rx="1" fill="#B3A893"/>
+          <rect x="55" y="22" width="10" height="12" fill="#D2C8B4"/>
+          <path d="M53 22h14l-7-12z" fill="#C2B7A2"/>
+          <path d="M60 10l7 12h-7z" fill="#A69B86"/>
+          <rect x="57.5" y="44" width="5" height="9" rx="2.5" fill="#9D9488"/></svg>`,
+      carltonGardens: `<svg viewBox="0 0 120 120">
+          <circle cx="60" cy="56" r="48" fill="#CFE0EA"/>
+          <ellipse cx="60" cy="104" rx="56" ry="9" fill="#A9C28A"/>
+          <rect x="22" y="58" width="76" height="34" fill="#E2D3B6"/>
+          <rect x="22" y="56" width="76" height="4" fill="#B8A685"/>
+          <rect x="46" y="44" width="28" height="48" fill="#EADCC0"/>
+          <path d="M45 44h30l-15-8z" fill="#C9B795"/>
+          <path d="M47 34a13 15 0 0 1 26 0z" fill="#6F8496"/>
+          <path d="M60 19a13 15 0 0 1 13 15H60z" fill="#5A6E80"/>
+          <rect x="46" y="33" width="28" height="4" fill="#B8A685"/>
+          <rect x="58.5" y="12" width="3" height="8" fill="#6F8496"/><circle cx="60" cy="11" r="2" fill="#E9C46A"/>
+          <path d="M52 76a8 9 0 0 1 16 0v16H52z" fill="#9C876A"/>
+          <rect x="27" y="64" width="5" height="9" rx="2.5" fill="#8FA8BA"/><rect x="36" y="64" width="5" height="9" rx="2.5" fill="#8FA8BA"/>
+          <rect x="79" y="64" width="5" height="9" rx="2.5" fill="#8FA8BA"/><rect x="88" y="64" width="5" height="9" rx="2.5" fill="#8FA8BA"/>
+          <rect x="50" y="48" width="5" height="9" rx="2.5" fill="#8FA8BA"/><rect x="65" y="48" width="5" height="9" rx="2.5" fill="#8FA8BA"/>
+          <rect x="9" y="40" width="5" height="58" fill="#8A6E50"/><circle cx="12" cy="34" r="18" fill="#6F955C"/><circle cx="24" cy="24" r="11" fill="#86A86E"/>
+          <rect x="106" y="42" width="5" height="56" fill="#8A6E50"/><circle cx="108" cy="36" r="17" fill="#6F955C"/><circle cx="96" cy="26" r="10" fill="#86A86E"/>
+          <ellipse cx="60" cy="103" rx="17" ry="4" fill="#7FB2C8"/>
+          <path d="M45 101h30l-4-5H49z" fill="#FFFFFF"/>
+          <rect x="57.5" y="86" width="5" height="11" fill="#F4F0E8"/>
+          <ellipse cx="60" cy="86" rx="9" ry="2.6" fill="#FFFFFF"/>
+          <rect x="58.5" y="78" width="3" height="8" fill="#F4F0E8"/>
+          <ellipse cx="60" cy="78" rx="5" ry="1.8" fill="#FFFFFF"/>
+          <path d="M54 86q-4 4-6 11M66 86q4 4 6 11" stroke="#BFDCE6" stroke-width="1.6" fill="none"/></svg>`,
       apostles: `<svg viewBox="0 0 120 120">
           <rect x="6" y="70" width="108" height="28" rx="4" fill="#8FB8C4"/>
           <path d="M14 86q8-4 16 0t16 0 16 0 16 0 16 0 16 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
@@ -1945,7 +1992,7 @@
         shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel",
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
-        pickOnMap: "Drop a pin on the map", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
+        pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
         fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fTagsHint: "one at a time, with a comma or Enter",
         tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
@@ -1962,7 +2009,7 @@
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
         tPinned: "Location pinned", tNeedNameDesc: "Please add a name and a one-line intro",
-        tNeedLocation: "Tap the magnifier to find the location first", tAdded: "New place added",
+        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added",
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
       ko: {
@@ -1973,7 +2020,7 @@
         shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소",
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
-        pickOnMap: "지도에서 핀 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
+        pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
         fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fTagsHint: "쉼표(,)나 엔터로 하나씩",
         tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
         results: n => `${n}곳`,
@@ -1990,7 +2037,7 @@
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
         tPinned: "위치를 찍었어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
-        tNeedLocation: "돋보기를 눌러 위치를 먼저 찾아주세요", tAdded: "새 장소를 등록했어요",
+        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tAdded: "새 장소를 등록했어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
     };
@@ -2231,7 +2278,7 @@
       25: "fireBridge", 26: "artsSpire", 27: "kite", 28: "fish", 29: "gaol", 30: "guitar",
       31: "graffiti", 32: "clockTower", 33: "beach", 34: "penguin", 35: "lunaFace", 36: "bathingBoxes",
       37: "graffiti", 38: "scallop", 39: "swan", 40: "gradCap", 41: "vespa", 42: "veggieBasket",
-      43: "bridge", 44: "tree", 45: "elephant", 46: "suitcase", 47: "shotTower", 48: "convent", 49: "lantern",
+      43: "bridge", 44: "flagstaff", 45: "elephant", 46: "suitcase", 47: "shotTower", 48: "convent", 49: "lantern",
       50: "books", 51: "bookBoat", 52: "openBook", 53: "books",
       54: "takeaway", 55: "beans", 56: "coffee", 57: "espresso", 58: "skillet", 59: "beans",
       60: "pancakes", 61: "pourOver", 62: "avoToast", 63: "avoToast", 64: "pancakes", 65: "coffee",
@@ -2318,7 +2365,6 @@
       // 건물·공원·거리
       11: { "#B8CEBE": "#C9D6E3", "#EADBC0": "#F2D9C0", "#D9C3A0": "#D9A88A" },
       14: { "#B9A47E": "#7E8A93", "#D9C39A": "#9AA6AE", "#E6D3AE": "#B9C3C9" },
-      44: { "#7FA06A": "#E3A04E", "#A9C28A": "#D9573F", "#B7CC98": "#F2C94C" },
       37: { "#E26D4F": "#C9B2DE", "#7FA6C9": "#F28C7A", "#F2C94C": "#7FA06A" },
       53: { "#C9504B": "#7FA6C9", "#E9B44C": "#E28A84", "#7FA06A": "#E9B44C" },
       // 그 밖의 음식
@@ -2337,7 +2383,6 @@
       106: { "#C9504B": "#9BBF5A" },
       128: { "#D9A86A": "#B9764A", "#E3B677": "#C98A5C", "#8FB8C4": "#6FB3A8", "#C48F55": "#9A5E38" }, // The Pillars
       129: { "#A9C4CF": "#F2B8C6", "#D3E2E6": "#FADBE2", "#C98A4B": "#9AA6AE", "#B9643F": "#7E8A93", "#8A6A4A": "#5E6A72" }, // 분홍 호수 + 회색 다리
-      124: { "#7FA06A": "#93B27C", "#A9C28A": "#C9D88A" },
       131: { "#D9C39A": "#C9D6E3" },
       125: { "#3E4A5A": "#5E7FA8" }, // 필립 아일랜드 펭귄은 파란빛 (리틀 블루 펭귄)
     };
@@ -2496,7 +2541,7 @@
       [41, "attraction", "pasta", "라이곤 스트리트", "Lygon Street, Carlton", -37.7985, 144.9670, "Lygon St, Carlton VIC 3053", "멜버른 리틀 이탈리아. 파스타집과 젤라또 가게가 줄지어 있어요.", ["이탈리안", "젤라또", "먹자골목"]],
       [42, "attraction", "market", "프라란 마켓", "Prahran Market", -37.8461, 144.9912, "163 Commercial Rd, South Yarra VIC 3141", "질 좋은 식재료와 델리가 모인 실내 시장.", ["시장", "주말추천", "델리"]],
       [43, "attraction", "bridge", "프린세스 브리지", "Princes Bridge", -37.8190, 144.9678, "Princes Bridge, Melbourne VIC 3000", "플린더스 역과 사우스뱅크를 잇는 다리. 강과 시티 야경 포인트예요.", ["야경", "강변", "인생샷건짐"]],
-      [44, "attraction", "tree", "플래그스태프 가든", "Flagstaff Gardens", -37.8104, 144.9545, "309-311 William St, West Melbourne VIC 3003", "시티 서쪽의 조용한 공원. 점심 먹고 산책하기 좋아요.", ["산책", "피크닉", "조용함"]],
+      [44, "attraction", "flagstaff", "플래그스태프 가든", "Flagstaff Gardens", -37.8104, 144.9545, "309-311 William St, West Melbourne VIC 3003", "시티 서쪽의 조용한 공원. 점심 먹고 산책하기 좋아요.", ["산책", "피크닉", "조용함"]],
       [45, "attraction", "tree", "멜버른 동물원", "Melbourne Zoo", -37.7841, 144.9515, "Elliott Ave, Parkville VIC 3052", "1862년에 문을 연 동물원. 코끼리와 고릴라 구역이 인기예요.", ["동물원", "아이랑", "주말추천"]],
       [46, "attraction", "museum", "이민 박물관", "Immigration Museum", -37.8191, 144.9604, "400 Flinders St, Melbourne VIC 3000", "옛 세관 건물에 있는 박물관. 호주 이민의 역사를 볼 수 있어요.", ["박물관", "역사", "비오는날"]],
       [47, "attraction", "arcade", "멜버른 센트럴", "Melbourne Central", -37.8102, 144.9628, "211 La Trobe St, Melbourne VIC 3000", "옛 탄환 공장 탑을 유리 돔으로 덮은 쇼핑몰.", ["쇼핑", "실내", "건축"]],
@@ -2582,7 +2627,7 @@
       [121, "food", "noodleBowl", "퍼 삭", "Pho Sac", -37.7868, 144.8556, "65-67 Ashley St, Braybrook VIC 3019", "브레이브룩의 동네 쌀국수집. 시티에서 조금 멀지만 국물이 든든해요.", ["쌀국수", "베트남", "로컬맛집"]],
       [122, "cafe", "pancakes", "매버릭", "Maverick", -37.8143, 144.9714, "95 Little Collins St, Melbourne VIC 3000", "80 콜린스 안쪽 카페. 와플이랑 브런치, 낮술 칵테일까지 돼요.", ["와플", "브런치", "칵테일"]],
       [123, "attraction", "apostles", "그레이트 오션 로드", "Great Ocean Road", -38.4612, 144.0324, "Memorial Arch, Great Ocean Rd, Eastern View VIC 3231", "해안 절벽을 따라 달리는 세계적인 드라이브 길. 끝자락의 12사도 바위가 하이라이트예요.", ["드라이브", "당일치기", "투어", "뷰맛집"]],
-      [124, "attraction", "tree", "칼턴 가든", "Carlton Gardens", -37.8062, 144.9712, "Carlton St & Nicholson St, Carlton VIC 3053", "왕립 전시관을 둘러싼 넓은 정원. 분수와 가로수길이 예뻐요.", ["공원", "산책", "피크닉"]],
+      [124, "attraction", "carltonGardens", "칼턴 가든", "Carlton Gardens", -37.8062, 144.9712, "Carlton St & Nicholson St, Carlton VIC 3053", "왕립 전시관을 둘러싼 넓은 정원. 분수와 가로수길이 예뻐요.", ["공원", "산책", "피크닉"]],
       [125, "attraction", "penguin", "필립 아일랜드", "Phillip Island", -38.5097, 145.1497, "Summerland Beach, Phillip Island VIC 3922 (Penguin Parade)", "해 질 녘 작은 펭귄들이 바다에서 줄지어 올라오는 펭귄 퍼레이드로 유명한 섬.", ["펭귄", "당일치기", "노을"]],
       [126, "attraction", "steamTrain", "퍼핑 빌리 증기기관차", "Puffing Billy Railway", -37.9102, 145.3554, "1 Old Monbulk Rd, Belgrave VIC 3160", "단데농 숲속을 달리는 100년 넘은 증기기관차. 창틀에 걸터앉아 타는 게 국룰.", ["기차", "당일치기", "아이랑"]],
       [127, "attraction", "hotSpring", "알바 온천", "Alba Thermal Springs and Spa", -38.4101, 144.8659, "282 Browns Rd, Fingal VIC 3939", "모닝턴 반도의 천연 온천 스파. 크고 작은 노천탕이 30개 넘게 있어요.", ["온천", "힐링", "당일치기"]],
@@ -3489,6 +3534,8 @@
     const addressInput = document.getElementById("newPlaceAddress");
 
     let foundPlace = null;
+    let pinnedByMap = false;
+    const resetLocationBtn = document.getElementById("resetLocationBtn");
 
     async function searchGoogle(query) {
       const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
@@ -3564,6 +3611,8 @@
     }
 
     function applyFoundPlace(r) {
+      pinnedByMap = false;
+      resetLocationBtn.textContent = t("searchAgain");
       foundPlace = r;
       nameInput.value = r.name;
       resultsEl.innerHTML = "";
@@ -3577,6 +3626,7 @@
 
     function clearFoundPlace(clearResults = true) {
       foundPlace = null;
+      pinnedByMap = false;
       foundEl.style.display = "none";
       latInput.value = "";
       lngInput.value = "";
@@ -3591,7 +3641,8 @@
       }
     });
     nameInput.addEventListener("input", () => { if (foundPlace) clearFoundPlace(); });
-    document.getElementById("resetLocationBtn").addEventListener("click", () => {
+    resetLocationBtn.addEventListener("click", () => {
+      if (pinnedByMap) return startMapPickMode();
       clearFoundPlace();
       addressInput.value = "";
       nameInput.focus();
@@ -3680,12 +3731,37 @@
       map.getCanvas().style.cursor = "crosshair";
       map.once("click", e => {
         if (!state.isPickMode) return;
-        latInput.value = e.lngLat.lat.toFixed(6);
-        lngInput.value = e.lngLat.lng.toFixed(6);
+        applyMapPin(e.lngLat.lat, e.lngLat.lng);
         stopMapPickMode();
         openAddModal();
         showToast(t("tPinned"));
       });
+    }
+
+    // 지도에서 직접 찍은 위치: 표시해 주고, 주소 칸이 비어 있으면 주소도 찾아 채워요
+    function applyMapPin(lat, lng) {
+      foundPlace = null;
+      pinnedByMap = true;
+      resultsEl.innerHTML = "";
+      manualEl.classList.remove("show");
+      latInput.value = lat.toFixed(6);
+      lngInput.value = lng.toFixed(6);
+      foundTextEl.textContent = `📍 ${t("pinnedAt")} (${lat.toFixed(4)}, ${lng.toFixed(4)})`;
+      resetLocationBtn.textContent = t("rePin");
+      foundEl.style.display = "flex";
+      if (!addressInput.value.trim()) reverseGeocode(lat, lng);
+    }
+
+    async function reverseGeocode(lat, lng) {
+      try {
+        const params = new URLSearchParams({ lat, lon: lng, format: "jsonv2", zoom: "18", "accept-language": "en" });
+        const res = await fetch(`https://nominatim.openstreetmap.org/reverse?${params}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.display_name && pinnedByMap && !addressInput.value.trim() && latInput.value === lat.toFixed(6)) {
+          addressInput.value = data.display_name.split(", ").slice(0, 5).join(", ");
+        }
+      } catch (err) { /* 주소는 없어도 저장할 수 있어요 */ }
     }
 
     function stopMapPickMode() {
@@ -3786,6 +3862,7 @@
     document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
     addPlaceModal.addEventListener("click", e => { if (e.target === addPlaceModal) closeAddModal(); });
     document.getElementById("pickOnMapBtn").addEventListener("click", startMapPickMode);
+    document.getElementById("pickDirectBtn").addEventListener("click", startMapPickMode);
     document.getElementById("cancelPickBtn").addEventListener("click", () => {
       stopMapPickMode();
       openAddModal();

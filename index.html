@@ -749,8 +749,11 @@
 
     .mini-btn:hover { background: var(--brown); color: var(--bg); }
     .home-row { margin: 0 14px 8px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; background: #FFFFFF; border: 1px dashed var(--line); border-radius: 12px; padding: 7px 10px; }
-    .home-row .home-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .home-row button { border: none; background: none; padding: 0; font-size: 12px; color: var(--ink-sub); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+    .home-row .home-label { flex: 1; min-width: 0; line-height: 1.3; }
+    .home-row .home-note { font-size: 10px; color: var(--ink-sub); margin-left: 5px; }
+    .home-row .mini-btn { flex: none; text-decoration: none; color: var(--brown); }
+    .home-row .mini-btn:hover { color: var(--bg); }
+    .home-row button:not(.mini-btn) { border: none; background: none; padding: 0; font-size: 12px; color: var(--ink-sub); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     .home-row button:hover { color: var(--brown); }
     .home-row .home-set { color: var(--brown); text-decoration: none; font-size: 12.5px; }
     .home-pin { width: 26px; height: 26px; z-index: 4; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(101, 45, 23, 0.25)); }
@@ -2025,13 +2028,30 @@
           <rect x="20" y="70" width="8" height="12" rx="4" fill="#C9B38C"/><rect x="92" y="70" width="8" height="12" rx="4" fill="#C9B38C"/>
           <path d="M52 98V80a8 8 0 0 1 16 0v18z" fill="#8A6A4A"/></svg>`,
       lunaFace: `<svg viewBox="0 0 120 120">
-          <rect x="10" y="20" width="22" height="78" fill="#E9B44C"/><rect x="88" y="20" width="22" height="78" fill="#E9B44C"/>
-          <circle cx="60" cy="54" r="34" fill="#F3E4C0"/>
-          <ellipse cx="46" cy="44" rx="6" ry="8" fill="#FBF6EC"/><ellipse cx="74" cy="44" rx="6" ry="8" fill="#FBF6EC"/>
-          <circle cx="46" cy="46" r="3.5" fill="#3E4A5A"/><circle cx="74" cy="46" r="3.5" fill="#3E4A5A"/>
-          <path d="M36 62c8 14 40 14 48 0z" fill="#C9504B"/>
-          <path d="M44 63h32v5H44z" fill="#FBF6EC"/>
-          <path d="M40 98V82a20 20 0 0 1 40 0v16z" fill="#4A3B32"/></svg>`,
+          <path d="M22 8v8M98 8v8" stroke="#9AA2A6" stroke-width="1.5"/>
+          <path d="M12 28c0-8 6-12 10-14 4 2 10 6 10 14z" fill="#A3ABB0"/><path d="M88 28c0-8 6-12 10-14 4 2 10 6 10 14z" fill="#A3ABB0"/>
+          <rect x="10" y="27" width="24" height="3" fill="#F3E7D3"/><rect x="86" y="27" width="24" height="3" fill="#F3E7D3"/>
+          <rect x="13" y="30" width="18" height="16" fill="#A9D3EA"/><rect x="89" y="30" width="18" height="16" fill="#A9D3EA"/>
+          <path d="M18 46V38a4 4 0 0 1 8 0v8z" fill="#E9B44C"/><path d="M94 46V38a4 4 0 0 1 8 0v8z" fill="#E9B44C"/>
+          <rect x="8" y="46" width="104" height="4" fill="#D9473F"/>
+          <path d="M40 46c0-8 9-12 20-12s20 4 20 12z" fill="#F6E9C8" stroke="#D9473F" stroke-width="2"/>
+          <path d="M47 42q3-3 6 0t6 0 6 0 6 0" stroke="#7A5A3C" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <rect x="10" y="50" width="100" height="50" fill="#A9D3EA"/>
+          <rect x="13" y="54" width="18" height="30" rx="2" fill="#3E63B8"/><rect x="89" y="54" width="18" height="30" rx="2" fill="#3E63B8"/>
+          <path d="M16 58h12M16 64h12M16 70h12M16 76h12M92 58h12M92 64h12M92 70h12M92 76h12" stroke="#8FB0E8" stroke-width="1.2" stroke-dasharray="1.5 2"/>
+          <rect x="33" y="52" width="3" height="48" fill="#E9B44C"/><rect x="84" y="52" width="3" height="48" fill="#E9B44C"/>
+          <rect x="10" y="84" width="24" height="16" fill="#D9473F"/><rect x="86" y="84" width="24" height="16" fill="#D9473F"/>
+          <path d="M37 100V78a23 25 0 0 1 46 0v22z" fill="#2F2A3A"/>
+          <path d="M60 54l-2 12h4zM46 58l3 11 3-2zM74 58l-3 11-3-2zM39 67l7 8 2-3zM81 67l-7 8-2-3z" fill="#F2A33C"/>
+          <path d="M53 55l2 12h-3zM67 55l-2 12h3z" fill="#F7D34F"/>
+          <circle cx="60" cy="84" r="17" fill="#F6E9C8"/>
+          <path d="M50 77q4-3 8 0M62 77q4-3 8 0" stroke="#8A6A4A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <circle cx="54" cy="81" r="2.3" fill="#3E7CC9"/><circle cx="66" cy="81" r="2.3" fill="#3E7CC9"/>
+          <circle cx="54.6" cy="80.4" r="0.7" fill="#FFFFFF"/><circle cx="66.6" cy="80.4" r="0.7" fill="#FFFFFF"/>
+          <ellipse cx="49" cy="87" rx="3" ry="1.8" fill="#F4B6A6"/><ellipse cx="71" cy="87" rx="3" ry="1.8" fill="#F4B6A6"/>
+          <path d="M51 90q9 13 18 0z" fill="#C9473F"/>
+          <path d="M53 90.5h14l-1 2H54z" fill="#FFFFFF"/>
+          <rect x="6" y="99" width="108" height="4" rx="2" fill="#E2D6BE"/></svg>`,
       bathingBoxes: `<svg viewBox="0 0 120 120">
           <path d="M6 100q54-16 108 0z" fill="#F0DDB2"/>
           <path d="M10 50l12-12 12 12z" fill="#C9504B"/><rect x="12" y="50" width="20" height="38" fill="#FBF1E0"/><rect x="12" y="50" width="5" height="38" fill="#E26D4F"/><rect x="22" y="50" width="5" height="38" fill="#E26D4F"/>
@@ -2179,7 +2199,7 @@
         up: "Up", down: "Down", remove: "Remove",
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
-        tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "Saved only on this device, never shared", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
+        tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
         tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added",
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
@@ -2207,7 +2227,7 @@
         up: "위로", down: "아래로", remove: "빼기",
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
-        tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장되고 다른 사람에게 보이지 않아요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
+        tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
         tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tAdded: "새 장소를 등록했어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
@@ -3455,7 +3475,8 @@
     const LINE_ICONS = {
       up: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 7.8L6 4.2l3.5 3.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       down: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      x: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`
+      x: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`,
+      edit: `<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.4 9.6l.5-2.2 5.3-5.3a1.1 1.1 0 0 1 1.6 1.6L4.5 9l-2.1.6zM7.3 3l1.7 1.7" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     };
 
     function distKm(a, b) {
@@ -4160,7 +4181,7 @@
       if (!state.home) {
         row.innerHTML = `<button type="button" class="home-set" id="setHomeBtn">🏠 ${t("setHome")}</button>`;
       } else {
-        row.innerHTML = `<span class="home-label" title="${t("homeNote")}">🏠 ${t("homeLabel")}</span><button type="button" id="setHomeBtn">${t("change")}</button><button type="button" id="clearHomeBtn">${t("remove")}</button>`;
+        row.innerHTML = `<span class="home-label">🏠 ${t("homeLabel")}<small class="home-note">${t("homeNote")}</small></span><button type="button" class="mini-btn" id="setHomeBtn" title="${t("change")}" aria-label="${t("change")}">${LINE_ICONS.edit}</button><button type="button" class="mini-btn" id="clearHomeBtn" title="${t("remove")}" aria-label="${t("remove")}">${LINE_ICONS.x}</button>`;
         document.getElementById("clearHomeBtn").onclick = clearHome;
       }
       document.getElementById("setHomeBtn").onclick = () => { setCoursePanel(false); startMapPickMode("home"); };

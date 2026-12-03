@@ -2827,35 +2827,6 @@
       108: "cloche", 109: "sushi", 110: "steak", 111: "souvlaki", 112: "dumpling", 113: "cocktail", 114: "melonBingsu"
     };
 
-    // 같은 그림이 나란히 있어도 달라 보이게 색을 바꿔요
-    const VARIANT_COLORS = {
-      coffee: { from: "#C98A4B", to: ["#C98A4B", "#7FA6C9", "#E26D4F", "#86A894", "#3E3A36", "#C9504B"] },
-      takeaway: { from: "#4A3B32", to: ["#4A3B32", "#5E8F8A", "#C9504B", "#B07A3C"] },
-      espresso: { from: "#C9504B", to: ["#C9504B", "#7FA6C9", "#86A894", "#E9B44C"] },
-      beans: { from: "#C9A77A", to: ["#C9A77A", "#9DBCA8", "#E2A3A0", "#A9BFD3"] },
-      museum: { from: "#D9C39A", to: ["#D9C39A", "#9DBCA8", "#E2A3A0", "#A9BFD3"] },
-      arcade: { from: "#B8CEBE", to: ["#B8CEBE", "#E7C49A", "#C9D6E3"] },
-      church: { from: "#D9C39A", to: ["#D9C39A", "#A9BFD3"] },
-      cake: { from: "#F4B6B6", to: ["#F4B6B6", "#B7D3A0", "#F2C94C"] },
-      gelato: { from: "#F4C2C2", to: ["#F4C2C2", "#C9B2DE"] },
-      pizza: { from: "#C9504B", to: ["#C9504B", "#9BBF5A"] },
-      books: { from: "#C9504B", to: ["#C9504B", "#7FA6C9"] },
-      avoToast: { from: "#F1D7A2", to: ["#F1D7A2", "#EBCB92", "#F5DFB4"] },
-      tree: { from: "#7FA06A", to: ["#7FA06A", "#93B27C"] },
-      graffiti: { from: "#E26D4F", to: ["#E26D4F", "#C9B2DE", "#7FA06A"] },
-      pasta: { from: "#F0BF5C", to: ["#F0BF5C", "#E8A84A", "#F5CF7A"] },
-      ramen: { from: "#2F3E4E", to: ["#2F3E4E", "#C9504B"] },
-      sushi: { from: "#F08C6A", to: ["#F08C6A", "#F2C94C"] },
-      dumpling: { from: "#D9B57A", to: ["#D9B57A", "#C9A06A", "#E2C08A"] },
-      cloche: { from: "#C9B07A", to: ["#C9B07A", "#B9C3C6", "#D7B58A"] },
-      wine: { from: "#9E3B4A", to: ["#9E3B4A", "#E9C46A"] },
-      cocktail: { from: "#F2B1A6", to: ["#F2B1A6", "#A9D3C9"] },
-      souvlaki: { from: "#7FA6C9", to: ["#7FA6C9", "#C9504B"] },
-      pancakes: { from: "#5A6FA8", to: ["#5A6FA8", "#C9504B"] },
-      donut: { from: "#EE9AAE", to: ["#EE9AAE", "#7A4B32"] },
-      skillet: { from: "#D9573F", to: ["#D9573F", "#E39C3E"] },
-      curry: { from: "#E39C3E", to: ["#E39C3E", "#C9573C"] }
-    };
 
 
     // 같은 그림을 쓰는 장소는 색 조합을 따로 줘요 (원래 색 → 새 색)
@@ -2899,6 +2870,13 @@
       14: { "#B9A47E": "#7E8A93", "#D9C39A": "#9AA6AE", "#E6D3AE": "#B9C3C9" },
       37: { "#E26D4F": "#C9B2DE", "#7FA6C9": "#F28C7A", "#F2C94C": "#7FA06A" },
       53: { "#C9504B": "#7FA6C9", "#E9B44C": "#E28A84", "#7FA06A": "#E9B44C" },
+      // 도서관: 책 더미 / 펼친 책 색을 곳마다 다르게
+      135: { "#C9504B": "#9C7FB8", "#E9B44C": "#86B5B0", "#7FA06A": "#E2A3A0", "#6F9A73": "#C9504B", "#E28A84": "#D9CBEA" },
+      136: { "#C9504B": "#E9B44C", "#E9B44C": "#7FA6C9", "#7FA06A": "#C9504B", "#6F9A73": "#4A6FA5", "#E28A84": "#F5D98A" },
+      138: { "#C9504B": "#4F7A5F", "#E9B44C": "#D9B57A", "#7FA06A": "#2F3E4E", "#6F9A73": "#E26D4F", "#E28A84": "#9DBCA8" },
+      134: { "#6F9A73": "#C9504B", "#D7C8A9": "#E2B8A8" },
+      137: { "#6F9A73": "#7FA6C9", "#D7C8A9": "#BFD0DC" },
+      139: { "#6F9A73": "#9E3B4A", "#D7C8A9": "#D9BFA6" },
       // 그 밖의 음식
       82: { "#3E3A36": "#2F3E4E", "#D9573F": "#E39C3E" },
       80: { "#C9DDE3": "#F2D9C0", "#E2D6BE": "#3E3A36" },
@@ -2919,17 +2897,72 @@
       125: { "#3E4A5A": "#5E7FA8" }, // 필립 아일랜드 펭귄은 파란빛 (리틀 블루 펭귄)
     };
 
+    // 사람들이 추가한 장소: 이름·설명·태그의 낱말로 어울리는 그림을 골라요 (위에서부터 먼저 맞는 것)
+    const ART_GUESS = [
+      [/bingsu|빙수/, "melonBingsu"], [/xiao ?long|샤오롱|소룡포/, "xlb"], [/dumpling|dim ?sum|만두|딤섬/, "dumpling"],
+      [/pizza|피자/, "pizza"], [/burger|버거/, "burger"], [/taco|burrito|mexican|타코|부리또|멕시/, "taco"],
+      [/ramen|라멘|라면/, "ramen"], [/sushi|sashimi|스시|초밥|회전/, "sushi"], [/pho\b|noodle|쌀국수|국수|우동|udon/, "noodleBowl"],
+      [/pasta|spaghetti|파스타|스파게티/, "pasta"], [/curry|indian|카레|커리|인도/, "curry"], [/souvlaki|gyro|kebab|greek|수블라키|케밥|그리스/, "souvlaki"],
+      [/paella|spanish|tapas|빠에야|파에야|스페인|타파스/, "paella"], [/lobster|랍스터/, "lobsterRoll"], [/scallop|oyster|가리비|굴\b/, "scallop"],
+      [/duck|오리/, "duck"], [/steak|bbq|barbecue|grill|스테이크|바베큐|고기|갈비|삼겹/, "steak"], [/seafood|fish|해산물|생선|피쉬/, "fish"],
+      [/cocktail|\bbar\b|pub\b|rooftop|칵테일|루프탑|펍/, "cocktail"], [/wine|와인/, "wine"],
+      [/pancake|waffle|팬케이크|와플/, "pancakes"], [/bagel|베이글/, "bagel"], [/croissant|크루아상|크로와상/, "lune"], [/cannoli|카놀리/, "cannoli"],
+      [/donut|doughnut|도넛|도너츠/, "donut"], [/gelato|ice ?cream|젤라또|아이스크림/, "gelato"], [/cake|bakery|dessert|케이크|베이커리|빵집|디저트/, "cake"],
+      [/brunch|toast|avocado|브런치|토스트|아보카도/, "avoToast"], [/matcha|말차|녹차/, "matcha"], [/hot ?choc|핫초코/, "hotChoc"],
+      [/\btea\b|teahouse|찻집|티하우스/, "teapot"], [/pour ?over|filter coffee|핸드드립|드립/, "pourOver"], [/roaster|roastery|beans|로스터|원두/, "beans"],
+      [/espresso|에스프레소/, "espresso"], [/takeaway|take-away|테이크아웃/, "takeaway"],
+      [/library|도서관/, "openBook"], [/book|서점|책방/, "books"], [/university|campus|대학|캠퍼스/, "gradCap"],
+      [/cathedral|church|chapel|성당|교회/, "church"], [/museum|박물관/, "museum"], [/gallery|미술관|갤러리|exhibition|전시/, "exhibition"],
+      [/aquarium|아쿠아리움|수족관/, "fish"], [/penguin|펭귄/, "penguin"], [/\bzoo\b|동물원/, "elephant"],
+      [/beach|해변|바닷가|비치/, "beach"], [/lake|호수|swan|백조/, "swan"], [/park|garden|reserve|공원|정원|식물원/, "tree"],
+      [/lookout|view ?point|전망대/, "lookout"], [/tower|skydeck|타워/, "tower"], [/bridge|다리|브릿지/, "bridge"], [/ferris|wheel|관람차/, "wheel"],
+      [/stadium|oval|arena|경기장|스타디움/, "stadium"], [/street art|graffiti|laneway|그래피티|골목/, "graffiti"], [/arcade|아케이드/, "arcade"],
+      [/market|마켓|시장/, "market"], [/shopping|\bmall\b|쇼핑|백화점/, "shoppingBag"], [/chinatown|lantern|차이나타운|등불/, "lantern"],
+      [/cinema|movie|film|영화|극장/, "filmReel"], [/music|live|gig|concert|음악|공연|라이브/, "guitar"], [/theatre|theater|arts centre|연극|뮤지컬/, "artsSpire"],
+      [/train|railway|기차|철도/, "steamTrain"], [/tram|트램/, "tram"], [/hot ?spring|온천|spa\b|스파/, "hotSpring"], [/kite|연/, "kite"],
+      [/scooter|vespa|스쿠터/, "vespa"], [/jail|gaol|prison|감옥/, "gaol"]
+    ];
+    const guessCache = new Map();
+    function guessArt(place) {
+      const text = [place.name, place.engName, place.desc, ...(place.tags || [])].join(" ").toLowerCase();
+      const k = place.id + "|" + text;
+      if (!guessCache.has(k)) guessCache.set(k, (ART_GUESS.find(([re]) => re.test(text)) || [])[1] || null);
+      return guessCache.get(k);
+    }
+    function artKeyFor(place) {
+      if (ART[place.art]) return place.art;
+      if (place.id >= CUSTOM_ID_START) { const g = guessArt(place); if (g && ART[g]) return g; }
+      return (CATEGORIES[place.category] || CATEGORIES.attraction).art;
+    }
+
+    // 색을 HSL 로 돌려요 (회색·흰색처럼 색이 거의 없는 건 그대로)
+    function rotateHex(hex, deg) {
+      const n = parseInt(hex.slice(1), 16), r = (n >> 16) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      if (sat < 0.2 || l > 0.9 || l < 0.12) return hex;
+      let h = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      h = ((h * 60 + deg) % 360 + 360) % 360;
+      // 사이트 그림처럼 부드럽게: 채도는 낮추고 너무 어두운/밝은 건 가운데로
+      const sat2 = Math.min(sat, 0.42), l2 = Math.min(0.78, Math.max(0.4, l));
+      const c = (1 - Math.abs(2 * l2 - 1)) * sat2, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l2 - c / 2;
+      const [r1, g1, b1] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x] : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+      return "#" + [r1, g1, b1].map(v => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("").toUpperCase();
+    }
+
     function artFor(place) {
-      const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
-      const key = ART[place.art] ? place.art : cat.art;
+      const key = artKeyFor(place);
       let svg = ART[key];
       const swap = PLACE_COLORS[place.id];
       if (swap) {
         svg = svg.replace(/#[0-9A-Fa-f]{6}/g, c => swap[c.toUpperCase()] || c);
-      } else if (place.id >= CUSTOM_ID_START && VARIANT_COLORS[key]) {
-        // 직접 추가한 장소는 번호에 따라 색을 바꿔요
-        const v = VARIANT_COLORS[key];
-        svg = svg.split(v.from).join(v.to[Math.abs(place.id) % v.to.length]);
+      } else if (place.id >= CUSTOM_ID_START) {
+        // 직접 추가한 장소: 같은 그림을 쓰는 추가 장소 중 몇 번째인지에 따라 색을 조금씩(±35°, ±70°…) 돌려서 겹치지 않게 해요
+        // 처음엔 살짝만 바꿔서 피자는 피자처럼 보이고, 같은 그림이 많아질수록 더 많이 바꿔요
+        const rank = state.places.filter(p => p.id >= CUSTOM_ID_START && p.id < place.id && artKeyFor(p) === key).length;
+        const step = Math.floor(rank / 2) + 1;
+        const deg = ((rank % 2 ? -1 : 1) * (step * 35 + Math.floor(rank / 10) * 11) % 360 + 360) % 360;
+        svg = svg.replace(/#[0-9A-Fa-f]{6}/g, c => rotateHex(c.toUpperCase(), deg));
       }
       return svg.replace(/(<svg[^>]*>)/, '$1<g filter="url(#crayon)">').replace(/<\/svg>\s*$/, "</g></svg>");
     }

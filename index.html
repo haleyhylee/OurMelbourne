@@ -1137,6 +1137,7 @@
       .gallery-wrap { bottom: 46px; }
       /* 페이지 표시가 각자 사진 묶음에 붙어 보이게 */
       .g-nav { margin: -24px 0 44px; }
+      .g-famous { gap: 30px; }
       .sheet-pane.gallery-mode .g-fpager { bottom: 22px; }
 
       .place-drawer {
@@ -3710,9 +3711,13 @@
         const used = G_SLOTS.slice(0, pagePhotos.length);
         const span = Math.max(...used.map(([l, , sz]) => l + sz)) - used[0][0];
         const shift = (600 - span) / 2 - used[0][0];
+        // 위아래로도 가운데
+        const minTop = Math.min(...used.map(u => u[1]));
+        const vspan = Math.max(...used.map(([, tp, sz]) => tp + sz)) - minTop;
+        const vshift = ((gStack.clientHeight || 330) - vspan) / 2 - minTop;
         gStack.innerHTML = pagePhotos.map((c, i) => {
           const [left, top, size, rot, z] = G_SLOTS[i];
-          return galleryCard(c, { left: left + shift, top, size, rot, z, label: c.author || t("gPhotoBy"), date: c.date });
+          return galleryCard(c, { left: left + shift, top: top + Math.max(0, vshift), size, rot, z, label: c.author || t("gPhotoBy"), date: c.date });
         }).join("");
       }
       document.getElementById("gPageText").textContent = `${galleryPage + 1} / ${pages}`;
@@ -3731,7 +3736,7 @@
       if (rk === lastFamousRender && gFamous.querySelector(".g-card")) return; // 위쪽만 넘길 땐 그대로 둬요
       lastFamousRender = rk;
       const token = ++famousToken;
-      const sizes = [150, 200, 150], rots = [-3, 2, 4];
+      const sizes = isMobile() ? [136, 180, 136] : [150, 200, 150], rots = [-3, 2, 4];
       gFamous.innerHTML = sizes.map(sz => `<div class="g-skel" style="width:${sz + 22}px;height:${sz + 22}px"></div>`).join("");
       const pool = pickFamous().filter(id => placeById(id));
       const pages = Math.max(1, Math.ceil(pool.length / 3));

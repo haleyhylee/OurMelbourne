@@ -126,15 +126,19 @@
       align-items: center;
       border: 1px solid var(--line);
       border-radius: 999px;
+      height: 20px; /* 전체 화면 아이콘(20px)과 같은 높이 */
       padding: 1px;
       font-size: 11px;
-      line-height: 1.2;
+      line-height: 1;
     }
 
     .lang-toggle button {
       border: none;
       background: none;
-      padding: 1px 6px;
+      height: 100%;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
       font-size: inherit;
       line-height: inherit;
       border-radius: 999px;
@@ -359,6 +363,42 @@
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
     .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
     .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }
+
+    /* 지도 오른쪽 아래 버튼들: 같은 폭(30px)으로 세로 정렬, 사이트 갈색으로 */
+    .maplibregl-ctrl-bottom-right { display: flex; flex-direction: column; align-items: flex-end; }
+    .maplibregl-ctrl-bottom-right .maplibregl-ctrl { margin: 0 16px 10px 0 !important; }
+    .maplibregl-ctrl-group button { width: 30px; height: 30px; }
+    .maplibregl-ctrl-group button:hover { background-color: var(--soft) !important; }
+
+    .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M15 9v12M9 15h12' stroke='%23652D17' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    }
+
+    .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath d='M9 15h12' stroke='%23652D17' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    }
+
+    .maplibregl-ctrl-attrib.maplibregl-compact {
+      min-height: 30px;
+      padding: 2px 30px 2px 8px;
+      border: 1px solid var(--line);
+      border-radius: 15px !important;
+      color: var(--brown);
+    }
+
+    .maplibregl-ctrl-attrib.maplibregl-compact:not(.maplibregl-compact-show) { padding: 0; width: 30px; }
+    .maplibregl-ctrl-attrib a { color: var(--brown) !important; }
+    .maplibregl-ctrl-attrib-button:focus:not(:focus-visible), .maplibregl-ctrl button:focus:not(:focus-visible) { box-shadow: none !important; outline: none !important; }
+
+    .maplibregl-ctrl-attrib-button {
+      width: 28px !important;
+      height: 28px !important;
+      top: 0 !important;
+      right: 0 !important;
+      border-radius: 50% !important;
+      background-color: transparent !important;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='9.5' r='1.3' fill='%23652D17'/%3E%3Cpath d='M14 13v6.5' stroke='%23652D17' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") !important;
+    }
 
     /* 지도 핀: position 은 지도 라이브러리(absolute)에 맡겨요 */
     .map-pin { width: 18px; height: 25px; cursor: pointer; z-index: 2; }
@@ -2817,6 +2857,17 @@
       });
       map.touchZoomRotate.disableRotation();
       map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+
+      // 출처(i) 표시는 접힌 상태로 시작해요
+      const collapseAttribution = () => {
+        const attrib = mapFrame.querySelector(".maplibregl-ctrl-attrib");
+        if (!attrib) return;
+        attrib.classList.remove("maplibregl-compact-show");
+        attrib.removeAttribute("open");
+      };
+      collapseAttribution();
+      map.once("load", collapseAttribution);
+      map.once("idle", collapseAttribution);
 
       map.on("load", () => {
         mapReady = true;

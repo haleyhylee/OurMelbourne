@@ -756,6 +756,7 @@
     .ph-wrap > .input { width: 100%; box-sizing: border-box; }
     .ph-wrap > .ph { position: absolute; top: 50%; transform: translateY(-50%); right: 6px; pointer-events: none; color: #B79A88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ph-wrap > .ph small { font-size: .74em; }
+    @media (min-width: 821px) { .ph-wrap > .ph small { font-size: .66em; letter-spacing: -.2px; } }
     .ph-wrap > .input:not(:placeholder-shown) + .ph { display: none; }
     .art-request .form-hint::before { content: "· "; }
     .art-pending { margin-top: 8px; font-size: 12px; opacity: .7; }

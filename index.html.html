@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>멜버른 일러스트 감성 지도 | Melbourne Sketch Map</title>
+
+  <!-- 파비콘 (인라인 SVG 트램 아이콘) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23FDF6E3' stroke='%23D96B52' stroke-width='4'/%3E%3Crect x='18' y='18' width='28' height='26' rx='6' fill='%236CA38B' stroke='%234A3B32' stroke-width='2.5'/%3E%3Crect x='22' y='23' width='9' height='9' rx='2' fill='%23FFFDF9'/%3E%3Crect x='33' y='23' width='9' height='9' rx='2' fill='%23FFFDF9'/%3E%3Ccircle cx='24' cy='48' r='3' fill='%234A3B32'/%3E%3Ccircle cx='40' cy='48' r='3' fill='%234A3B32'/%3E%3C/svg%3E" />
+
+  <!-- 감성 무료 웹폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Quicksand:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet.js CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <style>
+    :root {
+      --bg-paper: #FDF8F2;
+      --bg-card: #FFFDF9;
+      --ink-main: #4A3B32;
+      --ink-sub: #7D6B5D;
+      --border-sketch: #E4D5C3;
+      --accent-coral: #D96B52;
+      --accent-coral-soft: #FDECE8;
+
+      --cat-food: #F28C74;
+      --cat-food-bg: #FFF0EC;
+      --cat-cafe: #C88D58;
+      --cat-cafe-bg: #FAF1E6;
+      --cat-library: #6CA38B;
+      --cat-library-bg: #ECF5F0;
+      --cat-attraction: #E2A83B;
+      --cat-attraction-bg: #FDF6E3;
+
+      --shadow-soft: 0 10px 30px rgba(74, 59, 50, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Gowun Dodum', 'Quicksand', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      color: var(--ink-main);
+      background-color: var(--bg-paper);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 지도 영역 */
+    #map {
+      width: 100%;
+      height: 100%;
+      background-color: #F4EFE6;
+      z-index: 1;
+    }
+
+    /* 무료 Esri Light Gray 타일에 따뜻한 파스텔 일러스트 색감 입히기 */
+    .leaflet-tile-pane {
+      filter: sepia(0.38) saturate(1.4) hue-rotate(-10deg) brightness(1.01) contrast(0.96);
+    }
+
+    /* 종이 질감 오버레이 (클릭 투과) */
+    .paper-texture-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 400;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Leaflet 줌/저작권 컨트롤 커스텀 */
+    .leaflet-control-zoom {
+      border: 2px solid var(--border-sketch) !important;
+      border-radius: 14px !important;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft) !important;
+      margin-right: 16px !important;
+      margin-bottom: 24px !important;
+    }
+
+    .leaflet-control-zoom a {
+      background-color: var(--bg-card) !important;
+      color: var(--ink-main) !important;
+      border-bottom: 1px dashed var(--border-sketch) !important;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+    }
+
+    .leaflet-control-zoom a:hover {
+      background-color: var(--accent-coral-soft) !important;
+      color: var(--accent-coral) !important;
+    }
+
+    .leaflet-control-attribution {
+      background: rgba(253, 248, 242, 0.82) !important;
+      font-size: 10px !important;
+      color: var(--ink-sub) !important;
+      border-top-left-radius: 8px;
+    }
+
+    /* 커스텀 일러스트 SVG 핀 */
+    .sketch-pin-wrapper {
+      background: transparent;
+      border: none;
+    }
+
+    .sketch-pin {
+      position: relative;
+      width: 44px;
+      height: 52px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      filter: drop-shadow(0 4px 6px rgba(74, 59, 50, 0.22));
+    }
+
+    .sketch-pin:hover,
+    .sketch-pin.active {
+      transform: translateY(-5px) scale(1.12);
+    }
+
+    .pin-badge-order {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFDF9;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 3;
+    }
+
+    .pin-badge-bookmark {
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #FF6B81;
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #FFFDF9;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      z-index: 2;
+    }
+
+    /* 상단 플로팅 헤더 & 필터바 */
+    .top-header {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      z-index: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .brand-pill,
+    .filter-bar,
+    .action-bar {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border: 2px solid var(--border-sketch);
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px 7px 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .brand-pill:hover {
+      transform: translateY(-1px);
+    }
+
+    .brand-title {
+      font-family: 'Gaegu', cursive, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-main);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-sub);
+      letter-spacing: 0.4px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.18s ease;
+    }
+
+    .chip-btn:hover {
+      background: #F6EFE6;
+      color: var(--ink-main);
+    }
+
+    .chip-btn.active {
+      background: var(--ink-main);
+      color: #FFFDF9;
+      font-weight: 600;
+    }
+
+    .chip-btn.active[data-cat="food"] { background: var(--cat-food); }
+    .chip-btn.active[data-cat="cafe"] { background: var(--cat-cafe); }
+    .chip-btn.active[data-cat="library"] { background: var(--cat-library); }
+    .chip-btn.active[data-cat="attraction"] { background: var(--cat-attraction); }
+    .chip-btn.active[data-cat="bookmark"] { background: #E96D7E; }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+    }
+
+    .pill-action-btn {
+      border: 1.5px dashed var(--border-sketch);
+      background: #FFF9F2;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .pill-action-btn:hover {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+    }
+
+    .pill-action-btn.primary {
+      background: var(--accent-coral);
+      border-color: var(--accent-coral);
+      border-style: solid;
+      color: #fff;
+    }
+
+    .pill-action-btn.primary:hover {
+      background: #C45940;
+      border-color: #C45940;
+      color: #fff;
+    }
+
+    .course-count-badge {
+      background: rgba(255, 255, 255, 0.25);
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+    }
+
+    /* 왼쪽 장소 상세 카드 */
+    .place-drawer {
+      position: fixed;
+      top: 80px;
+      left: 14px;
+      bottom: 18px;
+      width: 375px;
+      max-width: calc(100vw - 28px);
+      background: var(--bg-card);
+      border: 2px solid var(--border-sketch);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      z-index: 850;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(-115%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .place-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-banner {
+      position: relative;
+      height: 136px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px dashed var(--border-sketch);
+      overflow: hidden;
+    }
+
+    .drawer-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-sketch);
+      background: rgba(255, 253, 249, 0.92);
+      color: var(--ink-main);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .drawer-close-btn:hover {
+      background: var(--accent-coral);
+      color: #fff;
+      border-color: var(--accent-coral);
+    }
+
+    .drawer-body {
+      padding: 18px 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-sketch) transparent;
+    }
+
+    .place-cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .place-title {
+      font-family: 'Gaegu', cursive, sans-serif;
+      font-size: 27px;
+      line-height: 1.15;
+      color: var(--ink-main);
+    }
+
+    .place-subtitle {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .place-address {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-top: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      line-height: 1.4;
+    }
+
+    .place-desc {
+      margin-top: 14px;
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--ink-main);
+      background: #FAF5EE;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border-sketch);
+    }
+
+    .place-tip {
+      margin-top: 10px;
+      font-size: 12.8px;
+      color: #8A5A36;
+      background: #FDF6E3;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #EFE0B9;
+      line-height: 1.5;
+    }
+
+    .place-actions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-sketch {
+      border: 1.5px solid var(--border-sketch);
+      background: #FFFDF9;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+    }
+
+    .btn-sketch:hover {
+      background: #F6EFE6;
+      transform: translateY(-1px);
+    }
+
+    .btn-sketch.bookmarked {
+      background: #FFF0F2;
+      border-color: #F29CA8;
+      color: #D1495B;
+      font-weight: 700;
+    }
+
+    .btn-sketch.in-course {
+      background: var(--accent-coral-soft);
+      border-color: var(--accent-coral);
+      color: var(--accent-coral);
+      font-weight: 700;
+    }
+
+    .btn-google-maps {
+      grid-column: 1 / -1;
+      background: #4A3B32;
+      border-color: #4A3B32;
+      color: #FFFDF9;
+      font-weight: 600;
+    }
+
+    .btn-google-maps:hover {
+      background: #332720;
+      color: #FFFDF9;
+    }
+
+    /* 댓글 UI 섹션 */
+    .comments-section {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 2px dashed var(--border-sketch);
+    }
+
+    .section-heading {
+      font-family: 'Gaegu', cursive, sans-serif;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .ext-badge {
+      font-family: 'Gowun Dodum', sans-serif;
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EFE7DC;
+      color: var(--ink-sub);
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .comment-item {
+      background: #FCF9F4;
+      border: 1px solid #EAE0D3;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 13px;
+    }
+
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      margin-bottom: 3px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .comment-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      background: #FAF5EE;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-sketch);
+    }
+
+    .input-sketch {
+      width: 100%;
+      border: 1.5px solid var(--border-sketch);
+      background: #FFFDF9;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink-main);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .input-sketch:focus {
+      border-color: var(--accent-coral);
+    }
+
+    .comment-form-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    /* 오른쪽 나만의 코스 패널 */
+    .course-panel {
+      position: fixed;
+      top: 80px;
+      right: 14px;
+      width: 320px;
+      max-width: calc(100vw - 28px);
+      max-height: calc(100vh - 110px);
+      background: var(--bg-card);
+      border: 2px solid var(--border-sketch);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      z-index: 840;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(115%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .course-panel.open {
+      transform: translateX(0);
+    }
+
+    .course-header {
+      padding: 15px 18px;
+      background: #FAF3E8;
+      border-bottom: 2px dashed var(--border-sketch);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .course-title {
+      font-family: 'Gaegu', cursive, sans-serif;
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .course-stats {
+      font-size: 12px;
+      color: var(--ink-sub);
+      margin-top: 2px;
+    }
+
+    .course-list {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .course-empty {
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--ink-sub);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .course-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFDF9;
+      border: 1.5px solid var(--border-sketch);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .course-item:hover {
+      border-color: var(--accent-coral);
+    }
+
+    .course-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      color: #fff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .course-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .course-item-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .course-item-cat {
+      font-size: 11px;
+      color: var(--ink-sub);
+    }
+
+    .course-item-controls {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .mini-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid var(--border-sketch);
+      background: #FAF5EE;
+      color: var(--ink-main);
+      font-size: 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--accent-coral-soft);
+      color: var(--accent-coral);
+    }
+
+    .course-footer {
+      padding: 12px 14px 14px;
+      border-top: 2px dashed var(--border-sketch);
+      background: #FCF9F4;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* 장소 추가 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 59, 50, 0.42);
+      backdrop-filter: blur(3px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      background: var(--bg-card);
+      border: 2.5px solid var(--border-sketch);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 50px rgba(74, 59, 50, 0.25);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      background: #FAF3E8;
+      border-bottom: 2px dashed var(--border-sketch);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-title {
+      font-family: 'Gaegu', cursive, sans-serif;
+      font-size: 24px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .coord-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .sheet-note {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      background: #FAF5EE;
+      border: 1px dashed var(--border-sketch);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    /* 지도에서 위치 찍기 안내 배너 */
+    .pick-banner {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1100;
+      background: var(--ink-main);
+      color: #FFFDF9;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .pick-banner.active {
+      display: flex;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 20px);
+      background: rgba(74, 59, 50, 0.94);
+      color: #FFFDF9;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 1200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: var(--shadow-soft);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* 모바일 반응형 */
+    @media (max-width: 768px) {
+      .top-header {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        gap: 7px;
+      }
+
+      .brand-pill {
+        padding: 6px 12px;
+      }
+      .brand-title { font-size: 18px; }
+      .brand-sub { display: none; }
+
+      .filter-bar {
+        order: 3;
+        width: 100%;
+      }
+
+      .place-drawer {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+        height: 68vh;
+        transform: translateY(115%);
+      }
+
+      .place-drawer.open {
+        transform: translateY(0);
+      }
+
+      .course-panel {
+        top: 116px;
+        right: 10px;
+        left: 10px;
+        width: auto;
+        max-width: none;
+        max-height: calc(100vh - 134px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Leaflet 지도 -->
+  <div id="map"></div>
+  <div class="paper-texture-overlay"></div>
+
+  <!-- 상단 컨트롤 바 -->
+  <header class="top-header">
+    <div class="brand-pill" id="recenterBtn" title="멜버른 CBD 중심으로 이동">
+      <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+        <circle cx="32" cy="32" r="30" fill="#FDF6E3" stroke="#D96B52" stroke-width="3.5"/>
+        <rect x="18" y="18" width="28" height="24" rx="6" fill="#6CA38B" stroke="#4A3B32" stroke-width="2.5"/>
+        <path d="M26 18L32 11L38 18" stroke="#4A3B32" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="22" y="23" width="8.5" height="8" rx="2" fill="#FFFDF9"/>
+        <rect x="33.5" y="23" width="8.5" height="8" rx="2" fill="#FFFDF9"/>
+        <circle cx="24" cy="46" r="2.8" fill="#4A3B32"/>
+        <circle cx="40" cy="46" r="2.8" fill="#4A3B32"/>
+      </svg>
+      <div>
+        <div class="brand-title">멜버른 감성 지도</div>
+        <div class="brand-sub">MELBOURNE SKETCH MAP</div>
+      </div>
+    </div>
+
+    <nav class="filter-bar" id="filterBar" aria-label="카테고리 필터">
+      <button class="chip-btn active" data-cat="all">✨ 전체</button>
+      <button class="chip-btn" data-cat="food">🍝 맛집</button>
+      <button class="chip-btn" data-cat="cafe">🥐 카페</button>
+      <button class="chip-btn" data-cat="library">📚 도서관</button>
+      <button class="chip-btn" data-cat="attraction">🚋 명소</button>
+      <button class="chip-btn" data-cat="bookmark">❤️ 북마크</button>
+    </nav>
+
+    <div class="action-bar">
+      <button class="pill-action-btn" id="openAddModalBtn">＋ 장소 추가</button>
+      <button class="pill-action-btn primary" id="toggleCourseBtn">
+        🗺️ 나만의 코스 <span class="course-count-badge" id="courseCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 왼쪽/하단 장소 상세 카드 -->
+  <aside class="place-drawer" id="placeDrawer" aria-hidden="true">
+    <div class="drawer-banner" id="drawerBanner">
+      <button class="drawer-close-btn" id="closeDrawerBtn" title="닫기">✕</button>
+      <div id="drawerIllustration"></div>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- 오른쪽 나만의 코스 패널 -->
+  <aside class="course-panel" id="coursePanel" aria-hidden="true">
+    <div class="course-header">
+      <div>
+        <div class="course-title">나만의 멜버른 코스 ✏️</div>
+        <div class="course-stats" id="courseStats">장소를 눌러 코스에 추가해보세요</div>
+      </div>
+      <button class="mini-icon-btn" id="closeCourseBtn" title="닫기">✕</button>
+    </div>
+    <div class="course-list" id="courseList"></div>
+    <div class="course-footer">
+      <button class="btn-sketch in-course" id="shareCourseBtn">🔗 코스 URL 복사해 공유하기</button>
+      <button class="btn-sketch" id="clearCourseBtn">🗑️ 코스 비우기</button>
+    </div>
+  </aside>
+
+  <!-- 장소 추가 모달 -->
+  <div class="modal-backdrop" id="addPlaceModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">새 멜버른 스팟 추가하기 📮</div>
+        <button class="mini-icon-btn" id="closeAddModalBtn">✕</button>
+      </div>
+      <form class="modal-body" id="addPlaceForm">
+        <div class="sheet-note">
+          💡 외부 API 키 없이 브라우저(<code>localStorage</code>)에 바로 저장됩니다.
+          추후 구글 시트(Apps Script) 웹 앱을 연결해 공용 제보함으로 확장할 수 있도록 설계된 UI입니다.
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newPlaceName">장소 이름 *</label>
+          <input class="input-sketch" id="newPlaceName" type="text" placeholder="예: Patricia Coffee Brewers" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newPlaceCat">카테고리 *</label>
+          <select class="input-sketch" id="newPlaceCat">
+            <option value="cafe">🥐 카페 (Cafe)</option>
+            <option value="food">🍝 맛집 (Restaurant)</option>
+            <option value="library">📚 도서관 (Library)</option>
+            <option value="attraction">🚋 명소 (Attraction)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">위치 좌표 (위도 / 경도) *</label>
+          <div class="coord-row">
+            <input class="input-sketch" id="newPlaceLat" type="number" step="any" placeholder="-37.8136" required />
+            <input class="input-sketch" id="newPlaceLng" type="number" step="any" placeholder="144.9631" required />
+            <button type="button" class="pill-action-btn" id="pickOnMapBtn">📍 지도에서 찍기</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newPlaceAddress">주소</label>
+          <input class="input-sketch" id="newPlaceAddress" type="text" placeholder="예: 493-495 Little Bourke St, Melbourne" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newPlaceDesc">감성 한줄 소개 *</label>
+          <textarea class="input-sketch" id="newPlaceDesc" rows="3" placeholder="이 장소만의 분위기나 추천 이유를 적어주세요!" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="newPlaceTip">꿀팁 / 추천 메뉴</label>
+          <input class="input-sketch" id="newPlaceTip" type="text" placeholder="예: 오전 10시 전에 가면 대기가 적어요" />
+        </div>
+
+        <button type="submit" class="btn-sketch btn-google-maps" style="margin-top: 4px;">
+          ✨ 지도에 장소 등록하기
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 지도에서 위치 찍기 안내 배너 -->
+  <div class="pick-banner" id="pickBanner">
+    <span>📍 지도에서 원하는 위치를 클릭하세요!</span>
+    <button class="mini-icon-btn" id="cancelPickBtn" style="width:auto;padding:2px 10px;">취소</button>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Leaflet.js -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <script>
+    // =========================================================================
+    // [1] 카테고리 테마 & 귀여운 일러스트 SVG 핀/배너
+    // =========================================================================
+    const CATEGORIES = {
+      food: {
+        label: "맛집",
+        emoji: "🍝",
+        color: "#F28C74",
+        bg: "#FFF0EC",
+        pinIcon: `
+          <path d="M17 15v8c0 1.8 1.5 3 3 3v8M20 15v7M23 15v8c0 1.8-1.5 3-3 3" stroke="#4A3B32" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M29 15c2.2 0 3 2.5 3 5.5 0 2.2-1 3.5-2 3.8V34" stroke="#4A3B32" stroke-width="2" stroke-linecap="round" fill="none"/>
+        `,
+        bannerSvg: `
+          <svg width="220" height="110" viewBox="0 0 220 110" fill="none">
+            <circle cx="110" cy="58" r="42" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.5"/>
+            <circle cx="110" cy="58" r="32" fill="#FFE0D6" stroke="#F28C74" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M92 60c4-12 32-12 36 0" fill="#F6C26B" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M88 60c0 11 10 17 22 17s22-6 22-17H88z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.2"/>
+            <circle cx="105" cy="53" r="3.5" fill="#D96B52"/>
+            <circle cx="116" cy="54" r="3" fill="#6CA38B"/>
+            <path d="M62 38v22M58 38v9c0 3 4 4 4 4s4-1 4-4v-9" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M158 38c3.5 0 4.5 5 4.5 9.5 0 3-1.5 5-3 5.5V72" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M100 32c0-4 3-5 3-8M112 30c0-4 3-5 3-8" stroke="#D96B52" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      cafe: {
+        label: "카페",
+        emoji: "🥐",
+        color: "#C88D58",
+        bg: "#FAF1E6",
+        pinIcon: `
+          <path d="M16 21h14v7a7 7 0 0 1-14 0v-7z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2"/>
+          <path d="M30 22h2.2a2.8 2.8 0 0 1 0 5.6H30" stroke="#4A3B32" stroke-width="2" fill="none"/>
+          <path d="M20 17c0-2 1.5-2.5 1.5-4M25 17c0-2 1.5-2.5 1.5-4" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round"/>
+        `,
+        bannerSvg: `
+          <svg width="220" height="110" viewBox="0 0 220 110" fill="none">
+            <ellipse cx="110" cy="83" rx="46" ry="8" fill="#EADBC8"/>
+            <path d="M74 44h48v20c0 12-10.7 20-24 20s-24-8-24-20V44z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.5"/>
+            <path d="M122 49h7c4.5 0 8 3.5 8 8s-3.5 8-8 8h-7" stroke="#4A3B32" stroke-width="2.5"/>
+            <path d="M80 44c0-5 36-5 36 0" fill="#C88D58"/>
+            <path d="M98 24c-2 4 3 6 1 10M108 22c-2 4 3 6 1 10" stroke="#C88D58" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M140 78c4-11 22-14 31-5 3 3 2 9-4 11-9 3-21 1-27-6z" fill="#F2BA6D" stroke="#4A3B32" stroke-width="2.2"/>
+            <path d="M149 71l4 8M157 69l4 9" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        `
+      },
+      library: {
+        label: "도서관",
+        emoji: "📚",
+        color: "#6CA38B",
+        bg: "#ECF5F0",
+        pinIcon: `
+          <path d="M14 18c4-1 7 0 9 2 2-2 5-3 9-2v14c-4-1-7 0-9 2-2-2-5-3-9-2V18z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M23 20v14" stroke="#4A3B32" stroke-width="1.8"/>
+          <path d="M27 17v6l2-1.5L31 23v-6" fill="#D96B52"/>
+        `,
+        bannerSvg: `
+          <svg width="220" height="110" viewBox="0 0 220 110" fill="none">
+            <path d="M62 78c18-6 34-4 48 4 14-8 30-10 48-4V34c-18-6-34-4-48 4-14-8-30-10-48-4v44z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M110 38v44" stroke="#4A3B32" stroke-width="2.2"/>
+            <path d="M72 44c10-2 20-1 28 3M72 54c10-2 20-1 28 3M72 64c10-2 20-1 28 3" stroke="#6CA38B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M120 47c8-4 18-5 28-3M120 57c8-4 18-5 28-3M120 67c8-4 18-5 28-3" stroke="#6CA38B" stroke-width="2" stroke-linecap="round"/>
+            <path d="M134 32v18l5-4 5 4V32" fill="#D96B52" stroke="#4A3B32" stroke-width="1.8"/>
+            <circle cx="110" cy="22" r="5" fill="#E2A83B" stroke="#4A3B32" stroke-width="1.8"/>
+          </svg>
+        `
+      },
+      attraction: {
+        label: "명소",
+        emoji: "🚋",
+        color: "#E2A83B",
+        bg: "#FDF6E3",
+        pinIcon: `
+          <rect x="16" y="16" width="14" height="14" rx="3.5" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2"/>
+          <path d="M19 16l4-3.5L27 16" stroke="#4A3B32" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="18.5" y="19" width="4" height="4" rx="1" fill="#E2A83B"/>
+          <rect x="23.5" y="19" width="4" height="4" rx="1" fill="#E2A83B"/>
+          <circle cx="19.5" cy="32.5" r="1.5" fill="#4A3B32"/>
+          <circle cx="26.5" cy="32.5" r="1.5" fill="#4A3B32"/>
+        `,
+        bannerSvg: `
+          <svg width="220" height="110" viewBox="0 0 220 110" fill="none">
+            <line x1="44" y1="84" x2="176" y2="84" stroke="#4A3B32" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M96 22l14-9 14 9" stroke="#4A3B32" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="64" y="24" width="92" height="54" rx="12" fill="#6CA38B" stroke="#4A3B32" stroke-width="2.5"/>
+            <rect x="64" y="54" width="92" height="12" fill="#E2A83B" stroke="#4A3B32" stroke-width="2"/>
+            <rect x="74" y="32" width="19" height="16" rx="3" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2"/>
+            <rect x="100.5" y="32" width="19" height="16" rx="3" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2"/>
+            <rect x="127" y="32" width="19" height="16" rx="3" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2"/>
+            <circle cx="84" cy="81" r="6" fill="#4A3B32"/>
+            <circle cx="136" cy="81" r="6" fill="#4A3B32"/>
+            <circle cx="110" cy="60" r="3" fill="#FFFDF9"/>
+          </svg>
+        `
+      }
+    };
+
+    function createPinSvg(categoryKey) {
+      const cat = CATEGORIES[categoryKey] || CATEGORIES.attraction;
+      return `
+        <svg width="44" height="52" viewBox="0 0 46 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23 2C11.954 2 3 10.954 3 22c0 13.5 16.2 27.6 18.7 29.7a2 2 0 0 0 2.6 0C26.8 49.6 43 35.5 43 22 43 10.954 34.046 2 23 2z" fill="#FFFDF9" stroke="#4A3B32" stroke-width="2.4"/>
+          <circle cx="23" cy="22" r="16" fill="${cat.color}" opacity="0.28"/>
+          <circle cx="23" cy="22" r="14" fill="${cat.color}"/>
+          <g transform="translate(0, -1)">
+            ${cat.pinIcon}
+          </g>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // [2] 멜버른 실제 명소 6곳 기본 데이터
+    // =========================================================================
+    const DEFAULT_PLACES = [
+      {
+        id: 1,
+        name: "빅토리아 주립 도서관",
+        engName: "State Library Victoria",
+        category: "library",
+        lat: -37.8098,
+        lng: 144.9651,
+        address: "328 Swanston St, Melbourne VIC 3000",
+        desc: "팔각형 돔 천장이 압도적인 라 트로브 리딩 룸(La Trobe Reading Room)이 있는 멜버른의 지적인 랜드마크. 앞 잔디밭에 앉아 커피 마시며 쉬기에도 참 평화로워요.",
+        tip: "엘리베이터를 타고 4~6층 발코니로 올라가면 대칭이 완벽한 돔 전경을 내려다볼 수 있어요!"
+      },
+      {
+        id: 2,
+        name: "룬 크로아상 CBD",
+        engName: "Lune Croissanterie Melbourne CBD",
+        category: "cafe",
+        lat: -37.8153,
+        lng: 144.9691,
+        address: "Shop 16, 161 Collins St (Enter via Russell St), Melbourne VIC 3000",
+        desc: "뉴욕타임즈가 '세계 최고의 크루아상'으로 극찬한 멜버른 대표 베이커리. 전직 항공우주 엔지니어가 설계한 바삭하고 정교한 페이스트리 결을 만날 수 있어요.",
+        tip: "아몬드 크루아상과 트래디셔널 크루아상, 따뜻한 플랫 화이트 조합을 강추합니다."
+      },
+      {
+        id: 3,
+        name: "퀸 빅토리아 마켓",
+        engName: "Queen Victoria Market",
+        category: "attraction",
+        lat: -37.8076,
+        lng: 144.9568,
+        address: "Queen St, Melbourne VIC 3000",
+        desc: "140년 넘는 역사를 간직한 남반구 최대 규모의 재래시장. 갓 구운 베이커리와 신선한 로컬 과일, 아기자기한 수공예 기념품을 구경하는 재미가 쏠쏠해요.",
+        tip: "마켓 명물 '아메리칸 도넛 키친'의 따뜻한 라즈베리 잼 도넛을 놓치지 마세요!"
+      },
+      {
+        id: 4,
+        name: "플린더스 스트리트 역",
+        engName: "Flinders Street Railway Station",
+        category: "attraction",
+        lat: -37.8183,
+        lng: 144.9670,
+        address: "Flinders St, Melbourne VIC 3000",
+        desc: "버터빛 노란 외벽과 초록빛 구리 돔이 어우러진 멜버른의 심장. 정문 시계탑 아래에서 친구를 만나는 'Meet under the clocks' 문화로도 사랑받는 곳이에요.",
+        tip: "해 질 녘 맞은편 페더레이션 스퀘어나 프린세스 브리지에서 바라보는 야경이 예술이에요."
+      },
+      {
+        id: 5,
+        name: "친친",
+        engName: "Chin Chin",
+        category: "food",
+        lat: -37.8156,
+        lng: 144.9704,
+        address: "125 Flinders Ln, Melbourne VIC 3000",
+        desc: "감각적인 골목 플린더스 레인의 활기찬 에너지를 그대로 담은 모던 타이 레스토랑. 유쾌한 핑크 네온사인 아래에서 톡 쏘는 동남아 퓨전 요리를 즐길 수 있어요.",
+        tip: "줄이 길다면 저녁 피크 타임을 살짝 피해 방문하거나 1층 바(GoGo Bar) 웨이팅을 활용해보세요."
+      },
+      {
+        id: 6,
+        name: "티포 00",
+        engName: "Tipo 00",
+        category: "food",
+        lat: -37.8136,
+        lng: 144.9620,
+        address: "361 Little Bourke St, Melbourne VIC 3000",
+        desc: "리틀 버크 스트리트의 작고 아담한 생면 파스타 성지. 매일 아침 직접 뽑아내는 쫄깃한 수제 파스타와 시그니처 디저트 '티포미수(Tipomisù)'로 늘 사랑받아요.",
+        tip: "오징어 먹물 탈리올리니와 오리 라구 뇨끼는 멜버른 미식가들의 부동의 인기 메뉴!"
+      }
+    ];
+
+    const DEFAULT_COMMENTS = {
+      1: [
+        { author: "멜버른산책자", text: "비 오는 날 돔 아래 앉아 책 읽으면 시간 가는 줄 몰라요 📖", date: "2026.11.12" }
+      ],
+      2: [
+        { author: "크루아상러버", text: "아침 8시 30분쯤 가니까 갓 나온 아몬드 크루아상 바로 겟!", date: "2026.11.20" }
+      ],
+      4: [
+        { author: "트램여행", text: "35번 무료 시티 서클 트램 타고 지나가며 사진 찍기 좋아요 🚋", date: "2026.11.25" }
+      ]
+    };
+
+    // =========================================================================
+    // [3] 로컬 상태 관리 (localStorage & URL 파라미터 ?course=1,2,3)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      BOOKMARKS: "melb_sketch_bookmarks_v1",
+      COURSE: "melb_sketch_course_v1",
+      CUSTOM_PLACES: "melb_sketch_custom_places_v1",
+      COMMENTS: "melb_sketch_comments_v1"
+    };
+
+    const state = {
+      places: [],
+      bookmarks: new Set(),
+      course: [],
+      comments: {},
+      activeCategory: "all",
+      selectedPlaceId: null,
+      isPickMode: false
+    };
+
+    function safeJsonParse(raw, fallback) {
+      try {
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function loadState() {
+      const customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
+      state.places = [...DEFAULT_PLACES, ...customPlaces];
+
+      const savedBookmarks = safeJsonParse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS), []);
+      state.bookmarks = new Set(savedBookmarks);
+
+      const savedComments = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COMMENTS), null);
+      state.comments = savedComments || JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const courseParam = urlParams.get("course");
+      if (courseParam) {
+        const parsedIds = courseParam
+          .split(",")
+          .map(s => Number(s.trim()))
+          .filter(id => state.places.some(p => p.id === id));
+        state.course = [...new Set(parsedIds)];
+        localStorage.setItem(STORAGE_KEYS.COURSE, JSON.stringify(state.course));
+      } else {
+        const savedCourse = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COURSE), []);
+        state.course = savedCourse.filter(id => state.places.some(p => p.id === id));
+      }
+    }
+
+    function saveBookmarks() {
+      localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify([...state.bookmarks]));
+    }
+
+    function saveCourse() {
+      localStorage.setItem(STORAGE_KEYS.COURSE, JSON.stringify(state.course));
+    }
+
+    function saveComments() {
+      localStorage.setItem(STORAGE_KEYS.COMMENTS, JSON.stringify(state.comments));
+    }
+
+    function saveCustomPlace(place) {
+      const customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
+      customPlaces.push(place);
+      localStorage.setItem(STORAGE_KEYS.CUSTOM_PLACES, JSON.stringify(customPlaces));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // =========================================================================
+    // [4] Leaflet 지도 & API 키 없는 무료 Esri Light Gray 타일 초기화
+    // =========================================================================
+    const MELBOURNE_CBD = [-37.8136, 144.9631];
+    const map = L.map("map", {
+      center: MELBOURNE_CBD,
+      zoom: 15,
+      zoomControl: false
+    });
+
+    L.control.zoom({ position: "bottomright" }).addTo(map);
+
+    // 기본 미니멀 지도 배경 (API 키 불필요)
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
+      attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxNativeZoom: 16,
+      maxZoom: 19
+    }).addTo(map);
+
+    // 도로명·지명 라벨 레이어 (API 키 불필요)
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {
+      maxNativeZoom: 16,
+      maxZoom: 19,
+      opacity: 0.92
+    }).addTo(map);
+
+    const markersLayer = L.layerGroup().addTo(map);
+    const courseLineLayer = L.layerGroup().addTo(map);
+
+    // =========================================================================
+    // [5] 마커 & 코스 점선 렌더링
+    // =========================================================================
+    function getFilteredPlaces() {
+      if (state.activeCategory === "all") return state.places;
+      if (state.activeCategory === "bookmark") {
+        return state.places.filter(p => state.bookmarks.has(p.id));
+      }
+      return state.places.filter(p => p.category === state.activeCategory);
+    }
+
+    function renderMarkers() {
+      markersLayer.clearLayers();
+      const visiblePlaces = getFilteredPlaces();
+
+      visiblePlaces.forEach(place => {
+        const orderIndex = state.course.indexOf(place.id);
+        const isBookmarked = state.bookmarks.has(place.id);
+        const isActive = state.selectedPlaceId === place.id;
+
+        const html = `
+          <div class="sketch-pin ${isActive ? "active" : ""}">
+            ${createPinSvg(place.category)}
+            ${isBookmarked ? `<span class="pin-badge-bookmark" title="북마크됨">♥</span>` : ""}
+            ${orderIndex !== -1 ? `<span class="pin-badge-order">${orderIndex + 1}</span>` : ""}
+          </div>
+        `;
+
+        const icon = L.divIcon({
+          className: "sketch-pin-wrapper",
+          html,
+          iconSize: [44, 52],
+          iconAnchor: [22, 50]
+        });
+
+        const marker = L.marker([place.lat, place.lng], { icon });
+        marker.bindTooltip(escapeHtml(place.name), {
+          direction: "top",
+          offset: [0, -46],
+          opacity: 0.92
+        });
+
+        marker.on("click", () => {
+          if (state.isPickMode) return;
+          openPlaceDrawer(place.id);
+        });
+
+        marker.addTo(markersLayer);
+      });
+    }
+
+    function renderCourseLine() {
+      courseLineLayer.clearLayers();
+      const coords = state.course
+        .map(id => state.places.find(p => p.id === id))
+        .filter(Boolean)
+        .map(p => [p.lat, p.lng]);
+
+      if (coords.length >= 2) {
+        L.polyline(coords, {
+          color: "#FFFDF9",
+          weight: 7,
+          opacity: 0.9,
+          lineCap: "round",
+          lineJoin: "round"
+        }).addTo(courseLineLayer);
+
+        L.polyline(coords, {
+          color: "#D96B52",
+          weight: 3.5,
+          opacity: 0.92,
+          dashArray: "8, 10",
+          lineCap: "round",
+          lineJoin: "round"
+        }).addTo(courseLineLayer);
+      }
+    }
+
+    function calcCourseDistanceKm() {
+      const pts = state.course
+        .map(id => state.places.find(p => p.id === id))
+        .filter(Boolean);
+      let total = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const R = 6371;
+        const dLat = ((pts[i + 1].lat - pts[i].lat) * Math.PI) / 180;
+        const dLng = ((pts[i + 1].lng - pts[i].lng) * Math.PI) / 180;
+        const a =
+          Math.sin(dLat / 2) ** 2 +
+          Math.cos((pts[i].lat * Math.PI) / 180) *
+            Math.cos((pts[i + 1].lat * Math.PI) / 180) *
+            Math.sin(dLng / 2) ** 2;
+        total += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      }
+      return total;
+    }
+
+    // =========================================================================
+    // [6] 장소 상세 카드
+    // =========================================================================
+    const placeDrawer = document.getElementById("placeDrawer");
+    const drawerBanner = document.getElementById("drawerBanner");
+    const drawerIllustration = document.getElementById("drawerIllustration");
+    const drawerBody = document.getElementById("drawerBody");
+
+    function openPlaceDrawer(placeId) {
+      const place = state.places.find(p => p.id === placeId);
+      if (!place) return;
+
+      state.selectedPlaceId = placeId;
+      renderMarkers();
+
+      const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
+      const isBookmarked = state.bookmarks.has(place.id);
+      const courseOrder = state.course.indexOf(place.id);
+      const inCourse = courseOrder !== -1;
+
+      const googleMapsDirectionsUrl = `https://www.google.com/maps/dir//${place.lat},${place.lng}`;
+
+      drawerBanner.style.backgroundColor = cat.bg;
+      drawerIllustration.innerHTML = cat.bannerSvg;
+
+      const comments = state.comments[place.id] || [];
+
+      drawerBody.innerHTML = `
+        <span class="place-cat-tag" style="background:${cat.bg}; color:${cat.color}; border:1px solid ${cat.color}44;">
+          ${cat.emoji} ${cat.label}
+        </span>
+        <h2 class="place-title">${escapeHtml(place.name)}</h2>
+        ${place.engName ? `<div class="place-subtitle">${escapeHtml(place.engName)}</div>` : ""}
+        ${place.address ? `<div class="place-address"><span>📍</span><span>${escapeHtml(place.address)}</span></div>` : ""}
+
+        <div class="place-desc">${escapeHtml(place.desc)}</div>
+        ${place.tip ? `<div class="place-tip">💡 <strong>소소한 팁:</strong> ${escapeHtml(place.tip)}</div>` : ""}
+
+        <div class="place-actions-grid">
+          <button class="btn-sketch ${isBookmarked ? "bookmarked" : ""}" id="drawerBookmarkBtn">
+            ${isBookmarked ? "❤️ 북마크됨" : "🤍 북마크"}
+          </button>
+          <button class="btn-sketch ${inCourse ? "in-course" : ""}" id="drawerCourseBtn">
+            ${inCourse ? `✅ 코스 ${courseOrder + 1}번 (제거)` : "➕ 나만의 코스에 담기"}
+          </button>
+          <a class="btn-sketch btn-google-maps" href="${googleMapsDirectionsUrl}" target="_blank" rel="noopener noreferrer">
+            🧭 구글 지도로 길찾기
+          </a>
+        </div>
+
+        <section class="comments-section">
+          <div class="section-heading">
+            <span>방문자 한줄 메모 💬</span>
+            <span class="ext-badge">로컬 저장 · 시트 확장 가능</span>
+          </div>
+          <div class="comment-list" id="commentList">
+            ${
+              comments.length
+                ? comments
+                    .map(
+                      c => `
+                <div class="comment-item">
+                  <div class="comment-meta">
+                    <span class="comment-author">${escapeHtml(c.author)}</span>
+                    <span>${escapeHtml(c.date)}</span>
+                  </div>
+                  <div>${escapeHtml(c.text)}</div>
+                </div>
+              `
+                    )
+                    .join("")
+                : `<div style="font-size:12.5px; color:var(--ink-sub); padding:6px 2px;">아직 메모가 없어요. 첫 번째 감상을 남겨보세요!</div>`
+            }
+          </div>
+          <form class="comment-form" id="commentForm">
+            <div class="comment-form-row">
+              <input class="input-sketch" id="commentAuthor" type="text" placeholder="닉네임" style="max-width:110px;" required />
+              <input class="input-sketch" id="commentText" type="text" placeholder="이 장소에 대한 감상을 남겨주세요" required />
+            </div>
+            <button type="submit" class="btn-sketch" style="padding:7px 10px; background:#FFFDF9;">✍️ 메모 남기기</button>
+          </form>
+        </section>
+      `;
+
+      document.getElementById("drawerBookmarkBtn").onclick = () => toggleBookmark(place.id);
+      document.getElementById("drawerCourseBtn").onclick = () => toggleCoursePlace(place.id);
+      document.getElementById("commentForm").onsubmit = e => {
+        e.preventDefault();
+        const author = document.getElementById("commentAuthor").value.trim();
+        const text = document.getElementById("commentText").value.trim();
+        if (!author || !text) return;
+        addComment(place.id, author, text);
+      };
+
+      placeDrawer.classList.add("open");
+      placeDrawer.setAttribute("aria-hidden", "false");
+      map.panTo([place.lat, place.lng], { animate: true });
+    }
+
+    function closePlaceDrawer() {
+      placeDrawer.classList.remove("open");
+      placeDrawer.setAttribute("aria-hidden", "true");
+      state.selectedPlaceId = null;
+      renderMarkers();
+    }
+
+    function toggleBookmark(placeId) {
+      if (state.bookmarks.has(placeId)) {
+        state.bookmarks.delete(placeId);
+        showToast("북마크에서 해제했어요.");
+      } else {
+        state.bookmarks.add(placeId);
+        showToast("❤️ 북마크에 저장했어요!");
+      }
+      saveBookmarks();
+      renderMarkers();
+      if (state.selectedPlaceId === placeId) {
+        openPlaceDrawer(placeId);
+      }
+    }
+
+    function addComment(placeId, author, text) {
+      const today = new Date();
+      const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+      const newComment = { author, text, date: dateStr };
+
+      if (!state.comments[placeId]) state.comments[placeId] = [];
+      state.comments[placeId].unshift(newComment);
+      saveComments();
+
+      showToast("💬 소중한 메모가 등록되었어요!");
+      openPlaceDrawer(placeId);
+    }
+
+    // =========================================================================
+    // [7] 나만의 코스 패널 & URL 공유 (?course=1,2,3)
+    // =========================================================================
+    const coursePanel = document.getElementById("coursePanel");
+    const courseListEl = document.getElementById("courseList");
+    const courseStatsEl = document.getElementById("courseStats");
+    const courseCountBadge = document.getElementById("courseCountBadge");
+
+    function toggleCoursePlace(placeId) {
+      const idx = state.course.indexOf(placeId);
+      if (idx === -1) {
+        state.course.push(placeId);
+        showToast("🗺️ 코스에 추가했어요!");
+      } else {
+        state.course.splice(idx, 1);
+        showToast("코스에서 제외했어요.");
+      }
+      saveCourse();
+      renderCourseUI();
+      renderCourseLine();
+      renderMarkers();
+      if (state.selectedPlaceId === placeId) {
+        openPlaceDrawer(placeId);
+      }
+    }
+
+    function moveCourseItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= state.course.length) return;
+      const temp = state.course[index];
+      state.course[index] = state.course[target];
+      state.course[target] = temp;
+      saveCourse();
+      renderCourseUI();
+      renderCourseLine();
+      renderMarkers();
+    }
+
+    function renderCourseUI() {
+      courseCountBadge.textContent = state.course.length;
+
+      if (state.course.length === 0) {
+        courseStatsEl.textContent = "장소를 눌러 코스에 추가해보세요";
+        courseListEl.innerHTML = `
+          <div class="course-empty">
+            지도의 귀여운 핀을 누른 뒤<br/>
+            <strong>[➕ 나만의 코스에 담기]</strong>를 선택하면<br/>
+            순서대로 점선 여행 루트가 그려져요! ✏️
+          </div>
+        `;
+        return;
+      }
+
+      const distKm = calcCourseDistanceKm().toFixed(2);
+      courseStatsEl.textContent = `총 ${state.course.length}곳 · 도보 약 ${distKm} km`;
+
+      courseListEl.innerHTML = state.course
+        .map((id, idx) => {
+          const place = state.places.find(p => p.id === id);
+          if (!place) return "";
+          const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
+          return `
+            <div class="course-item" data-id="${place.id}">
+              <div class="course-num">${idx + 1}</div>
+              <div class="course-item-info">
+                <div class="course-item-name">${escapeHtml(place.name)}</div>
+                <div class="course-item-cat">${cat.emoji} ${cat.label}</div>
+              </div>
+              <div class="course-item-controls" onclick="event.stopPropagation()">
+                <button class="mini-icon-btn" onclick="moveCourseItem(${idx}, -1)" title="위로">▲</button>
+                <button class="mini-icon-btn" onclick="moveCourseItem(${idx}, 1)" title="아래로">▼</button>
+                <button class="mini-icon-btn" onclick="toggleCoursePlace(${place.id})" title="제거">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      courseListEl.querySelectorAll(".course-item").forEach(el => {
+        el.addEventListener("click", () => {
+          openPlaceDrawer(Number(el.dataset.id));
+        });
+      });
+    }
+
+    function shareCourseUrl() {
+      if (state.course.length === 0) {
+        showToast("먼저 코스에 장소를 1곳 이상 담아주세요!");
+        return;
+      }
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const shareUrl = `${baseUrl}?course=${state.course.join(",")}`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(shareUrl)
+          .then(() => showToast("🔗 코스 공유 URL이 복사되었어요!"))
+          .catch(() => fallbackCopyPrompt(shareUrl));
+      } else {
+        fallbackCopyPrompt(shareUrl);
+      }
+    }
+
+    function fallbackCopyPrompt(url) {
+      window.prompt("아래 코스 공유 링크를 복사해 주세요:", url);
+    }
+
+    // =========================================================================
+    // [8] 새 장소 추가 모달 & 지도 좌표 찍기
+    // =========================================================================
+    const addPlaceModal = document.getElementById("addPlaceModal");
+    const addPlaceForm = document.getElementById("addPlaceForm");
+    const pickBanner = document.getElementById("pickBanner");
+
+    function openAddModal() {
+      addPlaceModal.classList.add("open");
+    }
+
+    function closeAddModal() {
+      addPlaceModal.classList.remove("open");
+    }
+
+    function startMapPickMode() {
+      state.isPickMode = true;
+      closeAddModal();
+      pickBanner.classList.add("active");
+      document.getElementById("map").style.cursor = "crosshair";
+
+      map.once("click", e => {
+        if (!state.isPickMode) return;
+        document.getElementById("newPlaceLat").value = e.latlng.lat.toFixed(5);
+        document.getElementById("newPlaceLng").value = e.latlng.lng.toFixed(5);
+        stopMapPickMode();
+        openAddModal();
+        showToast("📍 선택한 위치 좌표가 입력되었어요!");
+      });
+    }
+
+    function stopMapPickMode() {
+      state.isPickMode = false;
+      pickBanner.classList.remove("active");
+      document.getElementById("map").style.cursor = "";
+    }
+
+    addPlaceForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("newPlaceName").value.trim();
+      const category = document.getElementById("newPlaceCat").value;
+      const lat = parseFloat(document.getElementById("newPlaceLat").value);
+      const lng = parseFloat(document.getElementById("newPlaceLng").value);
+      const address = document.getElementById("newPlaceAddress").value.trim();
+      const desc = document.getElementById("newPlaceDesc").value.trim();
+      const tip = document.getElementById("newPlaceTip").value.trim();
+
+      if (!name || Number.isNaN(lat) || Number.isNaN(lng) || !desc) {
+        showToast("필수 항목을 모두 확인해 주세요.");
+        return;
+      }
+
+      const maxId = state.places.reduce((max, p) => Math.max(max, p.id), 0);
+      const newPlace = {
+        id: maxId + 1,
+        name,
+        engName: "",
+        category,
+        lat,
+        lng,
+        address,
+        desc,
+        tip
+      };
+
+      state.places.push(newPlace);
+      saveCustomPlace(newPlace);
+
+      addPlaceForm.reset();
+      closeAddModal();
+
+      setActiveCategory("all");
+      renderMarkers();
+      openPlaceDrawer(newPlace.id);
+      showToast("✨ 새로운 장소가 지도에 추가되었어요!");
+    });
+
+    // =========================================================================
+    // [9] UI 이벤트 & 초기화
+    // =========================================================================
+    function setActiveCategory(cat) {
+      state.activeCategory = cat;
+      document.querySelectorAll("#filterBar .chip-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+      renderMarkers();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    document.getElementById("filterBar").addEventListener("click", e => {
+      const btn = e.target.closest(".chip-btn");
+      if (!btn) return;
+      setActiveCategory(btn.dataset.cat);
+    });
+
+    document.getElementById("recenterBtn").addEventListener("click", () => {
+      map.setView(MELBOURNE_CBD, 15, { animate: true });
+    });
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", closePlaceDrawer);
+
+    document.getElementById("toggleCourseBtn").addEventListener("click", () => {
+      const isOpen = coursePanel.classList.toggle("open");
+      coursePanel.setAttribute("aria-hidden", String(!isOpen));
+    });
+
+    document.getElementById("closeCourseBtn").addEventListener("click", () => {
+      coursePanel.classList.remove("open");
+      coursePanel.setAttribute("aria-hidden", "true");
+    });
+
+    document.getElementById("shareCourseBtn").addEventListener("click", shareCourseUrl);
+
+    document.getElementById("clearCourseBtn").addEventListener("click", () => {
+      if (state.course.length === 0) return;
+      state.course = [];
+      saveCourse();
+      renderCourseUI();
+      renderCourseLine();
+      renderMarkers();
+      if (state.selectedPlaceId) openPlaceDrawer(state.selectedPlaceId);
+      showToast("코스를 깨끗이 비웠어요.");
+    });
+
+    document.getElementById("openAddModalBtn").addEventListener("click", openAddModal);
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    addPlaceModal.addEventListener("click", e => {
+      if (e.target === addPlaceModal) closeAddModal();
+    });
+
+    document.getElementById("pickOnMapBtn").addEventListener("click", startMapPickMode);
+    document.getElementById("cancelPickBtn").addEventListener("click", () => {
+      stopMapPickMode();
+      openAddModal();
+    });
+
+    // 앱 시작
+    loadState();
+    renderMarkers();
+    renderCourseLine();
+    renderCourseUI();
+    setTimeout(() => map.invalidateSize(), 150);
+
+    // URL 파라미터(?course=1,2,3)로 공유된 코스 복원
+    if (new URLSearchParams(window.location.search).get("course") && state.course.length > 0) {
+      coursePanel.classList.add("open");
+      coursePanel.setAttribute("aria-hidden", "false");
+      const pts = state.course
+        .map(id => state.places.find(p => p.id === id))
+        .filter(Boolean)
+        .map(p => [p.lat, p.lng]);
+      if (pts.length > 1) {
+        map.fitBounds(L.latLngBounds(pts), { padding: [70, 70] });
+      } else if (pts.length === 1) {
+        map.setView(pts[0], 16);
+      }
+      showToast("💌 공유받은 멜버른 코스를 불러왔어요!");
+    }
+  </script>
+</body>
+</html>

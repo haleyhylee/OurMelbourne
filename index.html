@@ -3968,6 +3968,14 @@
       galleryEl.style.transform = `scale(${scale})`;
       // 위쪽 "1 / 1"도 아래 페이지 표시와 같은 글자 크기로 보이게
       galleryEl.style.setProperty("--inv", 1 / scale);
+      // 모바일: 명소 1/5 를 목록 보기의 1/10 과 같은 높이에 맞춰요 (아래에서 8px + 34px 칸의 가운데)
+      pager.style.position = ""; pager.style.top = ""; pager.style.right = "";
+      if (isMobile()) {
+        const t = document.getElementById("gfText").getBoundingClientRect();
+        const target = sheetPane.getBoundingClientRect().bottom - 8 - 17;
+        pager.style.position = "relative"; pager.style.right = "auto";
+        pager.style.top = ((target - (t.top + t.bottom) / 2) / scale) + "px";
+      }
     }
 
     function updateGalleryHearts(placeId) {

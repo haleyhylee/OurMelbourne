@@ -29,6 +29,9 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* 안드로이드 크롬이 일부 글자만 멋대로 키우지 않게 */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
     html, body {
       width: 100%;
       height: 100%;
@@ -1165,13 +1168,15 @@
       .gallery { height: auto; }
       .g-stack { touch-action: pan-y; }
       .g-famous { gap: 26px; height: 226px; touch-action: pan-y; }
-      .g-nav, .g-fslot .g-fpager { position: static; display: flex; justify-content: center; gap: 36px; height: 40px; margin: 0; font-size: 13px; transform: scale(var(--inv, 1)); }
+      .g-nav, .g-fslot .g-fpager { position: static; display: flex; justify-content: center; gap: 23px; height: 40px; margin: 0; font-size: 13px; transform: scale(var(--inv, 1)); }
       .g-nav { margin: 14px 0 20px; }
       .g-fslot { padding-top: 6px; }
       /* 명소 묶음(사진 + 1/5)만 살짝 위로 */
       .g-famous, .g-fslot { top: -16px; }
       .g-fslot { position: relative; }
       .g-nav #gPageText { font-size: 13px; }
+      /* 숫자 칸 폭을 고정해서 페이지를 넘겨도 화살표가 안 움직여요 (화살표는 가운데서 ±64px, 목록 보기와 같아요) */
+      .g-nav #gPageText, .g-fslot #gfText { display: inline-block; min-width: 56px; text-align: center; }
       .g-nav .g-arrow { width: 26px; height: 26px; }
       .g-nav .g-arrow svg, .g-farrow svg { width: 8px; height: 14px; }
 
@@ -1310,9 +1315,9 @@
           <div class="visit-count" id="visitCount" hidden></div>
         </div>
         <div class="g-fpager" id="gFamousPager">
-          <button type="button" class="g-farrow" id="gfPrev" data-i18n-title="prev" title="Previous"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="g-farrow" id="gfPrev" data-i18n-title="prev" title="Previous"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           <span id="gfText"></span>
-          <button type="button" class="g-farrow" id="gfNext" data-i18n-title="next" title="Next"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="g-farrow" id="gfNext" data-i18n-title="next" title="Next"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <div class="view-toggle" role="group" aria-label="View">
           <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>

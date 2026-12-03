@@ -182,6 +182,48 @@
       letter-spacing: 1px;
     }
 
+    /* ---- 보기 전환 (스티커 / 사진) ---- */
+    .view-toggle { position: absolute; left: 40px; bottom: 26px; display: flex; gap: 8px; z-index: 4; }
+    .view-btn { width: 36px; height: 36px; border: none; background: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #C9B8A6; transition: color .15s, background .15s; }
+    .view-btn:hover { background: var(--soft); color: var(--brown); }
+    .view-btn.active { color: var(--brown); }
+    .view-btn.active::after { content: ""; position: absolute; }
+    .sheet-pane.gallery-mode .sheet,
+    .sheet-pane.gallery-mode .chevron,
+    .sheet-pane.gallery-mode .page-indicator,
+    .sheet-pane.gallery-mode .filter-note { display: none !important; }
+    .gallery-wrap { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; }
+    .sheet-pane.gallery-mode .gallery-wrap { display: flex; }
+    .gallery { width: 600px; height: 660px; flex: none; position: relative; transform-origin: center; }
+    .g-stack { position: relative; height: 330px; }
+    .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
+    .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }
+    .g-photo { position: relative; display: block; width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #E9E1D2; }
+    .g-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .g-photo::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.5)); pointer-events: none; }
+    .g-meta { position: absolute; left: 10px; right: 10px; bottom: 8px; display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; color: #FFFFFF; z-index: 1; text-align: left; }
+    .g-meta b { font-weight: 400; font-size: 14px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+    .g-meta small { font-size: 9.5px; flex: none; opacity: .95; }
+    .g-heart { position: absolute; top: 8px; right: 8px; z-index: 2; height: 28px; min-width: 28px; padding: 0 8px; border-radius: 999px; border: none; background: rgba(255,255,255,.88); color: #8A7364; display: flex; align-items: center; gap: 4px; font-size: 11.5px; cursor: pointer; transition: transform .15s; }
+    .g-heart:hover { transform: scale(1.1); }
+    .g-heart svg { width: 15px; height: 15px; }
+    .g-heart path { fill: none; stroke: currentColor; stroke-width: 2; }
+    .g-heart.on { color: #D9415B; }
+    .g-heart.on path { fill: #D9415B; stroke: #D9415B; }
+    .g-heart.pop { animation: heartPop .35s ease; }
+    @keyframes heartPop { 50% { transform: scale(1.35); } }
+    .g-place { position: absolute; top: 9px; left: 9px; z-index: 2; max-width: calc(100% - 70px); background: rgba(255,255,255,.88); color: var(--brown); font-size: 11px; padding: 4px 8px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .g-empty { position: absolute; inset: 40px 70px; border: 1.5px dashed var(--line); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--ink-sub); font-size: 14px; text-align: center; line-height: 1.5; padding: 20px; }
+    .g-empty .big { font-size: 30px; }
+    .g-nav { display: flex; align-items: center; justify-content: space-between; height: 40px; margin: 6px 0 14px; font-size: 13px; letter-spacing: 1px; }
+    .g-arrow { width: 40px; height: 40px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .g-arrow:hover { background: var(--soft); }
+    .g-arrow:disabled { opacity: .2; cursor: default; background: none; }
+    .g-famous { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; height: 270px; }
+    .g-famous .g-card { position: relative; flex: none; }
+    .g-famous .g-skel { background: #EFE7D8; border-radius: 16px; animation: skel 1.2s ease-in-out infinite alternate; }
+    @keyframes skel { to { opacity: .5; } }
+
     .filter-note {
       position: absolute;
       top: 22px;
@@ -989,6 +1031,7 @@
       .footer { padding: 0 24px; }
       .footer-tip { font-size: 12.5px; }
       .chevron.prev { left: 10px; }
+      .view-toggle { left: 10px; bottom: 10px; }
       .chevron.next { right: 10px; }
     }
 
@@ -1092,6 +1135,21 @@
           <svg width="12" height="22" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <div class="page-indicator" id="pageIndicator"></div>
+        <div class="gallery-wrap" id="galleryWrap">
+          <div class="gallery" id="gallery">
+            <div class="g-stack" id="gStack"></div>
+            <div class="g-nav">
+              <button class="g-arrow" id="gPrev" data-i18n-title="prev" title="Previous"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <span id="gPageText"></span>
+              <button class="g-arrow" id="gNext" data-i18n-title="next" title="Next"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            </div>
+            <div class="g-famous" id="gFamous"></div>
+          </div>
+        </div>
+        <div class="view-toggle" role="group" aria-label="View">
+          <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
+          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
+        </div>
       </section>
 
       <section class="map-pane" id="mapFrame">
@@ -2190,7 +2248,7 @@
         home: "Home", searchPh: "#tag", search: "Search", fullscreen: "Full screen", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
-        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel",
+        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
         pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
@@ -2218,7 +2276,7 @@
         home: "처음 화면으로", searchPh: "#태그", search: "검색", fullscreen: "전체 화면", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
-        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소",
+        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
         pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
@@ -3155,6 +3213,7 @@
       nextPageBtn.disabled = state.page >= pages - 1;
       fitSheet();
       placeStickerHearts();
+      if (typeof galleryOn === "function" && galleryOn()) renderGallery();
     }
 
     function fitSheet() {
@@ -3280,7 +3339,177 @@
       if (page !== state.page) goToPage(page);
     }
 
-    window.addEventListener("resize", fitSheet);
+    window.addEventListener("resize", () => { fitSheet(); fitGallery(); });
+
+    // =========================================================================
+    // [4-2] 사진으로 보기 (위: 사람들이 올린 사진 / 아래: 멜버른 대표 명소 랜덤)
+    //       사진을 누르면 그 장소로 가고, 하트는 그 장소 Save 와 같아요
+    // =========================================================================
+    const VIEW_KEY = "melb_view_v1";
+    const FAMOUS_IDS = [1, 3, 4, 7, 8, 10, 13, 15, 16, 17, 19, 21, 23, 24, 33, 35, 36, 123, 125, 126];
+    const G_PER_PAGE = 4;
+    // 위쪽 카드 4장: [왼쪽, 위, 크기, 기울기, 겹침 순서]
+    const G_SLOTS = [[8, 18, 210, -6, 1], [140, 62, 220, 3, 3], [292, 12, 215, -2, 2], [380, 58, 214, 5, 4]];
+    const galleryWrap = document.getElementById("galleryWrap");
+    const galleryEl = document.getElementById("gallery");
+    const gStack = document.getElementById("gStack");
+    const gFamous = document.getElementById("gFamous");
+    const gPrev = document.getElementById("gPrev");
+    const gNext = document.getElementById("gNext");
+    let galleryPage = 0;
+    let serverPhotos = null; // 서버에서 받은 사진 후기 (전체 장소)
+    let loadingPhotos = false;
+    let famousKey = "";
+    let famousPicks = [];
+
+    const galleryOn = () => state.view === "gallery";
+    const HEART_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-linejoin="round" d="${"M12 21C5.5 16.3 1.5 12.6 1.5 7.8 1.5 4.3 4.1 1.8 7.2 1.8c2 0 3.7 1 4.8 2.7 1.1-1.7 2.8-2.7 4.8-2.7 3.1 0 5.7 2.5 5.7 6 0 4.8-4 8.5-10.5 13.2z"}"/></svg>`;
+    const heartBtn = placeId => `<span class="g-heart ${state.bookmarks.has(placeId) ? "on" : ""}" role="button" tabindex="0" data-heart="${placeId}" aria-label="Save">${HEART_SVG}<span class="n">${likeCounts[placeId] || ""}</span></span>`;
+
+    function setView(view) {
+      state.view = view === "gallery" ? "gallery" : "sticker";
+      localStorage.setItem(VIEW_KEY, state.view);
+      sheetPane.classList.toggle("gallery-mode", galleryOn());
+      document.querySelectorAll(".view-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.view === state.view);
+        b.setAttribute("aria-pressed", b.dataset.view === state.view);
+      });
+      if (galleryOn()) { loadGalleryPhotos(); renderGallery(); }
+      else fitSheet();
+    }
+    document.querySelectorAll(".view-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
+
+    function loadGalleryPhotos(force = false) {
+      if (!SERVER_ON || loadingPhotos || (serverPhotos && !force)) return;
+      loadingPhotos = true;
+      sb("/rest/v1/comments?photo_url=not.is.null&select=id,place_id,author,photo_url,created_at&order=created_at.desc&limit=60")
+        .then(rows => {
+          serverPhotos = rows.map(r => ({ id: r.id, placeId: Number(r.place_id), author: r.author, date: fmtDate(r.created_at), photo: r.photo_url }));
+        })
+        .catch(err => { serverPhotos = serverPhotos || []; console.warn("사진 불러오기 실패", err); })
+        .finally(() => { loadingPhotos = false; if (galleryOn()) renderGallery(); });
+    }
+
+    // 서버 사진 + 이 브라우저에만 있는 사진, 지금 고른 카테고리/검색에 맞는 장소만
+    function galleryPhotos() {
+      const allowed = new Set(getFilteredPlaces().map(p => p.id));
+      const seen = new Set();
+      const list = [];
+      const push = c => {
+        if (!c.photo || !allowed.has(c.placeId) || seen.has(c.photo) || (c.id && reportedIds.has(c.id))) return;
+        seen.add(c.photo);
+        list.push(c);
+      };
+      (serverPhotos || []).forEach(push);
+      Object.entries(state.comments || {}).forEach(([pid, arr]) => (arr || []).forEach(c => push({ ...c, placeId: Number(pid) })));
+      return list;
+    }
+
+    function pickFamous() {
+      const filtered = getFilteredPlaces();
+      const key = `${state.activeCategory}|${state.query}`;
+      if (key === famousKey && famousPicks.length) return famousPicks;
+      famousKey = key;
+      const ids = new Set(filtered.map(p => p.id));
+      const shuffle = arr => arr.map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+      let pool = shuffle(FAMOUS_IDS.filter(id => ids.has(id)));
+      if (pool.length < 6) pool = pool.concat(shuffle(filtered.map(p => p.id).filter(id => !pool.includes(id))));
+      famousPicks = pool;
+      return famousPicks;
+    }
+
+    function galleryCard(c, { left, top, size, rot, z, label, date, famous }) {
+      const place = placeById(c.placeId);
+      const pos = famous ? "" : `left:${left}px;top:${top}px;z-index:${z};`;
+      return `<div class="g-card" role="button" tabindex="0" data-place="${c.placeId}" style="${pos}width:${size}px;height:${size}px;--rot:${rot}deg" aria-label="${escapeHtml(place ? displayName(place) : "")}">
+        <span class="g-photo"><img src="${escapeHtml(c.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer">
+          ${famous ? "" : `<span class="g-place">📍 ${escapeHtml(place ? displayName(place) : "")}</span>`}
+          ${heartBtn(c.placeId)}
+          <span class="g-meta"><b>${escapeHtml(label)}</b>${date ? `<small>${escapeHtml(date)}</small>` : ""}</span>
+        </span>
+      </div>`;
+    }
+
+    function renderGallery() {
+      if (!galleryOn()) return;
+      // 위: 사람들이 올린 사진
+      const photos = galleryPhotos();
+      const pages = Math.max(1, Math.ceil(photos.length / G_PER_PAGE));
+      galleryPage = Math.min(galleryPage, pages - 1);
+      const pagePhotos = photos.slice(galleryPage * G_PER_PAGE, galleryPage * G_PER_PAGE + G_PER_PAGE);
+      if (!photos.length) {
+        gStack.innerHTML = serverPhotos === null && SERVER_ON
+          ? `<div class="g-empty">${t("searching")}</div>`
+          : `<div class="g-empty"><span class="big">📷</span>${t("gEmpty")}</div>`;
+      } else {
+        // 장 수가 적으면 가운데로 모아요
+        const used = G_SLOTS.slice(0, pagePhotos.length);
+        const span = Math.max(...used.map(([l, , sz]) => l + sz)) - used[0][0];
+        const shift = (600 - span) / 2 - used[0][0];
+        gStack.innerHTML = pagePhotos.map((c, i) => {
+          const [left, top, size, rot, z] = G_SLOTS[i];
+          return galleryCard(c, { left: left + shift, top, size, rot, z, label: c.author || t("gPhotoBy"), date: c.date });
+        }).join("");
+      }
+      document.getElementById("gPageText").textContent = `${galleryPage + 1} / ${pages}`;
+      gPrev.disabled = galleryPage === 0;
+      gNext.disabled = galleryPage >= pages - 1;
+      renderFamous();
+      fitGallery();
+    }
+
+    // 아래: 대표 명소 3곳 (위키백과 사진), 가운데가 조금 커요
+    let famousToken = 0;
+    async function renderFamous() {
+      const token = ++famousToken;
+      const sizes = [150, 200, 150], rots = [-3, 2, 4];
+      gFamous.innerHTML = sizes.map(sz => `<div class="g-skel" style="width:${sz + 22}px;height:${sz + 22}px"></div>`).join("");
+      const found = [];
+      for (const id of pickFamous()) {
+        if (found.length === 3) break;
+        const place = placeById(id);
+        if (!place) continue;
+        const photo = await fetchWikiPhoto(place);
+        if (token !== famousToken) return;
+        if (photo?.url) found.push({ placeId: id, photo: photo.url, name: displayName(place) });
+      }
+      if (token !== famousToken) return;
+      if (!found.length) { gFamous.innerHTML = ""; return; }
+      gFamous.innerHTML = found.map((c, i) => galleryCard(c, { size: sizes[i] + 22, rot: rots[i], label: c.name, famous: true })).join("");
+    }
+
+    function fitGallery() {
+      if (!galleryOn()) return;
+      const scale = Math.min((sheetPane.clientWidth - (isMobile() ? 20 : 150)) / 600, (sheetPane.clientHeight - 60) / 660, 1.3);
+      galleryEl.style.transform = `scale(${Math.max(scale, 0.4)})`;
+    }
+
+    function updateGalleryHearts(placeId) {
+      galleryWrap.querySelectorAll(`[data-heart="${placeId}"]`).forEach(h => {
+        h.classList.toggle("on", state.bookmarks.has(placeId));
+        h.querySelector(".n").textContent = likeCounts[placeId] || "";
+      });
+    }
+
+    galleryWrap.addEventListener("click", e => {
+      const heart = e.target.closest("[data-heart]");
+      if (heart) {
+        const id = Number(heart.dataset.heart);
+        toggleBookmark(id);
+        updateGalleryHearts(id);
+        heart.classList.remove("pop"); void heart.offsetWidth; heart.classList.add("pop");
+        return;
+      }
+      const card = e.target.closest("[data-place]");
+      if (card) selectPlace(Number(card.dataset.place));
+    });
+    galleryWrap.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-heart], [data-place]")) { e.preventDefault(); e.target.click(); }
+    });
+    galleryWrap.addEventListener("mouseover", e => { const c = e.target.closest("[data-place]"); if (c) setFooterTip(placeById(Number(c.dataset.place))); });
+    galleryWrap.addEventListener("mouseout", e => { const c = e.target.closest("[data-place]"); if (c && !c.contains(e.relatedTarget)) setFooterTip(null); });
+    gPrev.addEventListener("click", () => { galleryPage--; renderGallery(); });
+    gNext.addEventListener("click", () => { galleryPage++; renderGallery(); });
 
     // =========================================================================
     // [5] 지도 (MapLibre + OpenFreeMap 벡터 타일, 시안 색감 스타일)
@@ -3975,6 +4204,7 @@
         setServerSave(placeId, on).then(() => {
           refreshDrawer();
           sheetEl.querySelector(`.sticker[data-id="${placeId}"]`)?.classList.toggle("hot", isHot(placeId));
+          updateGalleryHearts(placeId);
         }).catch(err => console.warn("Save 수 저장 실패", err));
       }
     }
@@ -3986,6 +4216,7 @@
         postingComment = true;
         try {
           await postServerComment(placeId, author, text, photo);
+          if (photo) { serverPhotos = null; if (galleryOn()) loadGalleryPhotos(); }
           showToast(t("tReview"));
           refreshDrawer();
           return;
@@ -4709,6 +4940,7 @@
     if (map) map.on("load", renderCourseLine);
     renderHomeMarker();
     syncFromServer();
+    setView(localStorage.getItem(VIEW_KEY) || "sticker");
 
     // 공유받은 코스(?course=1,2,3) 열기
     if (new URLSearchParams(window.location.search).get("course") && state.course.length && map) {

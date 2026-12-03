@@ -318,7 +318,7 @@
     /* 다녀온 장소: 그림 위에 빨간 도장 */
     .stamp { display: block; color: #BE3A2E; mix-blend-mode: multiply; overflow: visible; }
     .stamp text { font-family: var(--font); font-weight: 700; fill: currentColor; }
-    .sticker .sticker-stamp { position: absolute; right: -13px; bottom: -3px; width: 45px; height: 30px; display: none; pointer-events: none; transform: rotate(-10deg); opacity: 0.88; }
+    .sticker .sticker-stamp { position: absolute; left: var(--sx, calc(100% - 32px)); top: var(--sy, calc(100% - 27px)); width: 45px; height: 30px; display: none; pointer-events: none; transform: rotate(-10deg); opacity: 0.88; }
     .sticker.visited .sticker-stamp { display: block; }
     .sticker.visited.stamp-in .sticker-stamp, .banner-stamp.stamp-in { animation: stampIn 0.38s cubic-bezier(0.2, 1.5, 0.4, 1); }
     @keyframes stampIn { 0% { transform: rotate(-10deg) scale(1.9); opacity: 0; } 60% { opacity: 0.95; } 100% { transform: rotate(-10deg) scale(1); opacity: 0.88; } }
@@ -3883,6 +3883,9 @@
         st.style.setProperty("--hx", `${Math.round((box.x + box.width) * k - 14)}px`);
         st.style.setProperty("--hy", `${Math.round((box.y + box.height * 0.14) * k - 10)}px`);
         st.style.setProperty("--fx", `${Math.round(box.x * k - 9)}px`);
+        // 방문 도장: 그림의 실제 오른쪽 아래 모서리에 살짝 걸치게
+        st.style.setProperty("--sx", `${Math.round((box.x + box.width) * k - 45 + 8)}px`);
+        st.style.setProperty("--sy", `${Math.round((box.y + box.height) * k - 30 + 5)}px`);
       });
     }
 

@@ -755,6 +755,16 @@
     .home-row .mini-btn:hover { color: var(--bg); }
     .home-row button:not(.mini-btn) { border: none; background: none; padding: 0; font-size: 12px; color: var(--ink-sub); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
     .home-row button:hover { color: var(--brown); }
+    .home-row.editing { flex-direction: column; align-items: stretch; gap: 6px; }
+    .home-form { display: flex; gap: 6px; align-items: center; }
+    .home-form input { flex: 1; min-width: 0; font: inherit; font-size: 12.5px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: #FFFFFF; color: var(--ink); outline: none; }
+    .home-form input:focus { border-color: var(--brown); }
+    .home-row button.home-go { flex: none; background: var(--brown); color: var(--bg); text-decoration: none; padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+    .home-row button.home-go:hover { color: var(--bg); opacity: .9; }
+    .home-actions { display: flex; gap: 12px; align-items: center; }
+    .home-results { display: flex; flex-direction: column; gap: 2px; }
+    .home-results button.home-result { text-align: left; text-decoration: none; color: var(--ink); padding: 5px 6px; border-radius: 6px; font-size: 12px; line-height: 1.35; }
+    .home-results button.home-result:hover { background: var(--bg); color: var(--brown); }
     .home-row .home-set { color: var(--brown); text-decoration: none; font-size: 12.5px; }
     .home-pin { width: 26px; height: 26px; z-index: 4; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(101, 45, 23, 0.25)); }
     .place-home { font-size: 12px; color: var(--ink-sub); margin-top: 4px; display: flex; align-items: center; gap: 6px; }
@@ -2199,7 +2209,7 @@
         up: "Up", down: "Down", remove: "Remove",
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
-        tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
+        tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", homeAddrPh: "Type your address", homeSearch: "Search", homePickMap: "Pick on map", homeNoResult: "No address found. Try adding the suburb, or pick on the map", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
         tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added",
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
@@ -2227,7 +2237,7 @@
         up: "위로", down: "아래로", remove: "빼기",
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
-        tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
+        tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", homeAddrPh: "주소를 입력하세요", homeSearch: "찾기", homePickMap: "지도에서 찍기", homeNoResult: "주소를 못 찾았어요. 동네 이름을 붙이거나 지도에서 찍어주세요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
         tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tAdded: "새 장소를 등록했어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
@@ -4176,15 +4186,59 @@
       refreshDrawer();
     }
 
+    let homeEditing = false;
     function renderHomeRow() {
       const row = document.getElementById("homeRow");
+      row.classList.toggle("editing", homeEditing);
+      if (homeEditing) {
+        row.innerHTML = `<form class="home-form" id="homeForm"><input type="text" id="homeAddrInput" placeholder="${t("homeAddrPh")}" autocomplete="street-address"><button type="submit" class="home-go">${t("homeSearch")}</button></form>
+          <div class="home-results" id="homeResults"></div>
+          <div class="home-actions"><button type="button" id="homePickBtn">📍 ${t("homePickMap")}</button><button type="button" id="homeCancelBtn">${t("cancel")}</button></div>`;
+        const input = document.getElementById("homeAddrInput");
+        document.getElementById("homeForm").onsubmit = e => { e.preventDefault(); searchHomeAddress(input.value); };
+        document.getElementById("homePickBtn").onclick = () => { homeEditing = false; renderHomeRow(); setCoursePanel(false); startMapPickMode("home"); };
+        document.getElementById("homeCancelBtn").onclick = () => { homeEditing = false; renderHomeRow(); };
+        setTimeout(() => input.focus(), 0);
+        return;
+      }
       if (!state.home) {
         row.innerHTML = `<button type="button" class="home-set" id="setHomeBtn">🏠 ${t("setHome")}</button>`;
       } else {
         row.innerHTML = `<span class="home-label">🏠 ${t("homeLabel")}<small class="home-note">${t("homeNote")}</small></span><button type="button" class="mini-btn" id="setHomeBtn" title="${t("change")}" aria-label="${t("change")}">${LINE_ICONS.edit}</button><button type="button" class="mini-btn" id="clearHomeBtn" title="${t("remove")}" aria-label="${t("remove")}">${LINE_ICONS.x}</button>`;
         document.getElementById("clearHomeBtn").onclick = clearHome;
       }
-      document.getElementById("setHomeBtn").onclick = () => { setCoursePanel(false); startMapPickMode("home"); };
+      document.getElementById("setHomeBtn").onclick = () => { homeEditing = true; renderHomeRow(); };
+    }
+
+    async function searchHomeAddress(query) {
+      query = query.trim();
+      const box = document.getElementById("homeResults");
+      if (!query || !box) return;
+      box.innerHTML = `<div class="search-msg">${t("searching")}</div>`;
+      let results = [];
+      try {
+        const params = new URLSearchParams({
+          q: query, format: "jsonv2", limit: "5", countrycodes: "au",
+          viewbox: "144.4,-37.4,145.6,-38.3", "accept-language": "en"
+        });
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
+        if (res.ok) results = await res.json();
+      } catch (err) { console.warn("주소 검색 실패", err); }
+      if (!document.getElementById("homeResults")) return;
+      if (!results.length) { box.innerHTML = `<div class="search-msg">${t("homeNoResult")}</div>`; return; }
+      box.innerHTML = "";
+      results.forEach(r => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "home-result";
+        b.textContent = "🏠 " + r.display_name.split(", ").slice(0, 4).join(", ");
+        b.onclick = () => {
+          homeEditing = false;
+          setHome(Number(r.lat), Number(r.lon));
+          if (map) map.flyTo({ center: [Number(r.lon), Number(r.lat)], zoom: Math.max(map.getZoom(), 13) });
+        };
+        box.appendChild(b);
+      });
     }
 
     function renderCourseUI() {

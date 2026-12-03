@@ -428,6 +428,9 @@
     }
 
     .home-ctrl button { display: flex !important; align-items: center; justify-content: center; }
+    /* 지도 위 집 표시와 같은 모양: 갈색 바탕 + 크림색 집 */
+    .maplibregl-ctrl-group.home-ctrl { background: #652D17 !important; border-color: #652D17; }
+    .maplibregl-ctrl-group.home-ctrl button:hover { background-color: #7A3A20 !important; }
     .maplibregl-ctrl-group button + button { border-top: 1px solid var(--line) !important; }
     .maplibregl-map, .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib a { font-family: var(--font) !important; }
     .maplibregl-ctrl-attrib { background: rgba(254, 252, 240, 0.85) !important; font-size: 10px; }
@@ -3978,7 +3981,7 @@
         onAdd() {
           const box = document.createElement("div");
           box.className = "maplibregl-ctrl maplibregl-ctrl-group home-ctrl";
-          box.innerHTML = `<button type="button" title="${t("goHome")}" aria-label="${t("goHome")}"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><path d="M9.5 14.2L15 9.6l5.5 4.6v6a.8.8 0 0 1-.8.8h-3v-3.8h-3.4V21h-3a.8.8 0 0 1-.8-.8z" fill="none" stroke="#652D17" stroke-width="1.6" stroke-linejoin="round"/></svg></button>`;
+          box.innerHTML = `<button type="button" title="${t("goHome")}" aria-label="${t("goHome")}"><svg viewBox="0 0 26 26" width="26" height="26" aria-hidden="true"><path transform="translate(0 -0.7)" d="M7.5 12.5L13 8l5.5 4.5V18a.8.8 0 0 1-.8.8h-2.9v-3.6h-3.6v3.6H8.3a.8.8 0 0 1-.8-.8z" fill="#FEFCF0"/></svg></button>`;
           box.querySelector("button").onclick = () => {
             if (state.home) {
               map.flyTo({ center: [state.home.lng, state.home.lat], zoom: Math.max(map.getZoom(), 15), duration: 900 });

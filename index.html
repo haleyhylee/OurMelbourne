@@ -2826,7 +2826,7 @@
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
         tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", homeAddrPh: "Type your address", homeSearch: "Search", homePickMap: "Pick on map", homeNoResult: "No address found. Try adding the suburb, or pick on the map", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
-        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added", tOutside: "Only places in and around Melbourne can be added", tDuplicate: n => `${n} is already on the map`,
+        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added", tOutside: "Only places in and around Melbourne can be added", tBadName: "Please choose a different nickname", tDuplicate: n => `${n} is already on the map`,
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
       ko: {
@@ -2854,7 +2854,7 @@
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
         tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", homeAddrPh: "주소를 입력하세요", homeSearch: "찾기", homePickMap: "지도에서 찍기", homeNoResult: "주소를 못 찾았어요. 동네 이름을 붙이거나 지도에서 찍어주세요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
-        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tDuplicate: n => `${n} 은(는) 이미 지도에 있어요`, tAdded: "새 장소를 등록했어요", tOutside: "멜버른과 근교 장소만 추가할 수 있어요",
+        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tDuplicate: n => `${n} 은(는) 이미 지도에 있어요`, tAdded: "새 장소를 등록했어요", tOutside: "멜버른과 근교 장소만 추가할 수 있어요", tBadName: "이 닉네임은 쓸 수 없어요. 다른 닉네임을 써 주세요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
     };
@@ -5098,6 +5098,7 @@
         const pw = document.getElementById("commentPw").value;
         if (!author || !text) return;
         if (!/^\d{4}$/.test(pw)) return showToast(t("tPwShort"));
+        if (isBadName(author)) return showToast(t("tBadName"));
         // 사진은 1분에 1장까지
         const last = Number(localStorage.getItem("melb_last_photo_v1") || 0);
         if (draftPhoto && Date.now() - last < 60000) return showToast(t("tPhotoWait"));
@@ -5201,8 +5202,28 @@
       }
     }
 
+    // 닉네임 욕설·성적 표현 막기: 띄어쓰기·기호·숫자 바꿔치기(f*ck, 씨8, s e x)도 잡아요
+    const BAD_KO = ["씨발", "시발", "씨이발", "시이발", "씨바", "씨팔", "시팔", "씨8", "시8", "ㅅㅂ", "ㅆㅂ", "ㅆ발", "쉬발", "쓰발", "병신", "븅신", "빙신", "ㅂㅅ", "좆", "좃", "존나", "졸라", "ㅈㄴ",
+      "개새", "새끼", "ㅅㄲ", "지랄", "ㅈㄹ", "미친놈", "미친년", "미친새", "또라이", "닥쳐", "꺼져", "섹스", "쎅스", "섹쓰", "섹수", "자지", "보지", "니애미", "느금", "애미", "애비", "엠창", "걸레",
+      "창녀", "창놈", "야동", "강간", "성폭", "딸딸이", "딸치", "자위", "김치녀", "틀딱", "장애인새", "fuck", "fuk", "fck", "fvck", "shit", "bitch", "cunt", "dickhead", "pussy",
+      "porn", "sex", "nigg", "fag", "retard", "whore", "slut", "rape", "asshole", "bastard", "penis", "vagina", "wank", "twat", "boobs", "horny", "nude", "xxx"];
+    const BAD_OK = ["시발점", "시바견", "sussex", "essex", "middlesex"];
+    const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", "@": "a", $: "s", "!": "i" };
+    function isBadName(name) {
+      // 전각 글자(ｆｕｃｋ)는 반각으로 (NFKC 는 ㅅㅂ 같은 자음까지 바꿔버려서 안 써요)
+      let n = (name || "").replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).normalize("NFC").toLowerCase();
+      BAD_OK.forEach(w => (n = n.split(w).join("")));
+      const keep = n.replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, ""); // 띄어쓰기·기호 빼고 (씨8)
+      const leet = n.replace(/[0134578@$!]/g, c => LEET[c] || c).replace(/[^a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, ""); // s3x, b!tch
+      const noDigit = keep.replace(/[0-9]/g, ""); // 병1신
+      const forms = [keep, leet, noDigit];
+      forms.push(...forms.map(f => f.replace(/(.)\1+/g, "$1"))); // fuuuck
+      return BAD_KO.some(w => forms.some(f => f.includes(w)));
+    }
+
     let postingComment = false;
     async function addComment(placeId, author, text, photo, pw, after = refreshDrawer, taken = null) {
+      if (isBadName(author)) return showToast(t("tBadName"));
       if (SERVER_ON) {
         if (postingComment) return;
         postingComment = true;
@@ -6013,7 +6034,7 @@
 
     let toastTimer = null;
     // 안 된 일(에러·경고)은 빨간 말풍선으로 보여줘요
-    const ERROR_TOASTS = ["tDelFail", "tNeedLocation", "tOutside", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
+    const ERROR_TOASTS = ["tBadName", "tDelFail", "tNeedLocation", "tOutside", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
     function showToast(msg, isError) {
       const toast = document.getElementById("toast");
       toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));
@@ -6083,6 +6104,7 @@
       const author = gbForm.author.value.trim(), text = gbForm.text.value.trim(), pw = gbForm.pw.value;
       if (!author || !text) return;
       if (!/^\d{4}$/.test(pw)) return showToast(t("tPwShort"));
+      if (isBadName(author)) return showToast(t("tBadName"));
       await addComment(GB_ID, author, text, null, pw, renderGuestbook);
       gbForm.text.value = "";
       gbList.scrollTop = 0;

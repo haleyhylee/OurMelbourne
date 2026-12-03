@@ -900,6 +900,10 @@
     }
 
     .tag-input:focus-within { border-color: var(--brown); }
+    /* 카테고리 선택: 기본 화살표 대신 안쪽으로 들어온 선 화살표 */
+    select.input { appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.2L6 7.8l3.5-3.6' stroke='%23652D17' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 18px center; }
     /* 직접 쓰는 칸(이름·한 줄 소개·태그)은 흰 바탕 */
     #newPlaceName, #newPlaceDesc, .tag-input { background: #FFFFFF; }
     .tag-input input { flex: 1; min-width: 120px; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 2px 4px; }

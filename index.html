@@ -259,15 +259,21 @@
       height: 86%;
     }
 
-    .card-letter {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 13px;
+    .gallery-heading {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Fraunces', 'Gowun Dodum', serif;
+      font-size: 17px;
       font-weight: 600;
-      color: var(--ink-sub);
+      margin-top: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
     }
+
+    .gallery-heading:first-child { margin-top: 0; }
+    .gallery-heading span:last-child { font-family: 'Quicksand', sans-serif; font-size: 13px; color: var(--ink-sub); }
 
     .flip-back {
       transform: rotateX(180deg);
@@ -348,8 +354,8 @@
     }
 
     /* 지도 핀 (테두리 없는 납작한 스타일) */
+    /* position 은 지도 라이브러리(absolute)에 맡겨요 */
     .map-pin {
-      position: relative;
       width: 22px;
       height: 30px;
       cursor: pointer;
@@ -1317,6 +1323,212 @@
           <circle cx="40" cy="88" r="7" fill="#4A3B32"/>
           <circle cx="80" cy="88" r="7" fill="#4A3B32"/>
           <rect x="12" y="94" width="96" height="4" rx="2" fill="#B9A88F"/>
+        </svg>`,
+      dumpling: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="16" y="64" width="88" height="30" rx="7" fill="#D9B57A"/>
+          <rect x="16" y="74" width="88" height="5" fill="#C49A5E"/>
+          <path d="M22 66a17 15 0 0 1 34 0z" fill="#FBF1DE"/>
+          <path d="M64 66a17 15 0 0 1 34 0z" fill="#FBF1DE"/>
+          <path d="M42 64a18 19 0 0 1 36 0z" fill="#FFF8EA"/>
+          <path d="M52 50q8-6 16 0M30 58q9-5 18 0M72 58q9-5 18 0" stroke="#EADBC0" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      burger: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M22 56a38 28 0 0 1 76 0z" fill="#E9A24B"/>
+          <ellipse cx="46" cy="42" rx="3" ry="1.8" fill="#FBEBC8"/>
+          <ellipse cx="62" cy="36" rx="3" ry="1.8" fill="#FBEBC8"/>
+          <ellipse cx="76" cy="44" rx="3" ry="1.8" fill="#FBEBC8"/>
+          <path d="M18 58h84l-6 6-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5-7-5-7 5z" fill="#9BBF5A"/>
+          <path d="M24 62h72l-14 12H38z" fill="#F2C94C"/>
+          <rect x="20" y="64" width="80" height="13" rx="6.5" fill="#7A4B32"/>
+          <rect x="22" y="80" width="76" height="14" rx="7" fill="#E39B45"/>
+        </svg>`,
+      pizza: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 22L98 92Q60 104 22 92z" fill="#F2C76E"/>
+          <path d="M20 88Q60 102 100 88l3 7Q60 110 17 95z" fill="#D9963F"/>
+          <circle cx="60" cy="50" r="6" fill="#C9504B"/>
+          <circle cx="48" cy="74" r="6.5" fill="#C9504B"/>
+          <circle cx="72" cy="78" r="6" fill="#C9504B"/>
+          <ellipse cx="64" cy="64" rx="4" ry="2.4" transform="rotate(-30 64 64)" fill="#7FA06A"/>
+          <ellipse cx="52" cy="60" rx="3.5" ry="2" transform="rotate(25 52 60)" fill="#7FA06A"/>
+        </svg>`,
+      taco: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="34" cy="62" r="9" fill="#9BBF5A"/>
+          <circle cx="50" cy="54" r="10" fill="#B4CF6E"/>
+          <circle cx="68" cy="53" r="10" fill="#9BBF5A"/>
+          <circle cx="85" cy="60" r="9" fill="#B4CF6E"/>
+          <circle cx="44" cy="58" r="4" fill="#D9534F"/>
+          <circle cx="62" cy="52" r="4" fill="#F2EBD8"/>
+          <circle cx="78" cy="56" r="4" fill="#D9534F"/>
+          <path d="M18 90a42 40 0 0 1 84 0z" fill="#F2C76E"/>
+          <circle cx="40" cy="78" r="2" fill="#E3A94B"/>
+          <circle cx="62" cy="72" r="2" fill="#E3A94B"/>
+          <circle cx="80" cy="82" r="2" fill="#E3A94B"/>
+        </svg>`,
+      wine: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M40 18h40c0 30-8 46-20 46S40 48 40 18z" fill="#EFE6D3"/>
+          <path d="M41.5 34h37c-2 18-9 28-18.5 28S43.5 52 41.5 34z" fill="#9E3B4A"/>
+          <rect x="57" y="62" width="6" height="26" fill="#E2D6BE"/>
+          <ellipse cx="60" cy="92" rx="20" ry="6" fill="#E2D6BE"/>
+          <ellipse cx="50" cy="28" rx="3" ry="7" fill="#FBF7EC"/>
+        </svg>`,
+      cloche: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="86" rx="48" ry="10" fill="#E2D6BE"/>
+          <path d="M20 82a40 40 0 0 1 80 0z" fill="#C9B07A"/>
+          <path d="M34 66a28 28 0 0 1 16-18" stroke="#E2CE9F" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="54" y="34" width="12" height="9" rx="4" fill="#A88E5A"/>
+          <rect x="16" y="80" width="88" height="6" rx="3" fill="#B39B66"/>
+        </svg>`,
+      cake: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="94" rx="42" ry="7" fill="#EFE3C8"/>
+          <path d="M22 54L96 42v48H22z" fill="#F3D9A8"/>
+          <path d="M22 66L96 58v8H22z" fill="#F4B6B6"/>
+          <path d="M22 78L96 74v6H22z" fill="#F4B6B6"/>
+          <path d="M22 50L96 38v6L22 56z" fill="#FFF6E8"/>
+          <path d="M88 36c-2-8 4-14 9-10 3 3 1 9-4 12z" fill="#D9534F"/>
+          <path d="M92 26l2-6 3 5z" fill="#7FA06A"/>
+        </svg>`,
+      donut: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="62" r="34" fill="#E9A24B"/>
+          <path d="M60 32c16 0 30 12 30 28 0 4-4 3-6 7-3 5-8 0-12 4s-6 8-12 6-6-6-12-6-8 2-12-2-3-8-8-11c-3-2-4-4-4-6 0-12 16-20 36-20z" fill="#EE9AAE"/>
+          <circle cx="60" cy="60" r="10" fill="#FBF7EC"/>
+          <rect x="40" y="42" width="7" height="2.6" rx="1.3" transform="rotate(30 40 42)" fill="#FBF1DE"/>
+          <rect x="72" y="44" width="7" height="2.6" rx="1.3" transform="rotate(-20 72 44)" fill="#7FA6C9"/>
+          <rect x="78" y="62" width="7" height="2.6" rx="1.3" transform="rotate(50 78 62)" fill="#FBF1DE"/>
+          <rect x="38" y="64" width="7" height="2.6" rx="1.3" transform="rotate(-40 38 64)" fill="#9BBF5A"/>
+          <rect x="58" y="38" width="7" height="2.6" rx="1.3" fill="#F2C94C"/>
+        </svg>`,
+      gelato: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M42 62h36L60 106z" fill="#E2B56E"/>
+          <path d="M48 70l18 14M54 66l16 12M66 66L50 82" stroke="#CC9A50" stroke-width="2" fill="none"/>
+          <circle cx="50" cy="56" r="14" fill="#B7D3A0"/>
+          <circle cx="70" cy="56" r="14" fill="#F4C2C2"/>
+          <circle cx="60" cy="38" r="15" fill="#F7E3B8"/>
+          <circle cx="54" cy="34" r="3" fill="#FFF8EA"/>
+        </svg>`,
+      teapot: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M84 56c10-6 16-12 18-20l4 2c-2 12-8 22-20 28z" fill="#8FB3A3"/>
+          <path d="M30 54c-12 0-14 20 2 22" stroke="#8FB3A3" stroke-width="6" fill="none"/>
+          <ellipse cx="58" cy="68" rx="30" ry="26" fill="#9DBCA8"/>
+          <rect x="34" y="90" width="48" height="6" rx="3" fill="#86A894"/>
+          <path d="M42 46a16 9 0 0 1 32 0z" fill="#86A894"/>
+          <circle cx="58" cy="34" r="5" fill="#86A894"/>
+          <path d="M40 66h36" stroke="#C4D8CA" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/>
+        </svg>`,
+      tree: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <ellipse cx="60" cy="98" rx="48" ry="7" fill="#CFDCAE"/>
+          <rect x="35" y="66" width="5" height="30" fill="#9C8466"/>
+          <circle cx="37" cy="58" r="18" fill="#A9C28A"/>
+          <rect x="74" y="60" width="5" height="36" fill="#9C8466"/>
+          <path d="M76 18l20 50H56z" fill="#7FA06A"/>
+          <circle cx="58" cy="80" r="11" fill="#B7CC98"/>
+          <rect x="57" y="84" width="3" height="12" fill="#9C8466"/>
+        </svg>`,
+      beach: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="86" cy="30" r="12" fill="#F2C14E"/>
+          <rect x="10" y="62" width="100" height="18" rx="4" fill="#A9C4CF"/>
+          <path d="M18 70q6-4 12 0t12 0 12 0 12 0 12 0 12 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M8 98q52-26 104 0z" fill="#F0DDB2"/>
+          <rect x="45" y="46" width="3" height="44" transform="rotate(-12 46 68)" fill="#9C8466"/>
+          <path d="M22 50a26 18 0 0 1 50-10z" fill="#E26D4F"/>
+          <path d="M38 42a26 18 0 0 1 18-8l-2 9z" fill="#FBF1DE"/>
+        </svg>`,
+      graffiti: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="12" y="22" width="96" height="76" rx="4" fill="#E9DFC9"/>
+          <circle cx="40" cy="48" r="15" fill="#E26D4F"/>
+          <rect x="35" y="58" width="5" height="18" rx="2.5" fill="#E26D4F"/>
+          <circle cx="72" cy="44" r="12" fill="#7FA6C9"/>
+          <rect x="76" y="50" width="4" height="22" rx="2" fill="#7FA6C9"/>
+          <path d="M54 70c6-10 18-10 26 0s20 4 22-4v20H54z" fill="#F2C94C"/>
+          <path d="M22 86c8-6 14 4 22-2" stroke="#9BBF5A" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      arcade: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="16" y="40" width="88" height="58" fill="#EADBC0"/>
+          <path d="M30 98V64a30 30 0 0 1 60 0v34z" fill="#B8CEBE"/>
+          <path d="M60 34v64M30 72h60M38 50l44 0" stroke="#EADBC0" stroke-width="3"/>
+          <path d="M16 40h88L60 18z" fill="#D9C3A0"/>
+          <rect x="40" y="86" width="40" height="12" fill="#C9B38C"/>
+          <rect x="40" y="86" width="10" height="6" fill="#EADBC0"/>
+          <rect x="60" y="86" width="10" height="6" fill="#EADBC0"/>
+          <rect x="50" y="92" width="10" height="6" fill="#EADBC0"/>
+          <rect x="70" y="92" width="10" height="6" fill="#EADBC0"/>
+        </svg>`,
+      church: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M60 10l12 34H48z" fill="#B9A47E"/>
+          <rect x="48" y="44" width="24" height="54" fill="#D9C39A"/>
+          <path d="M22 56l14-14 14 14z" fill="#B9A47E"/>
+          <path d="M70 56l14-14 14 14z" fill="#B9A47E"/>
+          <rect x="22" y="56" width="28" height="42" fill="#E6D3AE"/>
+          <rect x="70" y="56" width="28" height="42" fill="#E6D3AE"/>
+          <circle cx="60" cy="58" r="7" fill="#C9504B"/>
+          <path d="M54 98V80a6 6 0 0 1 12 0v18z" fill="#8A6A4A"/>
+          <rect x="31" y="66" width="10" height="16" rx="5" fill="#9DBCA8"/>
+          <rect x="79" y="66" width="10" height="16" rx="5" fill="#9DBCA8"/>
+        </svg>`,
+      stadium: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="18" y="22" width="3" height="40" fill="#B9A88F"/>
+          <rect x="99" y="22" width="3" height="40" fill="#B9A88F"/>
+          <rect x="14" y="18" width="11" height="6" rx="2" fill="#F2C94C"/>
+          <rect x="95" y="18" width="11" height="6" rx="2" fill="#F2C94C"/>
+          <ellipse cx="60" cy="72" rx="50" ry="26" fill="#E2D6BE"/>
+          <ellipse cx="60" cy="74" rx="38" ry="17" fill="#9BBF5A"/>
+          <ellipse cx="60" cy="74" rx="10" ry="5" fill="#C8DB98"/>
+        </svg>`,
+      tower: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="20" y="62" width="18" height="36" fill="#D8CDB6"/>
+          <rect x="82" y="54" width="20" height="44" fill="#D8CDB6"/>
+          <rect x="48" y="14" width="24" height="84" fill="#7F96A8"/>
+          <rect x="48" y="14" width="24" height="12" fill="#E9B44C"/>
+          <rect x="60" y="30" width="12" height="68" fill="#6E8597"/>
+          <rect x="52" y="78" width="4" height="20" fill="#C9504B"/>
+          <rect x="10" y="97" width="100" height="4" rx="2" fill="#E2D6BE"/>
+        </svg>`,
+      museum: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <path d="M12 44L60 18l48 26z" fill="#D9C39A"/>
+          <rect x="16" y="44" width="88" height="8" fill="#E6D3AE"/>
+          <rect x="22" y="54" width="8" height="36" fill="#F3E7CF"/>
+          <rect x="40" y="54" width="8" height="36" fill="#F3E7CF"/>
+          <rect x="72" y="54" width="8" height="36" fill="#F3E7CF"/>
+          <rect x="90" y="54" width="8" height="36" fill="#F3E7CF"/>
+          <path d="M54 90V70a6 6 0 0 1 12 0v20z" fill="#8A6A4A"/>
+          <rect x="12" y="90" width="96" height="8" fill="#D9C39A"/>
+        </svg>`,
+      bridge: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <rect x="6" y="70" width="108" height="28" rx="4" fill="#A9C4CF"/>
+          <path d="M18 88q8-4 16 0t16 0 16 0 16 0 16 0" stroke="#D3E2E6" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path d="M6 52h108v14H6z" fill="#C98A4B"/>
+          <path d="M14 66v26a16 16 0 0 1 32 0V66zM46 66v26a14 14 0 0 1 28 0V66zM74 66v26a16 16 0 0 1 32 0V66z" fill="#B9643F"/>
+          <rect x="6" y="46" width="108" height="6" rx="2" fill="#8A6A4A"/>
+        </svg>`,
+      wheel: `
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="52" r="34" fill="#F4C2C2"/>
+          <circle cx="60" cy="52" r="26" fill="#FBF7EC"/>
+          <path d="M60 18v68M26 52h68M36 28l48 48M84 28L36 76" stroke="#F4C2C2" stroke-width="3"/>
+          <circle cx="60" cy="52" r="6" fill="#E26D4F"/>
+          <circle cx="60" cy="18" r="5" fill="#7FA6C9"/>
+          <circle cx="94" cy="52" r="5" fill="#F2C94C"/>
+          <circle cx="26" cy="52" r="5" fill="#9BBF5A"/>
+          <circle cx="60" cy="86" r="5" fill="#E26D4F"/>
+          <path d="M44 100l16-48 16 48z" fill="#C98A4B"/>
         </svg>`
     };
 
@@ -1327,9 +1539,21 @@
       attraction: { label: "명소", color: "#B5524F", bg: "#F5E2DC", art: "tram" }
     };
 
+    // 같은 그림이 반복되지 않게 장소마다 색을 살짝 바꿔요
+    const VARIANT_COLORS = {
+      coffee: { from: "#C98A4B", to: ["#C98A4B", "#7FA6C9", "#E26D4F", "#86A894", "#E9B44C", "#C9504B", "#B39B66"] },
+      museum: { from: "#D9C39A", to: ["#D9C39A", "#9DBCA8", "#E2A3A0", "#A9BFD3", "#E9C47A"] },
+      cake: { from: "#F4B6B6", to: ["#F4B6B6", "#B7D3A0", "#F2C94C", "#C9B2DE"] },
+      lune: { from: "#F2B85E", to: ["#F2B85E", "#EBA956", "#F5C57A"] }
+    };
+
     function artFor(place) {
       const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
-      return ART[place.art] || ART[cat.art];
+      const key = ART[place.art] ? place.art : cat.art;
+      let svg = ART[key];
+      const v = VARIANT_COLORS[key];
+      if (v) svg = svg.split(v.from).join(v.to[Math.abs(place.id) % v.to.length]);
+      return svg;
     }
 
     function pinSvg(color) {
@@ -1423,6 +1647,125 @@
       }
     ];
 
+    // 추가 장소: [id, 카테고리, 그림, 한글 이름, 영어 이름, 위도, 경도, 주소, 한 줄 소개, 태그]
+    // 좌표는 대략값이에요. 어긋난 곳은 숫자만 고치면 돼요.
+    const MORE_PLACES = [
+      // ---------- 명소 ----------
+      [7, "attraction", "museum", "페더레이션 스퀘어", "Federation Square", -37.8180, 144.9691, "Swanston St & Flinders St, Melbourne VIC 3000", "독특한 각진 건물이 모인 시내 한가운데 광장. 행사와 공연이 자주 열려요.", ["랜드마크", "만남의장소", "무료"]],
+      [8, "attraction", "graffiti", "호지어 레인", "Hosier Lane", -37.8166, 144.9692, "Hosier Ln, Melbourne VIC 3000", "벽 전체가 그래피티로 덮인 멜버른 대표 골목. 그림이 수시로 바뀌어요.", ["그래피티", "인생샷건짐", "골목"]],
+      [9, "attraction", "graffiti", "디그레이브스 스트리트", "Degraves Street", -37.8166, 144.9656, "Degraves St, Melbourne VIC 3000", "좁은 골목 양쪽에 카페 테이블이 줄지어 있는 멜버른 커피 골목.", ["골목", "카페거리", "유럽느낌"]],
+      [10, "attraction", "arcade", "블록 아케이드", "The Block Arcade", -37.8158, 144.9645, "282 Collins St, Melbourne VIC 3000", "모자이크 바닥과 유리 천장이 예쁜 1890년대 쇼핑 아케이드.", ["건축", "인생샷건짐", "실내"]],
+      [11, "attraction", "arcade", "로열 아케이드", "Royal Arcade", -37.8143, 144.9640, "335 Bourke St, Melbourne VIC 3000", "호주에서 가장 오래된 아케이드. 거인 시계 인형 Gog & Magog가 지켜봐요.", ["건축", "역사", "실내"]],
+      [12, "attraction", "tram", "버크 스트리트 몰", "Bourke Street Mall", -37.8138, 144.9650, "Bourke St Mall, Melbourne VIC 3000", "트램이 지나가는 보행자 쇼핑 거리. 백화점과 버스킹이 가득해요.", ["쇼핑", "트램", "버스킹"]],
+      [13, "attraction", "church", "세인트 폴 대성당", "St Paul's Cathedral", -37.8170, 144.9676, "Cnr Flinders & Swanston St, Melbourne VIC 3000", "플린더스 역 맞은편의 고딕 성당. 안의 스테인드글라스가 아름다워요.", ["건축", "무료입장", "조용함"]],
+      [14, "attraction", "church", "세인트 패트릭 대성당", "St Patrick's Cathedral", -37.8099, 144.9763, "1 Cathedral Pl, East Melbourne VIC 3002", "거대한 푸른 돌로 지은 고딕 대성당. 첨탑이 멀리서도 보여요.", ["건축", "무료입장", "조용함"]],
+      [15, "attraction", "museum", "빅토리아 국립 미술관", "NGV International", -37.8226, 144.9689, "180 St Kilda Rd, Melbourne VIC 3006", "물이 흐르는 유리벽 입구와 색유리 천장이 유명한 호주 최대 미술관.", ["미술관", "무료입장", "비오는날"]],
+      [16, "attraction", "tree", "로열 보타닉 가든", "Royal Botanic Gardens Victoria", -37.8304, 144.9796, "Birdwood Ave, Melbourne VIC 3004", "넓은 잔디와 호수가 있는 시티 옆 식물원. 피크닉하기 딱 좋아요.", ["피크닉", "산책", "무료"]],
+      [17, "attraction", "museum", "슈라인 오브 리멤브런스", "Shrine of Remembrance", -37.8305, 144.9734, "Birdwood Ave, Melbourne VIC 3004", "전쟁 기념관. 꼭대기 발코니에서 시티 스카이라인이 한눈에 보여요.", ["전망", "무료입장", "역사"]],
+      [18, "attraction", "museum", "멜버른 박물관", "Melbourne Museum", -37.8033, 144.9717, "11 Nicholson St, Carlton VIC 3053", "공룡 화석부터 실내 숲까지 볼거리가 많은 자연사·문화 박물관.", ["박물관", "비오는날", "아이랑"]],
+      [19, "attraction", "museum", "로열 전시관", "Royal Exhibition Building", -37.8047, 144.9717, "9 Nicholson St, Carlton VIC 3053", "칼턴 가든 안의 유네스코 세계유산 건물. 분수 앞 정원이 예뻐요.", ["세계유산", "건축", "산책"]],
+      [20, "attraction", "tree", "피츠로이 가든", "Fitzroy Gardens", -37.8130, 144.9800, "Wellington Pde, East Melbourne VIC 3002", "쿡 선장의 오두막과 온실이 있는 고풍스러운 정원.", ["산책", "피크닉", "무료"]],
+      [21, "attraction", "museum", "빅토리아 주 의사당", "Parliament House", -37.8110, 144.9737, "Spring St, East Melbourne VIC 3002", "계단이 웅장한 의사당 건물. 평일에는 무료 투어도 있어요.", ["건축", "무료투어", "역사"]],
+      [22, "attraction", "dumpling", "차이나타운", "Chinatown Melbourne", -37.8115, 144.9685, "Little Bourke St, Melbourne VIC 3000", "서양에서 가장 오래된 차이나타운 중 하나. 붉은 문과 맛집이 줄지어 있어요.", ["먹자골목", "야식", "만두"]],
+      [23, "attraction", "stadium", "멜버른 크리켓 그라운드", "Melbourne Cricket Ground (MCG)", -37.8200, 144.9834, "Brunton Ave, Richmond VIC 3002", "10만 명이 들어가는 거대한 경기장. 크리켓과 AFL 경기 분위기가 대단해요.", ["스포츠", "AFL", "투어"]],
+      [24, "attraction", "tower", "유레카 스카이덱", "Melbourne Skydeck", -37.8214, 144.9646, "7 Riverside Quay, Southbank VIC 3006", "유레카 타워 88층 전망대. 유리 박스 'The Edge'가 아찔해요.", ["전망", "야경", "데이트"]],
+      [25, "attraction", "bridge", "사우스뱅크 산책로", "Southbank Promenade", -37.8203, 144.9630, "Southbank Promenade, Southbank VIC 3006", "야라강을 따라 걷는 강변 산책로. 밤이면 크라운 앞 불기둥 쇼가 열려요.", ["야경", "산책", "강변"]],
+      [26, "attraction", "tower", "아츠 센터 멜버른", "Arts Centre Melbourne", -37.8211, 144.9688, "100 St Kilda Rd, Southbank VIC 3004", "에펠탑 같은 첨탑이 상징인 공연장. 뮤지컬과 발레를 볼 수 있어요.", ["공연", "뮤지컬", "야경"]],
+      [27, "attraction", "tree", "비라룽 마", "Birrarung Marr", -37.8184, 144.9730, "Batman Ave, Melbourne VIC 3000", "야라강변의 언덕진 공원. 축제가 자주 열려요.", ["강변", "피크닉", "축제"]],
+      [28, "attraction", "beach", "씨라이프 멜버른 아쿠아리움", "SEA LIFE Melbourne Aquarium", -37.8208, 144.9584, "King St, Melbourne VIC 3000", "펭귄과 상어를 볼 수 있는 강변 아쿠아리움.", ["아이랑", "실내", "비오는날"]],
+      [29, "attraction", "museum", "올드 멜버른 감옥", "Old Melbourne Gaol", -37.8078, 144.9653, "377 Russell St, Melbourne VIC 3000", "네드 켈리가 갇혔던 19세기 감옥. 으스스한 야간 투어도 있어요.", ["역사", "이색체험", "실내"]],
+      [30, "attraction", "graffiti", "AC/DC 레인", "AC/DC Lane", -37.8162, 144.9713, "AC/DC Ln, Melbourne VIC 3000", "록밴드 AC/DC 이름을 딴 골목. 록 음악 그래피티와 바가 있어요.", ["그래피티", "골목", "음악"]],
+      [31, "attraction", "graffiti", "센터 플레이스", "Centre Place", -37.8159, 144.9655, "Centre Pl, Melbourne VIC 3000", "디그레이브스와 이어지는 좁은 골목. 작은 카페와 그래피티가 빼곡해요.", ["골목", "카페거리", "인생샷건짐"]],
+      [32, "attraction", "museum", "멜버른 타운홀", "Melbourne Town Hall", -37.8150, 144.9666, "90-130 Swanston St, Melbourne VIC 3000", "시계탑이 있는 시청 건물. 코미디 페스티벌 공연장으로도 쓰여요.", ["건축", "역사", "공연"]],
+      [33, "attraction", "beach", "세인트킬다 비치", "St Kilda Beach", -37.8676, 144.9740, "Jacka Blvd, St Kilda VIC 3182", "트램 타고 갈 수 있는 해변. 노을 맛집이에요.", ["바다", "노을", "트램여행"]],
+      [34, "attraction", "bridge", "세인트킬다 피어", "St Kilda Pier", -37.8641, 144.9685, "Pier Rd, St Kilda VIC 3182", "해 질 녘이면 작은 리틀 펭귄을 볼 수 있는 부두.", ["펭귄", "노을", "바다"]],
+      [35, "attraction", "wheel", "루나 파크", "Luna Park Melbourne", -37.8679, 144.9767, "18 Lower Esplanade, St Kilda VIC 3182", "커다란 웃는 얼굴 입구로 유명한 100년 넘은 놀이공원.", ["놀이공원", "레트로", "인생샷건짐"]],
+      [36, "attraction", "beach", "브라이턴 배싱 박스", "Brighton Bathing Boxes", -37.9161, 144.9866, "Dendy St Beach, Brighton VIC 3186", "알록달록한 작은 탈의실 박스가 해변을 따라 늘어서 있어요.", ["바다", "인생샷건짐", "알록달록"]],
+      [37, "attraction", "graffiti", "브런즈윅 스트리트", "Brunswick Street, Fitzroy", -37.7988, 144.9784, "Brunswick St, Fitzroy VIC 3065", "빈티지숍, 바, 카페가 모인 피츠로이의 힙한 거리.", ["힙한거리", "빈티지", "바"]],
+      [38, "attraction", "market", "사우스 멜버른 마켓", "South Melbourne Market", -37.8324, 144.9566, "322-326 Coventry St, South Melbourne VIC 3205", "로컬이 사랑하는 시장. 가리비 요리와 딤섬이 유명해요.", ["시장", "주말추천", "먹방"]],
+      [39, "attraction", "beach", "앨버트 파크 호수", "Albert Park Lake", -37.8460, 144.9695, "Lakeside Dr, Albert Park VIC 3206", "한 바퀴 5km 남짓한 호수. F1 그랑프리 서킷이기도 해요.", ["산책", "러닝", "호수"]],
+      [40, "attraction", "museum", "멜버른 대학교", "University of Melbourne", -37.7982, 144.9610, "Parkville VIC 3010", "고풍스러운 석조 건물과 정원이 예쁜 캠퍼스.", ["캠퍼스", "산책", "건축"]],
+      [41, "attraction", "pasta", "라이곤 스트리트", "Lygon Street, Carlton", -37.7985, 144.9670, "Lygon St, Carlton VIC 3053", "멜버른 리틀 이탈리아. 파스타집과 젤라또 가게가 줄지어 있어요.", ["이탈리안", "젤라또", "먹자골목"]],
+      [42, "attraction", "market", "프라란 마켓", "Prahran Market", -37.8461, 144.9912, "163 Commercial Rd, South Yarra VIC 3141", "질 좋은 식재료와 델리가 모인 실내 시장.", ["시장", "주말추천", "델리"]],
+      [43, "attraction", "bridge", "프린세스 브리지", "Princes Bridge", -37.8190, 144.9678, "Princes Bridge, Melbourne VIC 3000", "플린더스 역과 사우스뱅크를 잇는 다리. 강과 시티 야경 포인트예요.", ["야경", "강변", "인생샷건짐"]],
+      [44, "attraction", "tree", "플래그스태프 가든", "Flagstaff Gardens", -37.8104, 144.9545, "309-311 William St, West Melbourne VIC 3003", "시티 서쪽의 조용한 공원. 점심 먹고 산책하기 좋아요.", ["산책", "피크닉", "조용함"]],
+      [45, "attraction", "tree", "멜버른 동물원", "Melbourne Zoo", -37.7841, 144.9515, "Elliott Ave, Parkville VIC 3052", "1862년에 문을 연 동물원. 코끼리와 고릴라 구역이 인기예요.", ["동물원", "아이랑", "주말추천"]],
+      [46, "attraction", "museum", "이민 박물관", "Immigration Museum", -37.8191, 144.9604, "400 Flinders St, Melbourne VIC 3000", "옛 세관 건물에 있는 박물관. 호주 이민의 역사를 볼 수 있어요.", ["박물관", "역사", "비오는날"]],
+      [47, "attraction", "arcade", "멜버른 센트럴", "Melbourne Central", -37.8102, 144.9628, "211 La Trobe St, Melbourne VIC 3000", "옛 탄환 공장 탑을 유리 돔으로 덮은 쇼핑몰.", ["쇼핑", "실내", "건축"]],
+      [48, "attraction", "museum", "애버츠퍼드 컨벤트", "Abbotsford Convent", -37.8024, 145.0047, "1 St Heliers St, Abbotsford VIC 3067", "옛 수녀원을 예술 공간으로 바꾼 곳. 마켓과 전시가 열려요.", ["예술", "주말추천", "산책"]],
+      [49, "attraction", "wine", "하드웨어 레인", "Hardware Lane", -37.8125, 144.9604, "Hardware Ln, Melbourne VIC 3000", "빨간 벽돌 골목에 야외 테이블 식당이 늘어선 거리.", ["골목", "야외석", "저녁"]],
+
+      // ---------- 도서관 ----------
+      [50, "library", "books", "시티 라이브러리", "City Library", -37.8166, 144.9662, "253 Flinders Ln, Melbourne VIC 3000", "플린더스 레인의 아담한 시립 도서관. 1층 카페도 있어요.", ["공부하기좋음", "무료와이파이", "조용함"]],
+      [51, "library", "books", "라이브러리 앳 더 독", "Library at The Dock", -37.8178, 144.9395, "107 Victoria Harbour Promenade, Docklands VIC 3008", "항구가 보이는 친환경 목조 도서관.", ["뷰맛집", "공부하기좋음", "조용함"]],
+      [52, "library", "books", "베일리우 도서관", "Baillieu Library", -37.7984, 144.9594, "University of Melbourne, Parkville VIC 3010", "멜버른 대학교 중앙 도서관. 희귀본 전시가 열리기도 해요.", ["캠퍼스", "공부하기좋음"]],
+      [53, "library", "books", "캐슬린 사임 도서관", "Kathleen Syme Library", -37.7997, 144.9677, "251 Faraday St, Carlton VIC 3053", "라이곤 스트리트 옆의 밝고 깔끔한 동네 도서관.", ["공부하기좋음", "조용함", "무료와이파이"]],
+
+      // ---------- 카페 ----------
+      [54, "cafe", "coffee", "패트리샤 커피 브루어스", "Patricia Coffee Brewers", -37.8137, 144.9597, "Cnr Little Bourke & Little William St, Melbourne VIC 3000", "의자 없이 서서 마시는 작은 스탠딩 커피바.", ["스탠딩바", "커피맛집", "오픈런"]],
+      [55, "cafe", "coffee", "마켓 레인 커피", "Market Lane Coffee", -37.8064, 144.9584, "Queen Victoria Market, Melbourne VIC 3000", "퀸 빅토리아 마켓 안의 스페셜티 로스터리.", ["커피맛집", "시장구경"]],
+      [56, "cafe", "coffee", "브라더 바바 부단", "Brother Baba Budan", -37.8137, 144.9627, "359 Little Bourke St, Melbourne VIC 3000", "천장에 의자가 매달린 작은 카페. 늘 줄이 있어요.", ["커피맛집", "인테리어", "웨이팅있음"]],
+      [57, "cafe", "coffee", "디그레이브스 에스프레소", "Degraves Espresso", -37.8168, 144.9656, "23-25 Degraves St, Melbourne VIC 3000", "디그레이브스 골목의 터줏대감 카페. 골목 분위기를 그대로 즐길 수 있어요.", ["골목", "야외석"]],
+      [58, "cafe", "lune", "하드웨어 소시에테", "Hardware Société", -37.8122, 144.9603, "120 Hardware St, Melbourne VIC 3000", "프렌치 감각 브런치로 유명한 카페. 주말 웨이팅은 각오하세요.", ["브런치", "웨이팅있음", "존맛"]],
+      [59, "cafe", "coffee", "세븐 시즈", "Seven Seeds", -37.8011, 144.9594, "114 Berkeley St, Carlton VIC 3053", "창고를 개조한 넓은 로스터리 카페.", ["커피맛집", "로스터리", "브런치"]],
+      [60, "cafe", "lune", "프라우드 메리", "Proud Mary", -37.8034, 144.9872, "172 Oxford St, Collingwood VIC 3066", "콜링우드의 인기 브런치 카페. 리코타 핫케이크가 유명해요.", ["브런치", "핫케이크", "웨이팅있음"]],
+      [61, "cafe", "coffee", "인더스트리 빈스", "Industry Beans", -37.7983, 144.9806, "3/62 Rose St, Fitzroy VIC 3065", "창고형 공간의 로스터리. 커피 메뉴 구성이 다양해요.", ["로스터리", "브런치", "커피맛집"]],
+      [62, "cafe", "lune", "하이어 그라운드", "Higher Ground", -37.8154, 144.9548, "650 Little Bourke St, Melbourne VIC 3000", "층고 높은 옛 발전소 건물 카페. 공간이 정말 멋져요.", ["인테리어", "브런치", "인생샷건짐"]],
+      [63, "cafe", "cake", "더 케틀 블랙", "The Kettle Black", -37.8337, 144.9737, "50 Albert Rd, South Melbourne VIC 3205", "예쁜 플레이팅으로 유명한 브런치 카페.", ["브런치", "플레이팅", "인스타맛집"]],
+      [64, "cafe", "lune", "탑 패덕", "Top Paddock", -37.8325, 144.9975, "658 Church St, Richmond VIC 3121", "블루베리 핫케이크로 유명한 리치먼드 브런치 카페.", ["브런치", "핫케이크", "주말추천"]],
+      [65, "cafe", "coffee", "옥션 룸스", "Auction Rooms", -37.8029, 144.9489, "103-107 Errol St, North Melbourne VIC 3051", "옛 경매장 건물을 개조한 노스 멜버른 카페.", ["커피맛집", "브런치", "인테리어"]],
+      [66, "cafe", "coffee", "펠레그리니스 에스프레소 바", "Pellegrini's Espresso Bar", -37.8115, 144.9716, "66 Bourke St, Melbourne VIC 3000", "1954년부터 이어온 이탈리안 에스프레소 바. 레트로 그 자체.", ["레트로", "노포", "에스프레소"]],
+      [67, "cafe", "cake", "호프턴 티 룸스", "Hopetoun Tea Rooms", -37.8157, 144.9643, "Shop 1 & 2, Block Arcade, 282 Collins St, Melbourne VIC 3000", "블록 아케이드 안 쇼윈도 케이크로 유명한 클래식 티룸.", ["디저트", "케이크", "웨이팅있음"]],
+      [68, "cafe", "coffee", "듀크스 커피 로스터스", "Dukes Coffee Roasters", -37.8164, 144.9661, "247 Flinders Ln, Melbourne VIC 3000", "플린더스 레인의 작은 로스터리. 테이크아웃으로 딱.", ["커피맛집", "테이크아웃"]],
+      [69, "cafe", "coffee", "세인트 알리", "St. ALi", -37.8316, 144.9592, "12-18 Yarra Pl, South Melbourne VIC 3205", "사우스 멜버른 골목 창고의 로스터리 카페.", ["로스터리", "브런치", "커피맛집"]],
+      [70, "cafe", "lune", "맨체스터 프레스", "Manchester Press", -37.8131, 144.9613, "8 Rankins Ln, Melbourne VIC 3000", "베이글로 유명한 골목 카페.", ["베이글", "브런치", "골목"]],
+      [71, "cafe", "coffee", "크림퍼", "Krimper", -37.8122, 144.9611, "20 Guildford Ln, Melbourne VIC 3000", "목공소였던 공간을 살린 골목 카페.", ["인테리어", "브런치", "골목"]],
+      [72, "cafe", "coffee", "트래블러", "Traveller", -37.8112, 144.9713, "14 Crossley St, Melbourne VIC 3000", "펠레그리니스 옆 작은 골목의 아담한 커피바.", ["커피맛집", "아담함"]],
+      [73, "cafe", "coffee", "코드 블랙 커피", "Code Black Coffee", -37.7685, 144.9654, "15-17 Weston St, Brunswick VIC 3056", "까만 인테리어가 멋진 브런즈윅 로스터리.", ["로스터리", "인테리어", "커피맛집"]],
+      [74, "cafe", "teapot", "뫼르크 초콜릿", "Mörk Chocolate Brew House", -37.8019, 144.9491, "150 Errol St, North Melbourne VIC 3051", "진한 핫초콜릿 전문점. 커피 대신 초콜릿이 땡길 때.", ["핫초코", "디저트", "겨울추천"]],
+      [75, "cafe", "lune", "티볼리 로드 베이커리", "Tivoli Road Bakery", -37.8400, 144.9935, "3 Tivoli Rd, South Yarra VIC 3141", "사우스야라 골목의 베이커리. 도넛과 빵이 일찍 품절돼요.", ["베이커리", "도넛", "오픈런"]],
+      [76, "cafe", "cake", "몽크 보디 다르마", "Monk Bodhi Dharma", -37.8694, 144.9936, "Rear 202 Carlisle St, Balaclava VIC 3183", "숨은 골목 안의 채식 브런치 카페.", ["비건", "브런치", "숨은맛집"]],
+      [77, "cafe", "gelato", "피다피포", "Pidapipó Gelateria", -37.7998, 144.9669, "299 Lygon St, Carlton VIC 3053", "라이곤 스트리트의 인기 젤라또 가게. 누텔라 탭이 명물이에요.", ["젤라또", "디저트", "존맛"]],
+      [78, "cafe", "gelato", "젤라또 메시나", "Gelato Messina Fitzroy", -37.8019, 144.9837, "237 Smith St, Fitzroy VIC 3065", "독특한 맛이 매주 바뀌는 젤라또 가게.", ["젤라또", "디저트", "야식"]],
+      [79, "cafe", "cake", "브루네티", "Brunetti Classico", -37.7983, 144.9671, "380 Lygon St, Carlton VIC 3053", "케이크와 이탈리안 디저트가 가득한 대형 카페.", ["디저트", "케이크", "이탈리안"]],
+      [80, "cafe", "coffee", "센서리 랩", "Sensory Lab", -37.8150, 144.9645, "297 Little Collins St, Melbourne VIC 3000", "쇼핑하다 들르기 좋은 시내 스페셜티 커피바.", ["커피맛집", "테이크아웃"]],
+      [81, "cafe", "coffee", "에브리데이 커피", "Everyday Coffee", -37.7988, 144.9875, "33 Johnston St, Collingwood VIC 3066", "동네 사람들이 매일 들르는 콜링우드 커피집.", ["커피맛집", "로컬"]],
+      [82, "cafe", "lune", "오퍼레이터25", "Operator25", -37.8127, 144.9592, "25 Wills St, Melbourne VIC 3000", "옛 전화교환국 건물의 브런치 카페.", ["브런치", "인테리어"]],
+      [83, "cafe", "donut", "아메리칸 도넛 키친", "American Doughnut Kitchen", -37.8073, 144.9574, "Queen Victoria Market, Queen St, Melbourne VIC 3000", "1950년부터 마켓 앞을 지킨 도넛 트럭. 따뜻한 잼 도넛이 명물.", ["도넛", "노포", "시장구경"]],
+
+      // ---------- 맛집 ----------
+      [84, "food", "dumpling", "플라워 드럼", "Flower Drum", -37.8113, 144.9693, "17 Market Ln, Melbourne VIC 3000", "멜버른 최고급 광둥 요리 레스토랑. 북경오리가 유명해요.", ["파인다이닝", "중식", "기념일"]],
+      [85, "food", "taco", "모비다", "MoVida", -37.8167, 144.9693, "1 Hosier Ln, Melbourne VIC 3000", "호지어 레인 입구의 스페인 타파스 바.", ["타파스", "와인", "데이트"]],
+      [86, "food", "noodleBowl", "슈퍼노멀", "Supernormal", -37.8160, 144.9688, "180 Flinders Ln, Melbourne VIC 3000", "아시안 퓨전 레스토랑. 랍스터 롤이 시그니처예요.", ["아시안퓨전", "랍스터롤", "존맛"]],
+      [87, "food", "pasta", "그로시 플로렌티노", "Grossi Florentino", -37.8116, 144.9712, "80 Bourke St, Melbourne VIC 3000", "1928년부터 이어진 클래식 이탈리안 레스토랑.", ["이탈리안", "노포", "기념일"]],
+      [88, "food", "noodleBowl", "하카타 겐스케", "Hakata Gensuke", -37.8123, 144.9681, "168 Russell St, Melbourne VIC 3000", "진한 돈코츠 라멘집. 늘 줄이 길어요.", ["라멘", "웨이팅있음", "혼밥"]],
+      [89, "food", "noodleBowl", "슈진코", "Shujinko", -37.8111, 144.9673, "225 Russell St, Melbourne VIC 3000", "24시간 여는 라멘집. 늦은 밤 해장에 딱.", ["라멘", "24시간", "야식"]],
+      [90, "food", "dumpling", "산둥 마마", "ShanDong MaMa", -37.8124, 144.9681, "Shop 7, Mid City Arcade, 200 Bourke St, Melbourne VIC 3000", "아케이드 안의 작은 만두집. 생선 만두가 유명해요.", ["만두", "가성비", "혼밥"]],
+      [91, "food", "dumpling", "후통 덤플링 바", "HuTong Dumpling Bar", -37.8114, 144.9694, "14-16 Market Ln, Melbourne VIC 3000", "샤오롱바오로 유명한 차이나타운 만두집.", ["샤오롱바오", "만두", "웨이팅있음"]],
+      [92, "food", "wine", "김렛", "Gimlet at Cavendish House", -37.8148, 144.9697, "33 Russell St, Melbourne VIC 3000", "1920년대 건물의 우아한 레스토랑 겸 바.", ["파인다이닝", "칵테일", "기념일"]],
+      [93, "food", "wine", "엠블라", "Embla", -37.8132, 144.9688, "122 Russell St, Melbourne VIC 3000", "장작불 요리와 내추럴 와인으로 사랑받는 와인바.", ["와인바", "내추럴와인", "데이트"]],
+      [94, "food", "cloche", "큐뮬러스 잉크", "Cumulus Inc.", -37.8149, 144.9718, "45 Flinders Ln, Melbourne VIC 3000", "아침부터 저녁까지 여는 세련된 올데이 다이닝.", ["올데이다이닝", "브런치", "와인"]],
+      [95, "food", "wine", "바 루리냐", "Bar Lourinhã", -37.8133, 144.9721, "37 Little Collins St, Melbourne VIC 3000", "포르투갈·스페인풍 타파스를 파는 아담한 바.", ["타파스", "와인바", "데이트"]],
+      [96, "food", "noodleBowl", "통카", "Tonka", -37.8163, 144.9699, "20 Duckboard Pl, Melbourne VIC 3000", "골목 안 모던 인도 레스토랑.", ["인도요리", "데이트", "골목"]],
+      [97, "food", "dumpling", "코다", "Coda", -37.8157, 144.9698, "141 Flinders Ln, Melbourne VIC 3000", "프렌치와 베트남 요리를 섞은 지하 레스토랑.", ["아시안퓨전", "데이트"]],
+      [98, "food", "dumpling", "루시 리우", "Lucy Liu", -37.8164, 144.9684, "23 Oliver Ln, Melbourne VIC 3000", "네온 분위기의 팬아시안 레스토랑. 단체로 가기 좋아요.", ["아시안퓨전", "칵테일", "단체"]],
+      [99, "food", "taco", "마마시타", "Mamasita", -37.8143, 144.9727, "1/11 Collins St, Melbourne VIC 3000", "멕시칸 길거리 음식과 마르가리타 맛집.", ["멕시칸", "타코", "칵테일"]],
+      [100, "food", "taco", "가지", "Gazi", -37.8159, 144.9711, "2 Exhibition St, Melbourne VIC 3000", "천장에 화분이 매달린 그리스 길거리 음식점.", ["그리스요리", "수블라키", "인테리어"]],
+      [101, "food", "noodleBowl", "키수메", "Kisume", -37.8161, 144.9685, "175 Flinders Ln, Melbourne VIC 3000", "3층 규모의 세련된 일식·스시 레스토랑.", ["일식", "스시", "기념일"]],
+      [102, "food", "noodleBowl", "소이 38", "Soi 38", -37.8125, 144.9716, "38 McIlwraith Pl, Melbourne VIC 3000", "주차장 안에 숨은 태국 국수집. 보트 누들이 유명해요.", ["태국음식", "숨은맛집", "가성비"]],
+      [103, "food", "burger", "앤드루스 햄버거스", "Andrew's Hamburgers", -37.8432, 144.9549, "144 Bridport St, Albert Park VIC 3206", "1939년부터 이어온 동네 수제버거집.", ["버거", "노포", "로컬"]],
+      [104, "food", "pizza", "티아모", "Tiamo", -37.7996, 144.9669, "303 Lygon St, Carlton VIC 3053", "라이곤 스트리트의 정겨운 오래된 이탈리안 식당.", ["이탈리안", "노포", "가성비"]],
+      [105, "food", "pizza", "D.O.C 피자 칼턴", "D.O.C Pizza & Mozzarella Bar", -37.7996, 144.9683, "295 Drummond St, Carlton VIC 3053", "모차렐라 바가 있는 정통 나폴리 피자집.", ["피자", "이탈리안", "존맛"]],
+      [106, "food", "pizza", "400 그라디", "400 Gradi", -37.7730, 144.9715, "99 Lygon St, Brunswick East VIC 3057", "세계 피자 대회 우승 셰프의 나폴리 피자.", ["피자", "존맛", "이탈리안"]],
+      [107, "food", "cloche", "아티카", "Attica", -37.8770, 145.0001, "74 Glen Eira Rd, Ripponlea VIC 3185", "호주 식재료로 코스 요리를 내는 유명 파인다이닝.", ["파인다이닝", "기념일", "예약필수"]],
+      [108, "food", "cloche", "뷔 드 몽드", "Vue de monde", -37.8189, 144.9578, "Level 55, Rialto, 525 Collins St, Melbourne VIC 3000", "리알토 55층의 전망 파인다이닝.", ["파인다이닝", "뷰맛집", "기념일"]],
+      [109, "food", "noodleBowl", "미스터 미야기", "Mr Miyagi", -37.8565, 144.9926, "99 Chapel St, Windsor VIC 3181", "활기찬 분위기의 모던 일식 이자카야.", ["일식", "이자카야", "단체"]],
+      [110, "food", "cloche", "록풀 바 앤 그릴", "Rockpool Bar & Grill", -37.8238, 144.9579, "Crown Riverside, 8 Whiteman St, Southbank VIC 3006", "드라이에이징 스테이크로 유명한 그릴 레스토랑.", ["스테이크", "기념일", "파인다이닝"]],
+      [111, "food", "taco", "스탈락티츠", "Stalactites", -37.8117, 144.9669, "177-183 Lonsdale St, Melbourne VIC 3000", "그리스 동네의 24시간 수블라키 노포.", ["그리스요리", "24시간", "야식"]],
+      [112, "food", "dumpling", "상하이 스트리트", "Shanghai Street Dumpling", -37.8127, 144.9634, "342 Little Bourke St, Melbourne VIC 3000", "푸짐하고 저렴한 만두와 국수.", ["만두", "가성비", "혼밥"]],
+      [113, "food", "wine", "루프탑 바", "Rooftop Bar", -37.8113, 144.9656, "Level 7, Curtin House, 252 Swanston St, Melbourne VIC 3000", "커틴 하우스 옥상 바. 여름엔 루프탑 영화관도 열려요.", ["루프탑", "뷰맛집", "칵테일"]]
+    ].map(([id, category, art, name, engName, lat, lng, address, desc, tags]) => ({ id, category, art, name, engName, lat, lng, address, desc, tags }));
+
     const DEFAULT_COMMENTS = {
       1: [{ author: "멜버른산책자", text: "비 오는 날 돔 아래 앉아 책 읽으면 시간 가는 줄 몰라요", date: "2026.11.12" }],
       2: [{ author: "크루아상러버", text: "아침 8시 30분쯤 가니까 갓 나온 아몬드 크루아상 바로 겟!", date: "2026.11.20" }],
@@ -1438,6 +1781,8 @@
       CUSTOM_PLACES: "melb_sketch_custom_places_v1",
       COMMENTS: "melb_sketch_comments_v1"
     };
+
+    const CUSTOM_ID_START = 1000;
 
     const state = {
       places: [],
@@ -1455,8 +1800,18 @@
     }
 
     function loadState() {
-      const customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
-      state.places = [...DEFAULT_PLACES, ...customPlaces].map(p => ({ tags: [], ...p }));
+      const builtIn = [...DEFAULT_PLACES, ...MORE_PLACES];
+      let customPlaces = safeJsonParse(localStorage.getItem(STORAGE_KEYS.CUSTOM_PLACES), []);
+      // 예전에 직접 추가한 장소 번호가 기본 장소와 겹치면 1000번대로 옮겨요
+      let nextId = Math.max(CUSTOM_ID_START, ...customPlaces.map(p => p.id)) + 1;
+      let remapped = false;
+      customPlaces = customPlaces.map(p => {
+        if (p.id >= CUSTOM_ID_START) return p;
+        remapped = true;
+        return { ...p, id: nextId++ };
+      });
+      if (remapped) localStorage.setItem(STORAGE_KEYS.CUSTOM_PLACES, JSON.stringify(customPlaces));
+      state.places = [...builtIn, ...customPlaces].map(p => ({ tags: [], ...p }));
 
       state.bookmarks = new Set(safeJsonParse(localStorage.getItem(STORAGE_KEYS.BOOKMARKS), []));
       state.comments = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COMMENTS), null) || JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
@@ -1521,8 +1876,21 @@
     // =========================================================================
     const galleryEl = document.getElementById("gallery");
 
-    function cardLetter(index) {
-      return index < 26 ? String.fromCharCode(65 + index) : String(index + 1);
+    const CATEGORY_ORDER = ["attraction", "food", "cafe", "library"];
+
+    function cardHtml(place) {
+      const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
+      const flipped = state.selectedPlaceId === place.id;
+      return `
+        <button class="flip-card ${flipped ? "flipped" : ""}" data-id="${place.id}" aria-pressed="${flipped}" aria-label="${escapeHtml(place.engName || place.name)}" title="${escapeHtml(place.name)}">
+          <div class="flip-inner">
+            <div class="flip-face flip-front">${artFor(place)}</div>
+            <div class="flip-face flip-back" style="background:${cat.color}">
+              <div class="back-name">${escapeHtml(place.engName || place.name)}</div>
+              ${place.engName ? `<div class="back-sub">${escapeHtml(place.name)}</div>` : ""}
+            </div>
+          </div>
+        </button>`;
     }
 
     function renderGallery() {
@@ -1531,26 +1899,16 @@
         galleryEl.innerHTML = `<div class="gallery-empty">찾는 장소가 없어요.</div>`;
         return;
       }
-      galleryEl.innerHTML = visible
-        .map(place => {
-          const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
-          const letter = cardLetter(state.places.indexOf(place));
-          const flipped = state.selectedPlaceId === place.id;
-          return `
-            <button class="flip-card ${flipped ? "flipped" : ""}" data-id="${place.id}" aria-pressed="${flipped}" aria-label="${escapeHtml(place.engName || place.name)}">
-              <div class="flip-inner">
-                <div class="flip-face flip-front">
-                  ${artFor(place)}
-                  <span class="card-letter">${letter}</span>
-                </div>
-                <div class="flip-face flip-back" style="background:${cat.color}">
-                  <div class="back-name">${escapeHtml(place.engName || place.name)}</div>
-                  ${place.engName ? `<div class="back-sub">${escapeHtml(place.name)}</div>` : ""}
-                </div>
-              </div>
-            </button>`;
-        })
-        .join("");
+      // 전체 보기에서는 종류별로 묶어서 보여줘요
+      if (state.activeCategory === "all" && !state.query.trim()) {
+        galleryEl.innerHTML = CATEGORY_ORDER.map(key => {
+          const group = visible.filter(p => p.category === key);
+          if (!group.length) return "";
+          return `<h3 class="gallery-heading"><span class="chip-dot" style="background:${CATEGORIES[key].color}"></span>${CATEGORIES[key].label} <span>${group.length}</span></h3>` + group.map(cardHtml).join("");
+        }).join("");
+        return;
+      }
+      galleryEl.innerHTML = visible.map(cardHtml).join("");
     }
 
     function syncCardFlips(hopId) {
@@ -1582,7 +1940,7 @@
     // =========================================================================
     // [6] 지도 (MapLibre + OpenFreeMap 벡터 타일, 일러스트 톤 커스텀 스타일)
     // =========================================================================
-    const MELBOURNE_CBD = [144.9631, -37.8136]; // [경도, 위도]
+    const MELBOURNE_CBD = [144.9655, -37.8143]; // [경도, 위도]
     const START_ZOOM = window.matchMedia("(max-width: 820px)").matches ? 14.2 : 15;
     const COLORS = {
       paper: "#F6F0E1",
@@ -2312,7 +2670,7 @@
         return;
       }
 
-      const maxId = state.places.reduce((m, p) => Math.max(m, p.id), 0);
+      const maxId = state.places.reduce((m, p) => Math.max(m, p.id), CUSTOM_ID_START);
       // 영어 이름: 검색 결과 이름 → 입력한 이름이 영어면 그대로
       const hasLatin = str => /[a-z]/i.test(str || "");
       let engName = hasLatin(foundPlace?.name) ? foundPlace.name : hasLatin(name) ? name : "";

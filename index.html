@@ -906,10 +906,14 @@
       background: var(--brown);
       color: var(--bg);
       font-size: 10px;
+      line-height: 1;
+      box-sizing: border-box;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
+
+    .count-badge span { display: block; transform: translateY(0.45px); } /* 이 폰트 숫자가 반 픽셀쯤 떠 보여서 내려줘요 */
 
     /* ================= 장소 추가 모달 ================= */
     .modal-backdrop {
@@ -4822,7 +4826,7 @@
 
     function renderCourseUI() {
       renderHomeRow();
-      courseCountBadge.textContent = state.course.length;
+      courseCountBadge.innerHTML = `<span>${state.course.length}</span>`;
 
       if (!state.course.length) {
         courseStatsEl.textContent = t("courseHint");

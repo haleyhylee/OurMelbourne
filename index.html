@@ -4522,9 +4522,35 @@
         const tagQ = q.slice(1);
         return list.filter(p => (p.tags || []).some(tg => tagMatches(tg, tagQ)));
       }
-      return list.filter(p =>
-        [p.name, p.engName, p.address, p.desc, EN_DESC[p.id], ...(p.tags || []), ...(p.tags || []).map(tg => EN_TAGS[tg])].join(" ").toLowerCase().includes(q)
-      );
+      // 한 글자 검색은 정확히 맞는 것만 (자모로 쪼개면 '파'가 '팍'까지 걸려서)
+      const fq = q.replace(/\s/g, "").length >= 2 ? searchFold(q) : "";
+      const hit = str => str.toLowerCase().includes(q) || (fq && searchFold(str).includes(fq));
+      const found = list.filter(p => hit([p.name, p.engName, p.address, p.desc, EN_DESC[p.id], ...(p.tags || []), ...(p.tags || []).map(tg => EN_TAGS[tg])].join(" ")));
+      // 이름이 맞는 장소를 먼저
+      const byName = found.filter(p => hit((p.name || "") + " " + (p.engName || "")));
+      return [...byName, ...found.filter(p => !byName.includes(p))];
+    }
+
+    // 검색 너그럽게: 띄어쓰기·기호 무시, 외래어 표기 차이(칼튼/칼턴, 스트릿/스트리트, 센타/센터) 흡수
+    const VOWEL_FOLD = { "ㅡ": "ㅓ", "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅞ", "ㅚ": "ㅞ" };
+    const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", JONG = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+    const foldCache = new Map();
+    function searchFold(str) {
+      if (foldCache.has(str)) return foldCache.get(str);
+      let t = String(str || "").toLowerCase().normalize("NFC")
+        .replace(/스트릿/g, "스트리트").replace(/센타/g, "센터").replace(/가덴/g, "가든").replace(/라이브러리/g, "도서관")
+        .replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ]/g, "");
+      let out = "";
+      for (const ch of t) {
+        const c = ch.charCodeAt(0) - 0xAC00;
+        if (c >= 0 && c < 11172) {
+          const v = JUNG[(c % 588) / 28 | 0];
+          out += CHO[c / 588 | 0] + (VOWEL_FOLD[v] || v) + JONG[c % 28];
+        } else out += VOWEL_FOLD[ch] || ch;
+      }
+      if (foldCache.size > 3000) foldCache.clear();
+      foldCache.set(str, out);
+      return out;
     }
 
     // =========================================================================

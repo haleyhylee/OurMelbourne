@@ -2810,7 +2810,7 @@
         shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
-        pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Filled in automatically when you search",
+        pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Paste the address or a Google Maps link", addrFound: "Found from the address", tAddrNotFound: "Couldn't find that address. Please drop a pin on the map", tShortLink: "That link can't be read. Please paste the address instead",
         fDesc: "One-line intro *", fDescPh: "Tell us about it in a line", fTags: "Tags", fTagsHint: "one at a time, with a comma or Enter",
         tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
@@ -2838,7 +2838,7 @@
         shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
-        pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "검색하면 자동으로 채워져요",
+        pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "주소나 구글 지도 링크를 붙여 넣어도 돼요", addrFound: "주소로 위치를 찾았어요", tAddrNotFound: "주소로 위치를 못 찾았어요. 지도에 핀을 찍어 주세요", tShortLink: "이 링크로는 위치를 못 읽어요. 주소를 복사해서 넣어 주세요",
         fDesc: "한 줄 소개 *", fDescPh: "어떤 곳인지 짧게 적어주세요", fTags: "태그", fTagsHint: "쉼표(,)나 엔터로 하나씩",
         tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
         results: n => `${n}곳`,
@@ -5763,6 +5763,7 @@
 
     function applyFoundPlace(r) {
       pinnedByMap = false;
+      byAddress = false;
       resetLocationBtn.textContent = t("searchAgain");
       foundPlace = r;
       nameInput.value = r.name;
@@ -5777,12 +5778,95 @@
 
     function clearFoundPlace(clearResults = true) {
       foundPlace = null;
+      byAddress = false;
       pinnedByMap = false;
       foundEl.style.display = "none";
       latInput.value = "";
       lngInput.value = "";
       if (clearResults) resultsEl.innerHTML = "";
     }
+
+    // ---- 주소 칸만으로 위치 찾기 (구글 지도에서 복사한 주소·공유 텍스트·링크) ----
+    let byAddress = false, lastAddrTried = "";
+    // 구글 지도 링크 안의 좌표: !3d..!4d.. (장소 자체) > @lat,lng (화면 가운데) > ?q=lat,lng
+    function coordsFromText(text) {
+      const m = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(text) || /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(text)
+        || /[?&](?:q|query|ll|center|destination)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i.exec(text) || /^\s*(-3\d\.\d+)\s*,\s*(14\d\.\d+)\s*$/.exec(text);
+      return m ? { lat: Number(m[1]), lng: Number(m[2]) } : null;
+    }
+    // 주소를 검색하기 좋게: 가게 호수·층·나라 이름은 빼요
+    function cleanAddress(a) {
+      return a.replace(/\b(shop|suite|level|unit|kiosk|stall)\s*[\w.-]+(\s*&\s*[\w.-]+)?\s*,?\s*/gi, "")
+        .replace(/\b(cnr|corner( of)?)\s+/gi, "").replace(/,?\s*(australia|오스트레일리아|호주)\s*$/i, "")
+        .replace(/\bVIC\b/g, "").replace(/\s+,/g, ",").replace(/\s{2,}/g, " ").trim();
+    }
+    async function geocodeAddress(address) {
+      const base = cleanAddress(address);
+      const tries = [base, base.replace(/^\d+[a-z]?\s*\/\s*/i, ""), base.replace(/^[^,]*&[^,]*?(\b[\w' ]+\b(st|street|ln|lane|rd|road|pde|parade|ave|avenue|pl|place)\b)/i, "$1")];
+      for (const q of [...new Set(tries)].filter(Boolean)) {
+        try {
+          if (GOOGLE_MAPS_API_KEY) { const g = await searchGoogle(q); if (g[0]) return g[0]; continue; }
+          const params = new URLSearchParams({ q, format: "jsonv2", limit: "1", countrycodes: "au", viewbox: "143.8,-37.45,145.75,-38.75", bounded: "1", "accept-language": "en" });
+          const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
+          if (!res.ok) continue;
+          const [hit] = await res.json();
+          if (hit) return { lat: Number(hit.lat), lng: Number(hit.lon) };
+        } catch (err) { console.warn("주소 찾기 실패", err); }
+      }
+      return null;
+    }
+    function applyAddressLocation(lat, lng) {
+      byAddress = true; pinnedByMap = false; foundPlace = null;
+      resultsEl.innerHTML = "";
+      manualEl.classList.remove("show");
+      latInput.value = lat.toFixed(6);
+      lngInput.value = lng.toFixed(6);
+      foundTextEl.textContent = `✓ ${t("addrFound")}`;
+      resetLocationBtn.textContent = t("searchAgain");
+      foundEl.style.display = "flex";
+    }
+    // 위치를 찾으면 true. 검색·핀으로 이미 정한 위치는, 링크를 붙여 넣은 게 아니면 그대로 둬요
+    async function locateFromAddress(raw = addressInput.value, { quiet = false } = {}) {
+      let text = (raw || "").replace(/\s*(https?:\/\/)/g, "\n$1").trim(); // 링크가 주소 뒤에 붙어 와도 나눠요
+      if (!text) return false;
+      const hasLoc = latInput.value && lngInput.value;
+      const isLink = /https?:\/\/\S*(google\.[a-z.]+\/maps|maps\.google|goo\.gl|maps\.app)/i.test(text);
+      if (hasLoc && !byAddress && !isLink) return true;
+      // 구글 지도 '공유' 글: 이름 / 주소 / 링크 가 줄마다 와요 (안드로이드는 "이름 · 주소")
+      if (/\n/.test(text) || isLink) {
+        const lines = text.split(/\n+/).flatMap(l => l.split(" · ")).map(l => l.trim()).filter(Boolean);
+        const url = lines.find(l => /^https?:\/\//i.test(l)) || "";
+        const rest = lines.filter(l => !/^https?:\/\//i.test(l));
+        const nameFromUrl = /\/maps\/place\/([^/@]+)/.exec(url)?.[1];
+        let placeName = rest.length > 1 ? rest[0] : "";
+        if (!placeName && nameFromUrl) { try { placeName = decodeURIComponent(nameFromUrl.replace(/\+/g, " ")); } catch {} }
+        const addr = rest.length > 1 ? rest.slice(1).join(", ") : rest[0] || "";
+        if (placeName && !nameInput.value.trim()) nameInput.value = placeName;
+        addressInput.value = addr;
+        const c = coordsFromText(url);
+        if (c) { applyAddressLocation(c.lat, c.lng); return true; }
+        if (!addr) { if (!quiet) showToast(t("tShortLink")); return false; }
+        text = addr;
+      }
+      const c = coordsFromText(text);
+      if (c) { applyAddressLocation(c.lat, c.lng); return true; }
+      if (text === lastAddrTried && hasLoc) return true;
+      lastAddrTried = text;
+      foundTextEl.textContent = t("searching"); foundEl.style.display = "flex";
+      const hit = await geocodeAddress(text);
+      if (addressInput.value.trim() !== text && !addressInput.value.includes(text)) return !!hit; // 그새 또 바꿨어요
+      if (hit) { applyAddressLocation(hit.lat, hit.lng); return true; }
+      if (!(latInput.value && lngInput.value)) foundEl.style.display = "none";
+      if (!quiet) { showToast(t("tAddrNotFound")); manualEl.classList.add("show"); }
+      return false;
+    }
+    // 한 줄 입력칸은 붙여 넣을 때 줄바꿈이 사라져서, 클립보드 글을 직접 읽어요
+    addressInput.addEventListener("paste", e => {
+      const txt = e.clipboardData?.getData("text") || "";
+      if (/\n|https?:\/\//.test(txt)) { e.preventDefault(); locateFromAddress(txt); }
+      else setTimeout(() => locateFromAddress(), 0);
+    });
+    addressInput.addEventListener("change", () => locateFromAddress());
 
     searchBtn.addEventListener("click", runPlaceSearch);
     nameInput.addEventListener("keydown", e => {
@@ -5906,6 +5990,7 @@
     function applyMapPin(lat, lng) {
       foundPlace = null;
       pinnedByMap = true;
+      byAddress = false;
       resultsEl.innerHTML = "";
       manualEl.classList.remove("show");
       latInput.value = lat.toFixed(6);
@@ -5957,6 +6042,7 @@
 
       const name = nameInput.value.trim();
       const category = document.getElementById("newPlaceCat").value;
+      if (!(latInput.value && lngInput.value) && addressInput.value.trim()) await locateFromAddress(addressInput.value, { quiet: true });
       const lat = parseFloat(latInput.value);
       const lng = parseFloat(lngInput.value);
       const desc = document.getElementById("newPlaceDesc").value.trim();
@@ -6041,7 +6127,7 @@
 
     let toastTimer = null;
     // 안 된 일(에러·경고)은 빨간 말풍선으로 보여줘요
-    const ERROR_TOASTS = ["tBadName", "tDelFail", "tNeedLocation", "tOutside", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
+    const ERROR_TOASTS = ["tAddrNotFound", "tShortLink", "tBadName", "tDelFail", "tNeedLocation", "tOutside", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
     function showToast(msg, isError) {
       const toast = document.getElementById("toast");
       toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));

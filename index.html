@@ -906,6 +906,7 @@
       background-repeat: no-repeat; background-position: right 18px center; }
     /* 직접 쓰는 칸(이름·한 줄 소개·태그)은 흰 바탕 */
     #newPlaceName, #newPlaceDesc, .tag-input { background: #FFFFFF; }
+    #newPlaceDesc { line-height: 1.45; min-height: 86px; resize: vertical; }
     .tag-input input { flex: 1; min-width: 120px; border: none; background: transparent; outline: none; font-size: 13.5px; padding: 2px 4px; }
     .tag-input input::placeholder { color: #B79A88; }
     .tag-bubble .tag-x { border: none; background: none; color: inherit; cursor: pointer; font-size: 11px; line-height: 1; padding: 0 0 0 2px; opacity: 0.7; }
@@ -1189,7 +1190,7 @@
 
         <div class="form-group">
           <label class="form-label" for="newPlaceDesc" data-i18n="fDesc">One-line intro *</label>
-          <textarea class="input" id="newPlaceDesc" rows="2" data-i18n-ph="fDescPh" placeholder="Tell us about it in a line" required></textarea>
+          <textarea class="input" id="newPlaceDesc" rows="3" data-i18n-ph="fDescPh" placeholder="Tell us about it in a line" required></textarea>
         </div>
 
         <div class="form-group">

@@ -3728,7 +3728,7 @@
       serverComments[placeId] = null;
       sb(`/rest/v1/comments?place_id=eq.${placeId}&select=id,author,body,photo_url,created_at&order=created_at.desc&limit=50`)
         .then(rows => {
-          serverComments[placeId] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at), photo: r.photo_url || undefined, ...NOTE_FIX[r.id] }));
+          serverComments[placeId] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at), photo: r.photo_url || undefined }));
           if (state.selectedPlaceId === placeId) refreshDrawer();
         })
         .catch(err => { serverComments[placeId] = []; console.warn("후기 불러오기 실패", err); });
@@ -3766,8 +3766,7 @@
     }
     // 서버 사진은 파일 이름에 촬영 날짜를 넣어둬요: .../photos/t20261204-....jpg
     // 촬영 날짜 기능 전에 올라간 사진은 여기서 날짜를 직접 적어줘요 (파일 이름 → 찍은 날)
-    // 서버 글은 공개 키로 못 고쳐서, 여기서 덮어 보여줘요 (id: 바꿀 값)
-    const NOTE_FIX = { 2: { author: "hy" }, 3: { author: "hy", text: "Hi, I'm Hyeyeon! I made this site during my working holiday in Melbourne, to make good memories and have more fun exploring the city. Nice to meet you all!" } };
+    // 자동번역 대신 이 번역을 써요 (이름이 엉뚱하게 바뀌지 않게)
     const TR_FIX = { "ko|Hi, I'm Hyeyeon! I made this site during my working holiday in Melbourne, to make good memories and have more fun exploring the city. Nice to meet you all!": '안녕하세요, 혜연이에요! 멜버른 워킹홀리데이 중에 좋은 추억도 남기고 도시를 더 재밌게 알아가고 싶어서 이 사이트를 만들었어요. 모두 반가워요!' };
     const TAKEN_FIX = { "1796303089768-3bhxfxhh.jpg": "2026.11.26" };
     const takenFromUrl = url => { const fix = TAKEN_FIX[(url || "").split("/").pop()]; if (fix) return fix; const m = /\/t(\d{4})(\d{2})(\d{2})-[^/]*$/.exec(url || ""); return m ? `${m[1]}.${m[2]}.${m[3]}` : null; };
@@ -4224,7 +4223,7 @@
       loadingPhotos = true;
       sb("/rest/v1/comments?photo_url=not.is.null&select=id,place_id,author,photo_url,created_at&order=created_at.desc&limit=60")
         .then(rows => {
-          serverPhotos = rows.map(r => ({ id: r.id, placeId: Number(r.place_id), author: r.author, date: takenFromUrl(r.photo_url) || fmtDate(r.created_at), photo: r.photo_url, ...NOTE_FIX[r.id] }));
+          serverPhotos = rows.map(r => ({ id: r.id, placeId: Number(r.place_id), author: r.author, date: takenFromUrl(r.photo_url) || fmtDate(r.created_at), photo: r.photo_url }));
         })
         .catch(err => { serverPhotos = serverPhotos || []; console.warn("사진 불러오기 실패", err); })
         .finally(() => { loadingPhotos = false; if (galleryOn()) renderGallery(); });
@@ -6053,7 +6052,7 @@
         if (SERVER_ON && !gbLoaded) {
           gbLoaded = true;
           sb(`/rest/v1/comments?place_id=eq.${GB_ID}&select=id,author,body,photo_url,created_at&order=created_at.desc&limit=200`)
-            .then(rows => { serverComments[GB_ID] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at), ...NOTE_FIX[r.id] })); })
+            .then(rows => { serverComments[GB_ID] = rows.map(r => ({ id: r.id, author: r.author, text: r.body, date: fmtDate(r.created_at) })); })
             .catch(err => { gbLoaded = false; console.warn("방명록 불러오기 실패", err); })
             .finally(renderGuestbook);
         }

@@ -86,6 +86,7 @@
 
     .nav-btn:hover { opacity: 1; }
     .nav-btn .nav-label { display: none; } /* 저장 탭은 하트만 */
+    .nav-btn .nav-heart { font-size: 1.15em; }
     .nav-btn.active { opacity: 1; font-weight: 700; text-shadow: 0 0 0.4px currentColor; }
 
     .header-tools {
@@ -1137,10 +1138,10 @@
       .logo { font-size: 21px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; }
       .nav { grid-template-columns: repeat(7, auto); grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
       .nav::-webkit-scrollbar { display: none; }
-      .nav-btn { white-space: nowrap; font-size: 13px; }
+      .nav-btn { white-space: nowrap; font-size: 12.5px; }
       .legend { left: 168px; }
       .nav-btn:not(:first-child):not(:last-child) { position: relative; left: 5px; } /* All·하트는 그대로, 가운데 넷만 살짝 오른쪽 */
-      .nav-btn .nav-heart { font-size: 1.1em; }
+      .nav-btn .nav-heart { font-size: 1.25em; }
       .header-tools { grid-column: 2; grid-row: 1; gap: 4px; min-width: 0; }
       .header-tools .icon-btn, .header-tools .lang-switch { padding-left: 4px; padding-right: 4px; }
       .search-input { width: 62px; }
@@ -1369,7 +1370,7 @@
             <p class="gb-sub" data-i18n="gbSub">Ideas for the site, places we missed, or just say hi!</p>
             <form class="gb-form" id="gbForm">
               <div class="comment-form-row">
-                <input class="input" name="author" type="text" maxlength="30" data-i18n-ph="nickname" placeholder="Nickname" required />
+                <input class="input" name="author" type="text" maxlength="30" data-i18n-ph="nickOpt" placeholder="Nickname" />
                 <input class="input" name="pw" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" required />
               </div>
               <textarea class="input" name="text" rows="2" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea>
@@ -2815,7 +2816,7 @@
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
-        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
+        noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => `Nickname (or ${anonName()})`, pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "My Course", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
@@ -2843,7 +2844,7 @@
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
-        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
+        noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => `닉네임 (비우면 ${anonName()})`, pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
@@ -2862,6 +2863,12 @@
     const fmtDuration = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ""}` : `${m} min`);
     const fmtDurationKo = m => (m >= 60 ? `${Math.floor(m / 60)}시간${m % 60 ? ` ${m % 60}분` : ""}` : `${m}분`);
 
+    // 닉네임을 안 쓰면 Our012 처럼 자동으로 (이 기기에서는 늘 같은 이름이라 지울 때도 써요)
+    function anonName() {
+      let n = localStorage.getItem("melb_anon_v1");
+      if (!/^Our\d{3}$/.test(n || "")) { n = "Our" + String(Math.floor(Math.random() * 1000)).padStart(3, "0"); localStorage.setItem("melb_anon_v1", n); }
+      return n;
+    }
     const t = (key, ...args) => {
       const v = STRINGS[lang][key];
       return typeof v === "function" ? v(...args) : v;
@@ -5033,7 +5040,7 @@
           </div>
           <form class="comment-form" id="commentForm">
             <div class="comment-form-row">
-              <input class="input" id="commentAuthor" type="text" placeholder="${t("nickname")}" maxlength="30" required />
+              <input class="input" id="commentAuthor" type="text" placeholder="${t("nickOpt")}" maxlength="30" />
               <input class="input" id="commentPw" type="password" placeholder="${t("pwPh")}" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" required />
             </div>
             <div class="comment-form-row">
@@ -5093,7 +5100,7 @@
       document.getElementById("commentForm").onsubmit = e => {
         e.preventDefault();
         if (photoBtn.classList.contains("checking")) return;
-        const author = document.getElementById("commentAuthor").value.trim();
+        const author = document.getElementById("commentAuthor").value.trim() || anonName();
         const text = document.getElementById("commentText").value.trim();
         const pw = document.getElementById("commentPw").value;
         if (!author || !text) return;
@@ -5271,7 +5278,7 @@
       return i >= 0 && c.pwh ? `l:${placeId}:${i}` : "";
     }
     const delFormHtml = key => `<form class="del-form" data-key="${key}" hidden>
-        <input class="input" name="author" type="text" placeholder="${t("nickname")}" required />
+        <input class="input" name="author" type="text" placeholder="${t("nickOpt")}" />
         <input class="input" name="pw" type="password" placeholder="${t("pwPh")}" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required />
         <button type="submit" class="btn">${t("del")}</button>
       </form>`;
@@ -5283,7 +5290,7 @@
       }));
       root.querySelectorAll(".del-form").forEach(f => (f.onsubmit = async e => {
         e.preventDefault();
-        const ok = await deleteComment(f.dataset.key, f.author.value.trim(), f.pw.value);
+        const ok = await deleteComment(f.dataset.key, f.author.value.trim() || anonName(), f.pw.value);
         if (ok) { showToast(t("tDeleted")); after(); }
         else showToast(t("tDelFail"));
       }));
@@ -6101,7 +6108,7 @@
 
     gbForm.addEventListener("submit", async e => {
       e.preventDefault();
-      const author = gbForm.author.value.trim(), text = gbForm.text.value.trim(), pw = gbForm.pw.value;
+      const author = gbForm.author.value.trim() || anonName(), text = gbForm.text.value.trim(), pw = gbForm.pw.value;
       if (!author || !text) return;
       if (!/^\d{4}$/.test(pw)) return showToast(t("tPwShort"));
       if (isBadName(author)) return showToast(t("tBadName"));

@@ -3501,7 +3501,9 @@
       return `${m[1]}.${m[2]}.${m[3]}`;
     }
     // 서버 사진은 파일 이름에 촬영 날짜를 넣어둬요: .../photos/t20261204-....jpg
-    const takenFromUrl = url => { const m = /\/t(\d{4})(\d{2})(\d{2})-[^/]*$/.exec(url || ""); return m ? `${m[1]}.${m[2]}.${m[3]}` : null; };
+    // 촬영 날짜 기능 전에 올라간 사진은 여기서 날짜를 직접 적어줘요 (파일 이름 → 찍은 날)
+    const TAKEN_FIX = { "1796303089768-3bhxfxhh.jpg": "2026.11.26" };
+    const takenFromUrl = url => { const fix = TAKEN_FIX[(url || "").split("/").pop()]; if (fix) return fix; const m = /\/t(\d{4})(\d{2})(\d{2})-[^/]*$/.exec(url || ""); return m ? `${m[1]}.${m[2]}.${m[3]}` : null; };
 
     async function uploadPhoto(dataUrl, taken) {
       const blob = await (await fetch(dataUrl)).blob();

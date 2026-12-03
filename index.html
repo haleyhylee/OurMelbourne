@@ -470,6 +470,16 @@
 
     .drawer-banner.has-photo { height: 180px; }
     .drawer-banner.has-photo .banner-photo { opacity: 1; }
+    .drawer-banner.has-photo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 40px;
+      background: linear-gradient(transparent, rgba(40, 20, 10, 0.45));
+      pointer-events: none;
+    }
     .drawer-banner.has-photo #drawerIllustration { position: absolute; left: 10px; bottom: -6px; z-index: 1; }
     .drawer-banner.has-photo #drawerIllustration svg { width: 70px; height: 70px; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25)); }
     .drawer-banner .close-btn { z-index: 2; }
@@ -478,11 +488,15 @@
       position: absolute;
       right: 8px;
       bottom: 6px;
-      z-index: 1;
+      z-index: 2;
       font-size: 10px;
       color: #fff;
       text-shadow: 0 0 3px rgba(0, 0, 0, 0.6);
       display: none;
+      max-width: 70%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .photo-credit a { color: inherit; }
@@ -3128,23 +3142,107 @@
       return request;
     }
 
+    // ---- 위키백과(위키미디어) 대표 사진: 무료, 키 필요 없음 ----
+    // 장소 이름으로 위키백과를 찾고, 문서 좌표가 장소 근처일 때만 그 문서의 대표 사진을 써요.
+    // 결과는 브라우저에 저장해 두고 다시 묻지 않아요 (찾음 30일, 못 찾음 7일).
+    const WIKI_CACHE_KEY = "melb_wiki_photo_v1";
+    const WIKI_API = "https://en.wikipedia.org/w/api.php";
+    const wikiCache = safeJsonParse(localStorage.getItem(WIKI_CACHE_KEY), {});
+
+    const normalizeName = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/\(.*?\)/g, "").replace(/[^a-z0-9]+/g, " ").replace(/\b(the|melbourne|victoria)\b/g, "").trim();
+
+    function distanceKm(lat1, lng1, lat2, lng2) {
+      const R = 6371, toRad = d => (d * Math.PI) / 180;
+      const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lng2 - lng1) / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    async function wikiQuery(params) {
+      const res = await fetch(`${WIKI_API}?${new URLSearchParams({ format: "json", origin: "*", ...params })}`);
+      if (!res.ok) throw new Error(`Wikipedia ${res.status}`);
+      return res.json();
+    }
+
+    const stripHtml = html => {
+      const div = document.createElement("div");
+      div.innerHTML = html || "";
+      return div.textContent.trim();
+    };
+
+    async function lookupWikiPhoto(place) {
+      const name = place.engName || place.name;
+      const data = await wikiQuery({
+        action: "query", generator: "search", gsrsearch: `${name} Melbourne`, gsrlimit: "5",
+        prop: "pageimages|coordinates", piprop: "thumbnail|name", pithumbsize: "800"
+      });
+      const pages = Object.values(data.query?.pages || {}).sort((a, b) => a.index - b.index);
+      const target = normalizeName(name);
+      const match = pages.find(pg => {
+        if (!pg.thumbnail || !pg.pageimage) return false;
+        const title = normalizeName(pg.title);
+        const sameName = title && target && (title === target || title.includes(target) || target.includes(title));
+        const c = pg.coordinates?.[0];
+        const km = c ? distanceKm(place.lat, place.lng, c.lat, c.lon) : Infinity;
+        // 이름이 같으면 50km 안, 이름이 다르면 300m 안에 있는 문서만
+        return sameName ? km <= 50 || !c : km <= 0.3;
+      });
+      if (!match) return null;
+
+      // 사진 출처(촬영자·라이선스)
+      let author = "", license = "", fileUrl = `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(match.pageimage)}`;
+      try {
+        const info = await wikiQuery({ action: "query", titles: `File:${match.pageimage}`, prop: "imageinfo", iiprop: "extmetadata|url" });
+        const ii = Object.values(info.query?.pages || {})[0]?.imageinfo?.[0];
+        author = stripHtml(ii?.extmetadata?.Artist?.value).slice(0, 40);
+        license = ii?.extmetadata?.LicenseShortName?.value || "";
+        if (ii?.descriptionurl) fileUrl = ii.descriptionurl;
+      } catch (err) {
+        console.warn("사진 출처를 못 불러왔어요", err);
+      }
+      return { url: match.thumbnail.source, author, license, link: fileUrl, source: "Wikimedia Commons" };
+    }
+
+    async function fetchWikiPhoto(place) {
+      const key = `${place.id}:${place.engName || place.name}`;
+      const hit = wikiCache[key];
+      const DAY = 86400000;
+      if (hit && Date.now() - hit.t < (hit.photo ? 30 : 7) * DAY) return hit.photo;
+      try {
+        const photo = await lookupWikiPhoto(place);
+        wikiCache[key] = { t: Date.now(), photo };
+        localStorage.setItem(WIKI_CACHE_KEY, JSON.stringify(wikiCache));
+        return photo;
+      } catch (err) {
+        console.warn("위키백과 사진을 못 불러왔어요", err);
+        return null;
+      }
+    }
+
     async function showPlacePhoto(place) {
       if (bannerPhoto.dataset.placeId === String(place.id)) return; // 이미 보여주는 중
       bannerPhoto.dataset.placeId = place.id;
       drawerBanner.classList.remove("has-photo");
       bannerPhoto.removeAttribute("src");
       photoCredit.innerHTML = "";
-      if (!GOOGLE_MAPS_API_KEY) return;
-      const photo = await fetchPlacePhoto(place);
+
+      // 1순위 위키백과, 없으면 (키가 있을 때만) 구글 장소 사진, 둘 다 없으면 스티커 그림
+      let photo = await fetchWikiPhoto(place);
+      if (!photo && GOOGLE_MAPS_API_KEY) {
+        const g = await fetchPlacePhoto(place);
+        if (g) photo = { url: g.url, author: g.author, link: g.authorUri, source: "Google" };
+      }
       if (!photo || state.selectedPlaceId !== place.id) return;
+
       bannerPhoto.onload = () => {
         if (state.selectedPlaceId === place.id) drawerBanner.classList.add("has-photo");
       };
       bannerPhoto.src = photo.url;
       bannerPhoto.alt = displayName(place);
-      photoCredit.innerHTML = photo.author
-        ? `📷 ${photo.authorUri ? `<a href="${escapeHtml(photo.authorUri)}" target="_blank" rel="noopener noreferrer">${escapeHtml(photo.author)}</a>` : escapeHtml(photo.author)} · Google`
-        : "📷 Google";
+      const credit = [photo.author, photo.license, photo.source].filter(Boolean).map(escapeHtml).join(" · ");
+      photoCredit.innerHTML = photo.link
+        ? `📷 <a href="${escapeHtml(photo.link)}" target="_blank" rel="noopener noreferrer">${credit}</a>`
+        : `📷 ${credit}`;
     }
 
     function renderDrawer(place) {

@@ -185,8 +185,11 @@
     /* ---- 방명록 (왼쪽: 쓰기 / 오른쪽: 지도 대신 쪽지들) ---- */
     .gb-write, .gb-list { display: none; }
     .main.gb-mode .sheet-pane > :not(.gb-write) { display: none !important; }
-    .main.gb-mode .gb-write { display: flex; position: absolute; inset: 0; align-items: center; justify-content: center; padding: 30px; overflow-y: auto; }
-    .gb-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+    .main.gb-mode .gb-write { display: flex; position: absolute; inset: 0; align-items: flex-start; justify-content: center; padding: 30px; overflow-y: auto; }
+    /* margin:auto 로 가운데 → 내용이 길면 위가 잘리지 않고 스크롤돼요 */
+    .gb-inner { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; margin: auto 0; }
+    .gb-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .gb-foot .made-by { display: none; margin: 0; font-size: 10.5px; color: var(--ink-sub); }
     .gb-title { margin: 0; font-weight: 400; font-size: 30px; color: var(--brown); }
     .gb-sub { margin: 0 0 6px; color: var(--ink-sub); font-size: 14px; line-height: 1.5; }
     .gb-form { display: flex; flex-direction: column; gap: 8px; }
@@ -1120,6 +1123,15 @@
       .map-pane { order: 1; border-bottom: 1px solid var(--line); }
       .sheet-pane { order: 2; border-right: none; }
       .footer-tip, .made-by { display: none; }
+      /* 방명록 (모바일) */
+      .main.gb-mode .gb-write { padding: 16px 20px; }
+      .gb-inner { gap: 9px; }
+      .gb-title { font-size: 24px; }
+      .gb-sub { font-size: 12.5px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .gb-form textarea { min-height: 0; height: calc(3em + 22px); resize: none; }
+      .gb-write .visit-count { display: none; }
+      .gb-foot .made-by { display: flex; }
+      .gb-empty { position: absolute; inset: 0; margin: 0; padding: 20px; display: flex; align-items: center; justify-content: center; }
       .footer { justify-content: space-between; }
       .sheet-pane .view-toggle { display: none; }
       .view-toggle.footer-views { display: flex; gap: 2px; margin-left: -6px; }
@@ -1261,10 +1273,16 @@
                 <input class="input" name="author" type="text" maxlength="30" data-i18n-ph="nickname" placeholder="Nickname" required />
                 <input class="input" name="pw" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" required />
               </div>
-              <textarea class="input" name="text" rows="5" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea>
+              <textarea class="input" name="text" rows="2" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea>
               <button type="submit" class="btn dark" data-i18n="gbPost">Post note</button>
             </form>
-            <button type="button" class="gb-back" id="gbBack" data-i18n="gbBack">← Back to the map</button>
+            <div class="gb-foot">
+              <button type="button" class="gb-back" id="gbBack" data-i18n="gbBack">← Back to the map</button>
+              <a class="made-by" href="https://www.instagram.com/hyeym/" target="_blank" rel="noopener noreferrer">
+                <span>Made by hyeym</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-label="Instagram"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+              </a>
+            </div>
           </div>
           <div class="visit-count" id="visitCount" hidden></div>
         </div>

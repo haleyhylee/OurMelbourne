@@ -1039,7 +1039,7 @@
 
     <!-- ============ 푸터 ============ -->
     <footer class="footer">
-      <p class="footer-tip">💡 Click a sticker to jump to the spot. Leave your recommendations or reviews!</p>
+      <p class="footer-tip" id="footerTip">💡 <span id="footerTipText">Click a sticker to jump to the spot. Leave your recommendations or reviews!</span></p>
       <div class="footer-right">
         <a class="made-by" href="https://www.instagram.com/hyeym/" target="_blank" rel="noopener noreferrer">
           <span>Made by hyeym</span>
@@ -1871,6 +1871,7 @@
 
     const STRINGS = {
       en: {
+        footerTip: "Click a sticker to jump to the spot. Leave your recommendations or reviews!",
         home: "Home", searchPh: "Name or #tag", search: "Search", fullscreen: "Full screen", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
@@ -1898,6 +1899,7 @@
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
       ko: {
+        footerTip: "스티커를 누르면 그 장소로 가요. 추천이나 후기도 남겨주세요!",
         home: "처음 화면으로", searchPh: "이름이나 #태그", search: "검색", fullscreen: "전체 화면", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
@@ -2688,7 +2690,16 @@
       sheetEl.style.transform = `scale(${Math.max(scale, 0.45)})`;
     }
 
+    // 스티커에 마우스를 올리면 아래 안내 줄에 그 장소 한 줄 소개를 보여줘요
+    const footerTipText = document.getElementById("footerTipText");
+    function setFooterTip(place) {
+      footerTipText.innerHTML = place
+        ? `<strong>${escapeHtml(displayName(place))}</strong> · ${escapeHtml(descFor(place))}`
+        : escapeHtml(t("footerTip"));
+    }
+
     function showPreview(placeId) {
+      setFooterTip(placeById(placeId));
       if (!previewBubble) return;
       const index = pagePlaces.findIndex(p => p.id === placeId);
       if (index === -1) return hidePreview();
@@ -2707,6 +2718,7 @@
     }
 
     function hidePreview() {
+      setFooterTip(null);
       if (!previewBubble) return;
       const selectedOnPage = pagePlaces.some(p => p.id === state.selectedPlaceId);
       if (selectedOnPage) showPreview(state.selectedPlaceId);
@@ -3610,6 +3622,7 @@
       lang = btn.dataset.lang;
       localStorage.setItem(LANG_KEY, lang);
       applyStaticI18n();
+      setFooterTip(null);
       renderDraftTags();
       renderSheet();
       renderCourseUI();
@@ -3619,6 +3632,7 @@
     applyStaticI18n();
     renderDraftTags();
     loadState();
+    setFooterTip(null);
     renderSheet();
     renderMarkers();
     addDecorations();

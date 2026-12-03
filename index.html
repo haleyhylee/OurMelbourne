@@ -3506,6 +3506,7 @@
     // 모바일: 스티커+목록이 실제로 차지하는 영역을 재서 화면 가운데에 꽉 차게 놓아요
     function fitSheetMobile() {
       let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      let ax0 = Infinity, ax1 = -Infinity; // 그림(스티커)만의 좌우 범위
       [...sheetEl.children].forEach(el => {
         if (!el.offsetWidth || el.classList.contains("preview-bubble")) return;
         const cs = getComputedStyle(el);
@@ -3514,14 +3515,30 @@
         const left = el.offsetLeft + (tx ? tx.m41 : 0), top = el.offsetTop + (tx ? tx.m42 : 0);
         x0 = Math.min(x0, left); y0 = Math.min(y0, top);
         x1 = Math.max(x1, left + el.offsetWidth); y1 = Math.max(y1, top + el.offsetHeight);
+        if (el.classList.contains("sticker")) { ax0 = Math.min(ax0, left); ax1 = Math.max(ax1, left + el.offsetWidth); }
       });
       if (!isFinite(x0)) { sheetEl.style.transform = ""; return; }
-      const w = x1 - x0, h = y1 - y0;
+      const h = y1 - y0;
+      // 눈에 보이는 건 그림이라서 그림 가운데를 화면 가운데에 두고, 목록까지 들어가게 폭을 잡아요
+      const cx = isFinite(ax0) ? (ax0 + ax1) / 2 : (x0 + x1) / 2;
+      const w = 2 * Math.max(cx - x0, x1 - cx);
       const availW = sheetPane.clientWidth - 24, availH = sheetPane.clientHeight - 58;
       const scale = Math.max(0.45, Math.min(availW / w, availH / h, 1.2));
       // 시트 가운데(260,235) 기준으로 확대되니까, 내용 가운데가 화면 가운데에 오도록 옮겨요
-      const dx = (260 - (x0 + w / 2)) * scale, dy = (235 - (y0 + h / 2)) * scale - 22;
+      let dx = (260 - cx) * scale;
+      const dy = (235 - (y0 + h / 2)) * scale - 22;
       sheetEl.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      // 실제 화면에서 그림 좌우 여백을 재서 남은 차이를 한 번 더 맞춰요
+      let l = Infinity, r = -Infinity;
+      sheetEl.querySelectorAll(":scope > .sticker").forEach(el => {
+        if (!el.offsetWidth) return;
+        const b = el.getBoundingClientRect(); l = Math.min(l, b.left); r = Math.max(r, b.right);
+      });
+      if (isFinite(l)) {
+        const pane = sheetPane.getBoundingClientRect();
+        dx += ((pane.right - r) - (l - pane.left)) / 2;
+        sheetEl.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
+      }
     }
 
     // 스티커에 마우스를 올리면 아래 안내 줄에 그 장소 한 줄 소개를 보여줘요

@@ -2575,7 +2575,7 @@
         tCourseFirst: "Add some places to your course first", tCopied: "Course link copied", copyPrompt: "Copy your course link:",
         searching: "Searching…", notHere: "Not here · set the location myself", del: "Delete",
         tPinned: "Location pinned", pickHome: "Tap your home on the map", setHome: "Set my home", homeLabel: "Home", homeNote: "saved only on this device", homeAddrPh: "Type your address", homeSearch: "Search", homePickMap: "Pick on map", homeNoResult: "No address found. Try adding the suburb, or pick on the map", change: "Change", fromHome: "From home", tHomeSet: "Home set", tNeedNameDesc: "Please add a name and a one-line intro",
-        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added",
+        tNeedLocation: "Search with the magnifier or drop a pin on the map", tAdded: "New place added", tDuplicate: n => `${n} is already on the map`,
         tCleared: "Course cleared", tShared: "Loaded a shared course"
       },
       ko: {
@@ -2603,7 +2603,7 @@
         tCourseFirst: "먼저 코스에 장소를 담아주세요", tCopied: "코스 링크를 복사했어요", copyPrompt: "코스 링크를 복사해 주세요:",
         searching: "찾는 중…", notHere: "여기 없어요 · 직접 위치 지정", del: "삭제",
         tPinned: "위치를 찍었어요", pickHome: "지도에서 집 위치를 눌러주세요", setHome: "우리 집 설정하기", homeLabel: "우리 집", homeNote: "이 기기에만 저장돼요", homeAddrPh: "주소를 입력하세요", homeSearch: "찾기", homePickMap: "지도에서 찍기", homeNoResult: "주소를 못 찾았어요. 동네 이름을 붙이거나 지도에서 찍어주세요", change: "바꾸기", fromHome: "집에서", tHomeSet: "집을 설정했어요", tNeedNameDesc: "이름과 한 줄 소개를 적어주세요",
-        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tAdded: "새 장소를 등록했어요",
+        tNeedLocation: "돋보기로 찾거나 지도에서 핀을 찍어주세요", tDuplicate: n => `${n} 은(는) 이미 지도에 있어요`, tAdded: "새 장소를 등록했어요",
         tCleared: "코스를 비웠어요", tShared: "공유받은 코스를 불러왔어요"
       }
     };
@@ -5468,6 +5468,18 @@
     }
 
     let savingPlace = false;
+    const normName = str => (str || "").toLowerCase().normalize("NFKC").replace(/^the\s+/, "").replace(/[\s'’".,·&()\-–—!?]/g, "");
+    function findDuplicatePlace(names, lat, lng) {
+      const mine = names.map(normName).filter(n => n.length >= 2);
+      if (!mine.length) return null;
+      return state.places.find(p => {
+        const theirs = [p.name, p.engName].map(normName).filter(n => n.length >= 2);
+        if (theirs.some(n => mine.includes(n))) return true;
+        const near = distanceKm(lat, lng, p.lat, p.lng) < 0.04;
+        return near && theirs.some(n => mine.some(m => n.length >= 3 && m.length >= 3 && (n.includes(m) || m.includes(n))));
+      }) || null;
+    }
+
     addPlaceForm.addEventListener("submit", async e => {
       e.preventDefault();
       if (tagEntry.value.trim()) {
@@ -5485,6 +5497,15 @@
       if (Number.isNaN(lat) || Number.isNaN(lng)) {
         showToast(t("tNeedLocation"));
         if (!manualEl.classList.contains("show") && !resultsEl.children.length) runPlaceSearch();
+        return;
+      }
+
+      // 이미 있는 장소는 다시 못 올려요: 이름이 같거나, 아주 가까운 곳(40m)에 이름이 겹치는 곳이 있으면 그 장소를 보여줘요
+      const dup = findDuplicatePlace([name, foundPlace?.name], lat, lng);
+      if (dup) {
+        showToast(t("tDuplicate", displayName(dup)), true);
+        closeAddModal();
+        selectPlace(dup.id, { fromMap: true });
         return;
       }
 
@@ -5534,9 +5555,9 @@
     let toastTimer = null;
     // 안 된 일(에러·경고)은 빨간 말풍선으로 보여줘요
     const ERROR_TOASTS = ["tDelFail", "tNeedLocation", "tNeedNameDesc", "tNsfw", "tPhotoFail", "tPhotoWait", "tPwShort", "tCourseFirst", "tNoHome", "tPhotoFormat", "tReportFail"];
-    function showToast(msg) {
+    function showToast(msg, isError) {
       const toast = document.getElementById("toast");
-      toast.classList.toggle("error", ERROR_TOASTS.some(k => t(k) === msg));
+      toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);

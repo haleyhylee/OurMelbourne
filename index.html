@@ -8067,10 +8067,13 @@
         <div class="coach-foot"><label><input type="checkbox" id="coachNever"> ${t("coachNever")}</label><button type="button">${t("coachOk")}</button></div>
       </div></div></div>`;
       document.body.appendChild(back);
-      // 톱니가 네 변 모두 똑같이 끝나도록 가로·세로를 16px(구멍 간격) 단위로 맞춰요
+      // 톱니가 네 변 모두 똑같이 끝나도록 가로는 16px(구멍 간격) 단위로 맞춰요
       const card = back.querySelector(".coach");
       card.style.width = Math.floor(card.offsetWidth / 16) * 16 + "px";
-      card.style.height = Math.ceil(card.offsetHeight / 16) * 16 + "px";
+      // 세로는 높이를 늘리는 대신 구멍 간격을 살짝 조절해서(16px 안팎) 위아래 톱니를 맞춰요 → 안쪽에 빈 공간이 안 생겨요
+      const H = card.offsetHeight, step = H / Math.max(1, Math.round(H / 16));
+      card.style.backgroundSize = `16px ${step}px`;
+      card.style.backgroundPosition = `-8px ${-step / 2}px`;
       // 컴퓨터: 지도 칸 가운데 / 모바일: 화면 가운데
       const place = () => {
         const pos = back.querySelector(".coach-pos");

@@ -59,6 +59,7 @@
     .app {
       display: grid;
       grid-template-rows: var(--header-h) 1fr var(--footer-h);
+      grid-template-columns: minmax(0, 1fr); /* 내용이 길어도 화면 폭을 넘지 않게 (영문 폰에서 오른쪽 여백이 사라지던 문제) */
       height: 100vh;
       height: 100dvh;
     }
@@ -1315,7 +1316,7 @@
       .app { width: 100%; max-width: 100vw; overflow-x: hidden; }
       .header { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 48px 42px; row-gap: 0; align-content: start; padding: 0 14px; column-gap: 8px; }
       .logo { font-size: 21px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: clip; }
-      .nav { grid-template-columns: repeat(7, auto); grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 12px; scrollbar-width: none; }
+      .nav { grid-template-columns: repeat(7, auto); grid-column: 1 / -1; grid-row: 2; align-self: start; align-items: center; height: 40px; overflow-x: auto; justify-content: space-between; gap: 4px; min-width: 0; scrollbar-width: none; } /* 영문은 글자가 길어 gap 을 줄여야 화면 폭을 안 넘어요 */
       .nav::-webkit-scrollbar { display: none; }
       .nav-btn { white-space: nowrap; font-size: 12.5px; }
       .legend { left: 168px; }
@@ -1358,6 +1359,8 @@
       .sheet-pane .view-toggle { display: none; }
       .view-toggle.footer-views { display: flex; gap: 2px; margin-left: -6px; }
       .footer-right { gap: 10px; justify-content: flex-end; }
+      .footer-right { min-width: 0; flex-shrink: 1; }
+      @media (max-width: 370px) { .footer-right { gap: 6px; } .footer .pill { padding: 8px 12px; } .view-toggle.footer-views { gap: 0; } }
       .made-by { margin-right: 0; }
       .pill { height: 40px; padding: 8px 16px; }
       .compass { display: none; }
@@ -4201,7 +4204,7 @@
       },
       ko: {
         footerTip: "스티커를 누르면 그 장소로 가요. 추천이나 후기도 남겨주세요!",
-        home: "처음 화면으로", searchPh: "", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbFold: "접기", gbUnfold: "펼치기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
+        home: "처음 화면으로", searchPh: "", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "댓글 남기기", gbBack: "← 지도로 돌아가기", gbFold: "접기", gbUnfold: "펼치기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
         shareCourse: "코스 링크 복사하기", shareNative: "공유하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",

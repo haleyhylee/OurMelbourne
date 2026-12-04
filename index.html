@@ -5977,7 +5977,13 @@
       return { url: match.thumbnail.source, author, license, link: fileUrl, source: "Wikimedia Commons" };
     }
 
+    // 위키 사진 대신 직접 고른 사진을 쓰는 장소
+    const PLACE_PHOTOS = {
+      125: { url: "photos/phillip-island.jpg" }
+    };
+
     async function fetchWikiPhoto(place) {
+      if (PLACE_PHOTOS[place.id]) return PLACE_PHOTOS[place.id];
       const key = `${place.id}:${place.engName || place.name}`;
       const hit = wikiCache[key];
       const DAY = 86400000;
@@ -6166,7 +6172,7 @@
       bannerPhoto.src = photo.url;
       bannerPhoto.alt = displayName(place);
       const credit = [photo.author, photo.license, photo.source].filter(Boolean).map(escapeHtml).join(" · ");
-      photoCredit.innerHTML = photo.link
+      photoCredit.innerHTML = !credit ? "" : photo.link
         ? `📷 <a href="${escapeHtml(photo.link)}" target="_blank" rel="noopener noreferrer">${credit}</a>`
         : `📷 ${credit}`;
     }

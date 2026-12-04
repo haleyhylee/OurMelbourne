@@ -568,6 +568,8 @@
     /* 내 여정 창을 열면 여정에 없는 핀은 흐리게 */
     .course-focus .map-pin:not(.in-course):not(.active):not(:hover) { opacity: .3 !important; }
     .course-focus .map-deco { opacity: .4; }
+    .sticker, .map-pin, .legend [data-id] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    .sticker.pressing, .map-pin.pressing > svg, .map-pin.pressing .pin-sticker { transition: scale .55s ease-in; scale: .86; }
     /* 다녀온 곳: 핀 대신 그림 스티커 */
     .map-pin.is-stamp { width: 40px; height: 40px; z-index: 3; }
     .pin-sticker { display: block; width: 40px; height: 40px; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -5477,6 +5479,30 @@
       if (target && !target.contains(e.relatedTarget)) hidePreview();
     });
 
+    // 꾸욱 길게 누르면(0.55초) 도장 찍기/지우기. 길게 누른 뒤 떼면 클릭은 무시해요
+    let lpSuppressUntil = 0;
+    function addLongPress(root, getId) {
+      let timer = null, sx = 0, sy = 0, el = null;
+      const cancel = () => { clearTimeout(timer); timer = null; if (el) el.classList.remove("pressing"); el = null; };
+      root.addEventListener("pointerdown", e => {
+        if (e.button > 0) return;
+        const id = getId(e); if (id == null) return;
+        cancel(); sx = e.clientX; sy = e.clientY;
+        el = e.target.closest("[data-id]") || root; el.classList.add("pressing");
+        timer = setTimeout(() => {
+          timer = null; if (el) el.classList.remove("pressing");
+          lpSuppressUntil = Date.now() + 700;
+          if (navigator.vibrate) navigator.vibrate(18);
+          toggleVisited(id);
+        }, 550);
+      });
+      root.addEventListener("pointermove", e => { if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancel(); });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(t => root.addEventListener(t, () => { if (timer) cancel(); }));
+      root.addEventListener("contextmenu", e => { if (getId(e) != null) e.preventDefault(); });
+      root.addEventListener("click", e => { if (Date.now() < lpSuppressUntil) { e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+    }
+    addLongPress(sheetEl, e => { const t = e.target.closest("[data-id]"); return t ? Number(t.dataset.id) : null; });
+
     sheetEl.addEventListener("click", e => {
       const target = e.target.closest("[data-id]");
       if (!target) return;
@@ -5930,6 +5956,7 @@
           else selectPlace(place.id, { fromMap: true });
         });
 
+        addLongPress(el, () => place.id);
         const marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([place.lng, place.lat]).addTo(map);
         if (state.selectedPlaceId === place.id) marker.getElement().style.zIndex = "5";
         placeMarkers.push(marker);
@@ -6620,6 +6647,7 @@
       }
       const place = placeById(placeId);
       if (place && state.selectedPlaceId === placeId) renderVisitUI(place, on);
+      renderMarkers();
     }
 
     function toggleBookmark(placeId) {

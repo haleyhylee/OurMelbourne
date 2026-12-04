@@ -6499,7 +6499,13 @@
       return bestScore >= 0.5 ? best : null;
     }
 
+    // OSM 에 없는 곳은 직접 적어 둬요
+    const MANUAL_HOURS = {
+      114: "Mo-Th,Su 10:00-22:00; Fr,Sa 10:00-23:00" // WOOSS (Apple 지도·EatClub 기준)
+    };
+
     async function getOpeningHours(place) {
+      if (MANUAL_HOURS[place.id]) return MANUAL_HOURS[place.id];
       const c = hoursCache[place.id];
       const fresh = c && Date.now() - c.at < (c.oh ? 7 : 3) * 86400000;
       if (fresh) return c.oh;

@@ -4996,7 +4996,9 @@
     }
 
     // 검색 너그럽게: 띄어쓰기·기호 무시, 외래어 표기 차이(칼튼/칼턴, 스트릿/스트리트, 센타/센터) 흡수
-    const VOWEL_FOLD = { "ㅡ": "ㅓ", "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅞ", "ㅚ": "ㅞ" };
+    // 외국 이름은 한국어로 여러 가지로 적어요 (퍼 틴 / 포 띤 / 퍼 띤): 모음 ㅗ·ㅓ, 첫소리 ㄷ·ㄸ·ㅌ 같은 건 같은 걸로 봐요
+    const VOWEL_FOLD = { "ㅡ": "ㅓ", "ㅗ": "ㅓ", "ㅐ": "ㅔ", "ㅒ": "ㅖ", "ㅙ": "ㅞ", "ㅚ": "ㅞ" };
+    const CHO_FOLD = { "ㄲ": "ㄱ", "ㅋ": "ㄱ", "ㄸ": "ㄷ", "ㅌ": "ㄷ", "ㅃ": "ㅂ", "ㅍ": "ㅂ", "ㅆ": "ㅅ", "ㅉ": "ㅈ", "ㅊ": "ㅈ" };
     const CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", JONG = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
     const foldCache = new Map();
     function searchFold(str) {
@@ -5009,8 +5011,9 @@
         const c = ch.charCodeAt(0) - 0xAC00;
         if (c >= 0 && c < 11172) {
           const v = JUNG[(c % 588) / 28 | 0];
-          out += CHO[c / 588 | 0] + (VOWEL_FOLD[v] || v) + JONG[c % 28];
-        } else out += VOWEL_FOLD[ch] || ch;
+          const ci = CHO[c / 588 | 0];
+          out += (CHO_FOLD[ci] || ci) + (VOWEL_FOLD[v] || v) + JONG[c % 28];
+        } else out += VOWEL_FOLD[ch] || CHO_FOLD[ch] || ch;
       }
       if (foldCache.size > 3000) foldCache.clear();
       foldCache.set(str, out);

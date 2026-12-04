@@ -8282,7 +8282,9 @@
 
     document.getElementById("filterBar").addEventListener("click", e => {
       const btn = e.target.closest(".nav-btn");
-      if (btn) setActiveCategory(btn.dataset.cat);
+      if (!btn) return;
+      if (mainEl.classList.contains("gb-mode")) setGuestbook(false); // 방명록 보다가 카테고리를 누르면 지도로 돌아가요
+      setActiveCategory(btn.dataset.cat);
     });
 
     // 로고: 처음 화면으로 새로고침 (공유 코스 주소 등은 떼고)

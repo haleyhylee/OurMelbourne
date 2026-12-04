@@ -4363,7 +4363,7 @@
       84: "Melbourne's finest Cantonese restaurant, known for Peking duck.",
       85: "A Spanish tapas bar at the entrance of Hosier Lane.",
       86: "An Asian fusion restaurant whose signature is the lobster roll.",
-      87: "A classic Italian restaurant running since 1928.",
+      87: "A classic Italian institution since 1928. Under new owners since 2026 it has its original name back, with a Dining Room, Café Florentino and a Cellar Bar.",
       88: "A rich tonkotsu ramen shop. The queue is always long.",
       89: "A 24-hour ramen shop, perfect late at night.",
       90: "A tiny dumpling shop inside an arcade, known for its fish dumplings.",
@@ -4378,6 +4378,7 @@
       99: "Mexican street food and great margaritas.",
       100: "A Greek street food spot with plants hanging from the ceiling.",
       101: "A stylish three-level Japanese and sushi restaurant.",
+      145: "A souvlaki bar from the Stalactites family, right by Flinders Street Station. Perfect for a late-night wrap on the go.",
       102: "The Thai noodle shop that made its name in a car park, now in the bigger Tivoli Arcade. Boat noodles are the signature.",
       103: "A neighbourhood burger joint running since 1939.",
       104: "A warm, old-school Italian restaurant on Lygon Street.",
@@ -4601,7 +4602,7 @@
     };
 
     // 장소마다 그 장소에 맞는 그림
-    const PLACE_ART = { 97: "codaScallop", 100: "pitaWrap", 82: "operator25", 75: "pancakeCream", 58: "croqueMadame", 68: "dukesSign", 70: "rosettaCup", 63: "blackBurger", 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy",
+    const PLACE_ART = { 97: "codaScallop", 100: "pitaWrap", 145: "pitaWrap", 82: "operator25", 75: "pancakeCream", 58: "croqueMadame", 68: "dukesSign", 70: "rosettaCup", 63: "blackBurger", 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy",
       50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
       1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "padThai", 6: "pasta",
       7: "fedSquare", 8: "hosierLane", 9: "cafeTable", 10: "blockArcade", 11: "royalArcade", 12: "shoppingBag",
@@ -4986,7 +4987,7 @@
       [84, "food", "dumpling", "플라워 드럼", "Flower Drum", -37.8113, 144.9693, "17 Market Ln, Melbourne VIC 3000", "멜버른 최고급 광둥 요리 레스토랑. 북경오리가 유명해요.", ["파인다이닝", "중식", "기념일"]],
       [85, "food", "taco", "모비다", "MoVida", -37.8167, 144.9693, "1 Hosier Ln, Melbourne VIC 3000", "호지어 레인 입구의 스페인 타파스 바.", ["타파스", "와인", "데이트"]],
       [86, "food", "noodleBowl", "슈퍼노멀", "Supernormal", -37.8160, 144.9688, "180 Flinders Ln, Melbourne VIC 3000", "아시안 퓨전 레스토랑. 랍스터 롤이 시그니처예요.", ["아시안퓨전", "랍스터롤", "존맛"]],
-      [87, "food", "pasta", "그로시 플로렌티노", "Grossi Florentino", -37.8116, 144.9712, "80 Bourke St, Melbourne VIC 3000", "1928년부터 이어진 클래식 이탈리안 레스토랑.", ["이탈리안", "노포", "기념일"]],
+      [87, "food", "pasta", "플로렌티노", "Florentino", -37.8116, 144.9712, "80 Bourke St, Melbourne VIC 3000", "1928년부터 이어진 클래식 이탈리안. 2026년 새 주인을 만나 원래 이름을 되찾았고, 다이닝 룸·카페 플로렌티노·셀러 바로 나뉘어요.", ["이탈리안", "노포", "기념일"]],
       [88, "food", "noodleBowl", "하카타 겐스케", "Hakata Gensuke", -37.8123, 144.9681, "168 Russell St, Melbourne VIC 3000", "진한 돈코츠 라멘집. 늘 줄이 길어요.", ["라멘", "웨이팅있음", "혼밥"]],
       [89, "food", "noodleBowl", "슈진코", "Shujinko", -37.8111, 144.9673, "225 Russell St, Melbourne VIC 3000", "24시간 여는 라멘집. 늦은 밤 해장에 딱.", ["라멘", "24시간", "야식"]],
       [90, "food", "dumpling", "산둥 마마", "ShanDong MaMa", -37.8124, 144.9681, "Shop 7, Mid City Arcade, 200 Bourke St, Melbourne VIC 3000", "아케이드 안의 작은 만두집. 생선 만두가 유명해요.", ["만두", "가성비", "혼밥"]],
@@ -5001,7 +5002,7 @@
       [99, "food", "taco", "마마시타", "Mamasita", -37.8143, 144.9727, "1/11 Collins St, Melbourne VIC 3000", "멕시칸 길거리 음식과 마르가리타 맛집.", ["멕시칸", "타코", "칵테일"]],
       [100, "food", "taco", "가지", "Gazi", -37.8159, 144.9711, "2 Exhibition St, Melbourne VIC 3000", "천장에 화분이 매달린 그리스 길거리 음식점.", ["그리스요리", "수블라키", "인테리어"]],
       [101, "food", "noodleBowl", "키수메", "Kisume", -37.8161, 144.9685, "175 Flinders Ln, Melbourne VIC 3000", "3층 규모의 세련된 일식·스시 레스토랑.", ["일식", "스시", "기념일"]],
-      [102, "food", "noodleBowl", "소이 38", "Soi 38", -37.8134, 144.96664, "Tivoli Arcade, 235 Bourke St, Melbourne VIC 3000", "주차장 시절부터 유명한 태국 국수집. 티볼리 아케이드로 옮겨 더 넓어졌고, 보트 누들이 시그니처예요.", ["태국음식", "숨은맛집", "가성비"]],
+      [102, "food", "noodleBowl", "소이 38", "Soi 38", -37.8137, 144.9669, "38 Royal Ln (Tivoli Arcade), Melbourne VIC 3000", "주차장 시절부터 유명한 태국 국수집. 티볼리 아케이드로 옮겨 더 넓어졌고, 보트 누들이 시그니처예요.", ["태국음식", "숨은맛집", "가성비"]],
       [103, "food", "burger", "앤드루스 햄버거스", "Andrew's Hamburgers", -37.8432, 144.9549, "144 Bridport St, Albert Park VIC 3206", "1939년부터 이어온 동네 수제버거집.", ["버거", "노포", "로컬"]],
       [104, "food", "pizza", "티아모", "Tiamo", -37.7996, 144.9669, "303 Lygon St, Carlton VIC 3053", "라이곤 스트리트의 정겨운 오래된 이탈리안 식당.", ["이탈리안", "노포", "가성비"]],
       [105, "food", "pizza", "D.O.C 피자 칼턴", "D.O.C Pizza & Mozzarella Bar", -37.7996, 144.9683, "295 Drummond St, Carlton VIC 3053", "모차렐라 바가 있는 정통 나폴리 피자집.", ["피자", "이탈리안", "존맛"]],
@@ -5037,6 +5038,7 @@
       [142, "food", "musicRoom", "뮤직 룸", "Music Room", -37.8117, 144.9636, "Level 1/270 Lonsdale St, Melbourne VIC 3000", "천장 가득 작은 조명이 반짝이는 라이브 음악 바. 재즈·소울 공연이 열려요.", ["술집", "라이브음악", "재즈", "데이트"]],
       [143, "attraction", "collins333", "333 콜린스 스트리트", "333 Collins Street", -37.8163, 144.9627, "333 Collins St, Melbourne VIC 3000", "옛 은행 건물의 화려한 돔 홀. 연말엔 커다란 크리스마스 트리가 세워져요.", ["크리스마스", "트리", "돔천장", "건축", "인생샷건짐", "무료입장"]],
       [144, "attraction", "werribeePark", "웨리비 파크 맨션", "Werribee Park Mansion", -37.9306, 144.6726, "K Rd, Werribee South VIC 3030", "1870년대 이탈리아풍 대저택과 넓은 정원. 해 질 녘 노을 맛집이에요.", ["건축", "정원", "노을", "근교여행"]],
+      [145, "food", "pitaWrap", "헬라 굿", "Hella Good", -37.8175, 144.9648, "7 Elizabeth St, Melbourne VIC 3000", "스탈락티츠가 낸 수블라키 전문점. 플린더스 역 바로 앞이라 늦은 밤 한 손에 들고 먹기 좋아요.", ["그리스요리", "수블라키", "야식", "혼밥"]],
     ].map(([id, category, art, name, engName, lat, lng, address, desc, tags]) => ({ id, category, art, name, engName, lat, lng, address, desc, tags }));
 
     const DEFAULT_COMMENTS = {
@@ -5403,7 +5405,7 @@
     const CUISINE_IDS = {
       jp: [88, 109, 101, 89, 119], cn: [84, 91, 90, 112],
       asia: [5, 86, 115, 118, 98, 96, 97, 102, 120, 121], it: [6, 105, 106, 87, 104],
-      west: [99, 107, 108, 92, 110, 103, 111, 94, 100, 85], bar: [142, 113, 141, 93, 95]
+      west: [99, 107, 108, 92, 110, 103, 111, 94, 100, 85, 145], bar: [142, 113, 141, 93, 95]
     };
     const CUISINE_WORDS = {
       kr: /한식|한국|korean|k-?bbq|삼겹|김치|비빔|떡볶|치킨|국밥|찌개|bibimbap|kimchi/i,
@@ -6589,6 +6591,7 @@
       59: "Mo-Fr 07:00-17:00; Sa,Su 08:00-17:00", // 세븐 시즈
       60: "Mo-Fr 07:00-16:00; Sa,Su 08:00-16:00", // 프라우드 메리
       61: "Mo-Fr 07:00-15:30; Sa,Su 08:00-15:30", // 인더스트리 빈스
+      145: "Su-Th 11:00-00:00; Fr,Sa 11:00-05:00", // 헬라 굿 (Time Out 기준)
       62: "Mo-Fr 07:00-17:00; Sa,Su 07:30-17:00", // 하이어 그라운드
       63: "Mo-Fr 07:00-16:00; Sa,Su 08:00-16:00", // 더 케틀 블랙
       64: "Mo-Fr 07:00-16:00; Sa,Su 08:00-16:00", // 탑 패덕
@@ -6826,8 +6829,7 @@
     // 문 닫거나 옮긴 곳 (2026년 12월 확인)
     const PLACE_NOTICES = {
       50: { ko: "리노베이션으로 휴관 중이에요. 예약 도서 수령·반납만 돼요.", en: "Closed for renovation. Holds pickup and returns only." },
-      67: { ko: "421 Bourke St 새 매장으로 옮겼어요. 문 열었는지 가기 전에 확인하세요.", en: "Moved to a new venue at 421 Bourke St. Check it's open before you go." },
-      87: { ko: "운영사가 바뀌어 Florentino Dining Room · Cafe · Cellar Bar 로 운영 중이에요.", en: "Now run by new owners as Florentino Dining Room, Cafe and Cellar Bar." },
+      67: { ko: "421 Bourke St 새 티룸은 2026년 말 오픈 예정이에요 (정확한 날짜는 아직 발표 전). 바로 옆 20-22 McKillop St 베이크숍은 지금 열려 있어요.", en: "The new tea rooms at 421 Bourke St open in late 2026 (date not announced yet). The bakeshop next door at 20-22 McKillop St is open now." },
       96: { ko: "2026년 12월 31일(목)이 마지막 영업일이에요.", en: "Final service is Thursday 31 December 2026." },
     };
     let noticeClosedFor = null;

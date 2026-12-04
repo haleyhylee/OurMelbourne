@@ -3461,6 +3461,19 @@
           <path d="M30 60c-4-14 6-24 16-26 4-8 20-10 28-2 10 0 20 10 16 28z" fill="#D63A4C"/>
           <circle cx="48" cy="44" r="3" fill="#B92A3C"/><circle cx="70" cy="40" r="3.5" fill="#B92A3C"/><circle cx="80" cy="52" r="2.5" fill="#B92A3C"/><circle cx="40" cy="54" r="2" fill="#7A2030"/>
           <ellipse cx="60" cy="110" rx="26" ry="3" fill="#E5DCCB"/></svg>`,
+      blackBurger: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="96" rx="52" ry="12" fill="#FFFFFF" stroke="#E3E0DA" stroke-width="2"/>
+          <ellipse cx="60" cy="88" rx="32" ry="8" fill="#3B3B3F"/>
+          <path d="M26 80c6-8 14-6 20-8 8 4 16-2 24 2 8-3 16 2 24 6l-2 6H28z" fill="#D9827A"/>
+          <path d="M30 76c4-3 8-2 12-4M50 74c4 2 8 2 12 0M70 74c4 2 8 3 12 6" stroke="#F2C2B8" stroke-width="2" fill="none"/>
+          <path d="M24 72c6-6 12 2 16-4 4 5 10-2 14 2 5-5 10 1 14-2 4 4 10-2 14 3 4-3 8 1 12 3l-2 4H26z" fill="#7FB069"/>
+          <rect x="68" y="66" width="10" height="8" rx="2" fill="#E89A4A"/>
+          <path d="M28 66c0-18 14-28 32-28s32 10 32 28z" fill="#3B3B3F"/>
+          <path d="M40 50c6-6 14-8 22-8" stroke="#5A5A60" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="50" cy="46" r="1" fill="#1E1E22"/><circle cx="58" cy="44" r="1" fill="#1E1E22"/><circle cx="66" cy="45" r="1" fill="#1E1E22"/><circle cx="72" cy="49" r="1" fill="#1E1E22"/><circle cx="56" cy="52" r="1" fill="#1E1E22"/>
+          <g fill="#8E8FE0"><circle cx="64" cy="38" r="2.5"/><circle cx="68" cy="38" r="2.5"/><circle cx="66" cy="34.5" r="2.5"/></g>
+          <g fill="#8E8FE0"><circle cx="20" cy="94" r="2"/><circle cx="23" cy="94" r="2"/><circle cx="21.5" cy="91.5" r="2"/></g>
+          <g fill="#8E8FE0"><circle cx="98" cy="100" r="2"/><circle cx="101" cy="100" r="2"/><circle cx="99.5" cy="97.5" r="2"/></g></svg>`,
       foremostCoffee: `<svg viewBox="0 0 120 120">
           <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
           <path d="M60 0V16" stroke="#3E3A36" stroke-width="1.2"/><path d="M49 24Q49 14 60 14Q71 14 71 24z" fill="#33302D"/>
@@ -4331,7 +4344,7 @@
     };
 
     // 장소마다 그 장소에 맞는 그림
-    const PLACE_ART = { 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy",
+    const PLACE_ART = { 63: "blackBurger", 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy",
       50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
       1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "padThai", 6: "pasta",
       7: "fedSquare", 8: "hosierLane", 9: "cafeTable", 10: "blockArcade", 11: "royalArcade", 12: "shoppingBag",
@@ -6083,7 +6096,6 @@
       120: { url: "photos/flickr-120.jpg", author: "avlxyz", license: "CC BY-NC 2.0", source: "Flickr", link: "https://www.flickr.com/photos/10559879@N00/54168086174" },
       117: { url: "photos/flickr-117.jpg", author: "avlxyz", license: "CC BY-NC 2.0", source: "Flickr", link: "https://www.flickr.com/photos/10559879@N00/52181442386" },
       61: { url: "photos/flickr-61.jpg", author: "duncan", license: "CC BY-NC 2.0", source: "Flickr", link: "https://www.flickr.com/photos/34427470616@N01/31471736987" },
-      63: { url: "photos/flickr-63.jpg", author: "Bex.Walton", license: "CC BY 2.0", source: "Flickr", link: "https://www.flickr.com/photos/7831824@N04/38462968646" },
       72: { url: "photos/flickr-72.jpg", author: "avlxyz", license: "CC BY-NC-SA 2.0", source: "Flickr", link: "https://www.flickr.com/photos/10559879@N00/14449413495" },
       75: { url: "photos/flickr-75.jpg", author: "avlxyz", license: "CC BY-NC 2.0", source: "Flickr", link: "https://www.flickr.com/photos/10559879@N00/48616587313" },
       80: { url: "photos/flickr-80.jpg", author: "avlxyz", license: "CC BY-SA 2.0", source: "Flickr", link: "https://www.flickr.com/photos/10559879@N00/4249630975" },
@@ -6142,6 +6154,7 @@
       118: { url: "photos/mamak.jpg", source: "Broadsheet", link: "https://www.broadsheet.com.au/melbourne/restaurants/mamak" },
       111: { url: "photos/stalactites.jpg", source: "Time Out", link: "https://www.timeout.com/melbourne/restaurants/stalactites-restaurant" },
       102: { url: "photos/soi-38.jpg", source: "Broadsheet", link: "https://www.broadsheet.com.au/melbourne/restaurants/soi-38" },
+      63: { url: "photos/kettle-black.jpg", source: "The Kettle Black", link: "https://thekettleblack.com.au/" },
       140: { url: "photos/o3-southbank.jpg", source: "Mamma Knows Melbourne", link: "https://mammaknowsmelbourne.com.au/eats/o3-queensbridge-street-southbank" },
       67: { url: "photos/commons-67.jpg", author: "Rob Deutscher", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Hopetoun_Tea_Rooms.jpg" },   
       89: { url: "photos/commons-89.jpg", author: "ウィ貴公子", license: "CC BY-SA 4.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Shujinko_Elizabeth_Melbourne_CBD_May_2,_2025_202505021120_IMG_5026.jpg" },

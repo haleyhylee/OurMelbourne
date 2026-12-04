@@ -6893,7 +6893,7 @@
                     <div class="comment-meta"><span class="comment-author">${escapeHtml(c.author)}</span><span>${escapeHtml(showDate((c.photo && (c.taken || takenFromUrl(c.photo))) || c.date))}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
                     <div>${trHtml(c.text)}</div>
                     ${c.photo ? `<img class="comment-photo" src="${c.photo}" alt="" loading="lazy" />` : ""}
-                    ${key ? delFormHtml(key) : ""}
+                    ${key ? delFormHtml(key, c.author) : ""}
                   </div>`;
                   }).join("")
                 : `<div style="font-size:12.5px;color:var(--ink-sub);padding:4px 2px;">${t("noReviews")}</div>`
@@ -7183,8 +7183,8 @@
       const i = (state.comments[placeId] || []).indexOf(c);
       return i >= 0 && c.pwh ? `l:${placeId}:${i}` : "";
     }
-    const delFormHtml = key => `<form class="del-form" data-key="${key}" hidden>
-        <input class="input" name="author" type="text" placeholder="${t("nickOpt")}" />
+    // 지울 때는 비밀번호만 받아요 (닉네임은 그 댓글에 적힌 이름을 그대로 써요)
+    const delFormHtml = (key, author) => `<form class="del-form" data-key="${key}" data-author="${escapeHtml(author || "")}" hidden>
         <input class="input" name="pw" type="password" placeholder="${t("pwPh")}" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="current-password" required />
         <button type="submit" class="btn">${t("del")}</button>
       </form>`;
@@ -7192,11 +7192,11 @@
       root.querySelectorAll(".del-btn").forEach(b => (b.onclick = () => {
         const f = root.querySelector(`.del-form[data-key="${b.dataset.key}"]`);
         f.hidden = !f.hidden;
-        if (!f.hidden) f.author.focus();
+        if (!f.hidden) f.pw.focus();
       }));
       root.querySelectorAll(".del-form").forEach(f => (f.onsubmit = async e => {
         e.preventDefault();
-        const ok = await deleteComment(f.dataset.key, f.author.value.trim() || anonName(), f.pw.value);
+        const ok = await deleteComment(f.dataset.key, f.dataset.author || anonName(), f.pw.value);
         if (ok) { showToast(t("tDeleted")); after(); }
         else showToast(t("tDelFail"));
       }));
@@ -8343,7 +8343,7 @@
             const seed = c.id || i + 1;
             return `<div class="gb-note" style="--note:${NOTE_COLORS[seed % NOTE_COLORS.length]};--rot:${((seed * 37) % 7) - 3}deg"><div class="gb-text">${trHtml(c.text)}</div>
               <div class="comment-meta"><span>— ${escapeHtml(c.author)}</span><span>${escapeHtml(showDate(c.date))}${c.id && !reportedIds.has(c.id) ? `<button type="button" class="report-btn" data-id="${c.id}" title="${t("report")}" aria-label="${t("report")}">⚑</button>` : ""}${key ? `<button type="button" class="del-btn" data-key="${key}" title="${t("delComment")}" aria-label="${t("delComment")}">${LINE_ICONS.x}</button>` : ""}</span></div>
-              ${key ? delFormHtml(key) : ""}</div>`;
+              ${key ? delFormHtml(key, c.author) : ""}</div>`;
           }).join("")}</div>`
         : `<div class="gb-empty">${t(SERVER_ON && !(GB_ID in serverComments) ? "searching" : "gbEmpty")}</div>`;
       bindDeleteForms(gbList, renderGuestbook);

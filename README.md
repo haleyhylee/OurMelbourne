@@ -17,13 +17,13 @@ Every place on OurMelbourne has its own little drawing. Flip through the sticker
 
 | | |
 |---|---|
-| ![Sticker page with hand-drawn places](docs/01-stickers.png) | ![Place details with a visited stamp, in Korean](docs/02-place-visited.png) |
+| ![Sticker page with hand-drawn places](docs/01-stickers-v2.png) | ![Place details with a visited stamp, in Korean](docs/02-place-visited-v2.png) |
 | Every place drawn as a sticker<br>장소마다 직접 그린 스티커 | Place details and a "Visited" stamp (Korean)<br>장소 정보와 '다녀왔어요' 도장 (한국어) |
-| ![Place details on a phone](docs/03-phone-place.png) | ![Shops category on a phone, in Korean](docs/04-phone-shops.png) |
+| ![Place details on a phone](docs/03-phone-place-v2.png) | ![Shops category on a phone, in Korean](docs/04-phone-shops-v2.png) |
 | On a phone: tips, tags, reviews<br>폰 화면: 팁, 태그, 후기 | Browsing by category (Korean)<br>카테고리별로 보기 (한국어) |
-| ![My Course panel with travel times](docs/05-my-course.png) | ![Photo gallery view, in Korean](docs/06-photo-gallery.png) |
+| ![My Course panel with travel times](docs/05-my-course-v2.png) | ![Photo gallery view, in Korean](docs/06-photo-gallery-v2.png) |
 | My Course, with travel time between stops<br>내 여정: 장소 사이 이동 시간까지 | Photos from visitors (Korean)<br>방문자들이 올린 사진 (한국어) |
-| ![Guestbook](docs/07-guestbook.png) | |
+| ![Guestbook](docs/07-guestbook-v2.png) | |
 | Guestbook<br>방명록 | |
 
 ## What you can do

@@ -263,6 +263,7 @@
     .g-stack { position: relative; height: 330px; }
     .g-sub { position: relative; height: 0; z-index: 6; }
     .g-sub-rec { top: -16px; }
+    .g-sub svg { width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: 0.3em; }
     .g-sub { font-size: calc(var(--sub-fs, 13px) * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
     .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
     .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }
@@ -1503,14 +1504,14 @@
         </label>
         <div class="gallery-wrap" id="galleryWrap">
           <div class="gallery" id="gallery">
-            <div class="g-sub" data-i18n="gUserSub">User photos</div>
+            <div class="g-sub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="3"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 6.5l1.4-2.2h4.2l1.4 2.2"/></svg><span data-i18n="gUserSub">User photos</span></div>
             <div class="g-stack" id="gStack"></div>
             <div class="g-nav">
               <button class="g-arrow" id="gPrev" data-i18n-title="prev" title="Previous"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <span id="gPageText"></span>
               <button class="g-arrow" id="gNext" data-i18n-title="next" title="Next"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
-            <div class="g-sub g-sub-rec" data-i18n="gRecSub">Recommended</div>
+            <div class="g-sub g-sub-rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></svg><span data-i18n="gRecSub">Recommended</span></div>
             <div class="g-famous" id="gFamous"></div>
             <div class="g-fslot" id="gFslot"></div>
           </div>

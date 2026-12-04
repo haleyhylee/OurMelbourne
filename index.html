@@ -5490,7 +5490,7 @@
     // [5] 지도 (MapLibre + OpenFreeMap 벡터 타일, 시안 색감 스타일)
     // =========================================================================
     const MELBOURNE_CBD = [144.9655, -37.8143]; // [경도, 위도]
-    const START_ZOOM = isMobile() ? 13.65 : 14.6;
+    const START_ZOOM = isMobile() ? 12.65 : 14.6;
     const COLORS = {
       paper: "#FEFCF0",
       green: "#E4E8C8",
@@ -5566,7 +5566,7 @@
       map = new maplibregl.Map({
         container: "map",
         style: MAP_STYLE,
-        center: isMobile() ? [144.9635, -37.8144] : MELBOURNE_CBD,
+        center: isMobile() ? [144.9643, -37.8150] : MELBOURNE_CBD,
         zoom: START_ZOOM,
         // 멜버른 + 근교 당일치기 지역까지만 보여요
         minZoom: 9,

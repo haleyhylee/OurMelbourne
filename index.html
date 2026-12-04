@@ -906,8 +906,8 @@
     .comment-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-sub); margin-bottom: 2px; }
     .comment-author { font-weight: 700; color: var(--brown); }
     .comment-photo { display: block; width: 100%; max-height: 110px; object-fit: cover; border-radius: 8px; margin-top: 6px; }
-    .photo-attach { flex-shrink: 0; width: 40px; border: 1px solid var(--brown); border-radius: 10px; background: var(--brown); color: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; overflow: hidden; }
-    .photo-attach:hover { filter: brightness(1.12); }
+    .photo-attach { flex-shrink: 0; width: 40px; border: 1px solid var(--line); border-radius: 10px; background: #F7F2E1; color: var(--brown); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; overflow: hidden; }
+    .photo-attach:hover { border-color: var(--brown); }
     .art-request { display: flex; align-items: center; gap: 6px; margin: 2px 0 14px; font-size: 11.5px; color: var(--ink-sub); font-weight: 400; cursor: pointer; }
     .art-request input { width: 13px; height: 13px; accent-color: var(--ink-sub); margin: 0; opacity: .7; }
     /* 안내 글씨의 (괄호) 부분만 작게: 진짜 placeholder 대신 위에 얹는 글씨 */
@@ -962,7 +962,7 @@
     .del-form[hidden] { display: none; }
     .del-form .input { padding: 6px 9px; font-size: 12px; }
     .del-form .btn { flex: none; padding: 6px 12px; font-size: 12px; }
-    .photo-attach.checking { color: #FFFFFF; font-size: 14px; cursor: progress; }
+    .photo-attach.checking { color: var(--brown); font-size: 14px; cursor: progress; }
     .save-count { margin-left: 6px; font-size: 12px; color: var(--ink-sub); }
     .comment-form { display: flex; flex-direction: column; gap: 7px; }
     .comment-form-row { display: flex; gap: 6px; }

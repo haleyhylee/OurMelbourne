@@ -230,6 +230,8 @@
     /* ---- 보기 전환 (스티커 / 사진) ---- */
     .view-toggle { position: absolute; left: 40px; bottom: 26px; display: flex; gap: 8px; z-index: 4; }
     .view-toggle.footer-views { display: none; position: static; }
+    .lbl-short { display: none; }
+    @media (max-width: 820px) { .lbl-long { display: none; } .lbl-short { display: inline; } }
     .view-btn { width: 36px; height: 36px; border: none; background: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #C9B8A6; transition: color .15s, background .15s; }
     .view-btn:hover { background: var(--soft); color: var(--brown); }
     .view-btn.active { color: var(--brown); }
@@ -259,6 +261,9 @@
     .sheet-pane.gallery-mode .gallery-wrap { display: flex; }
     .gallery { width: 600px; height: 660px; flex: none; position: relative; transform-origin: center; }
     .g-stack { position: relative; height: 330px; }
+    .g-sub { position: relative; height: 0; z-index: 6; }
+    .g-sub-rec { top: -16px; }
+    .g-sub { font-size: calc(12px * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
     .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
     .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }
     .g-photo { position: relative; display: block; width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #E9E1D2; }
@@ -968,6 +973,8 @@
     .course-stats { font-size: 12px; color: var(--ink-sub); margin-top: 3px; font-family: var(--font); }
     .course-list { padding: 0 14px 10px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 6px; }
     .course-empty { text-align: center; padding: 18px 10px 24px; color: var(--ink-sub); font-size: 13px; line-height: 1.6; font-family: var(--font); }
+    .course-rec { display: block; margin: 14px auto 0; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--brown); background: var(--brown); color: #FFFFFF; font: 600 13px var(--font); cursor: pointer; }
+    .course-rec:hover { background: var(--brown-dark); }
     .course-item { display: flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 12px; padding: 8px 10px; cursor: pointer; }
     .course-item:hover { background: #EEE6CE; }
 
@@ -1294,6 +1301,7 @@
       .view-toggle .view-btn { width: 34px; height: 34px; }
       .view-btn[data-view="sticker"] svg { width: 16px; height: 16px; }
       .view-btn[data-view="gallery"] svg { width: 19px; height: 19px; }
+      .view-btn[data-view="stamp"] svg { width: 18px; height: 18px; }
       .main { grid-template-columns: 1fr; grid-template-rows: 34% 66%; }
       .map-pane { order: 1; border-bottom: 1px solid var(--line); }
       .sheet-pane { order: 2; border-right: none; }
@@ -1486,17 +1494,18 @@
             <option value="popular" data-i18n="sortPopular">Popular</option>
             <option value="newest" data-i18n="sortNewest">Newest</option>
             <option value="oldest" data-i18n="sortOldest">Oldest</option>
-            <option value="visited" data-i18n="sortVisited">Visited</option>
           </select>
         </label>
         <div class="gallery-wrap" id="galleryWrap">
           <div class="gallery" id="gallery">
+            <div class="g-sub" data-i18n="gUserSub">User photos</div>
             <div class="g-stack" id="gStack"></div>
             <div class="g-nav">
               <button class="g-arrow" id="gPrev" data-i18n-title="prev" title="Previous"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
               <span id="gPageText"></span>
               <button class="g-arrow" id="gNext" data-i18n-title="next" title="Next"><svg width="10" height="20" viewBox="0 0 12 22" fill="none"><path d="M1 1l10 10L1 21" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
+            <div class="g-sub g-sub-rec" data-i18n="gRecSub">Recommended</div>
             <div class="g-famous" id="gFamous"></div>
             <div class="g-fslot" id="gFslot"></div>
           </div>
@@ -1534,6 +1543,7 @@
         </div>
         <div class="view-toggle" role="group" aria-label="View">
           <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
+          <button type="button" class="view-btn" data-view="stamp" data-i18n-title="viewStamp" title="Stamped places"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.6" r="2.6"/><path d="M8.6 7.2 8.1 11h3.8l-.5-3.8"/><rect x="3.5" y="11" width="13" height="3.6" rx="1.2"/><path d="M4.5 17.6h11"/></svg></button>
           <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
         </div>
       </section>
@@ -1599,11 +1609,12 @@
       <p class="footer-tip" id="footerTip">💡 <span id="footerTipText">Click a sticker to jump to the spot. Leave your recommendations or reviews!</span></p>
       <div class="view-toggle footer-views" role="group" aria-label="View">
         <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
-        <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
+        <button type="button" class="view-btn" data-view="stamp" data-i18n-title="viewStamp" title="Stamped places"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.6" r="2.6"/><path d="M8.6 7.2 8.1 11h3.8l-.5-3.8"/><rect x="3.5" y="11" width="13" height="3.6" rx="1.2"/><path d="M4.5 17.6h11"/></svg></button>
+          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
       </div>
       <div class="footer-right">
         <button class="pill solid" id="openAddModalBtn">+&nbsp; <span data-i18n="addSite">Add Site</span></button>
-        <button class="pill outline" id="toggleCourseBtn"><span data-i18n="myCourse">My Course</span> <span class="count-badge" id="courseCountBadge">0</span></button>
+        <button class="pill outline" id="toggleCourseBtn"><span data-i18n="myCourse" class="lbl-long">My Course</span><span data-i18n="myCourseShort" class="lbl-short">Course</span> <span class="count-badge" id="courseCountBadge">0</span></button>
       </div>
     </footer>
   </div>
@@ -4140,7 +4151,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "View in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => "Nickname", pwPh: "4-digit PIN", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review", reqMark: "* required",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTap: "Tap a pin or drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in My Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "My Course", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTap: "Tap a pin or drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in My Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "My Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "User photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -4168,7 +4179,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄", reqMark: "* 필수",
         post: "댓글 남기기", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "사람들이 올린 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -5293,9 +5304,9 @@
     }
     // 정렬/보기: 인기순(저장 수), 최신순(나중에 추가된 곳 먼저), 오래된순, 다녀온 곳만
     let sortMode = localStorage.getItem("melb_sort_v1") || "popular";
-    if (sortMode === "default") sortMode = "popular"; // 기본순은 인기순으로 합쳤어요 (좋아요가 같으면 원래 순서)
+    if (sortMode === "default" || sortMode === "visited") sortMode = "popular"; // 다녀온 곳은 도장 보기 버튼으로 옮겼어요 // 기본순은 인기순으로 합쳤어요 (좋아요가 같으면 원래 순서)
     function applySort(list) {
-      if (sortMode === "visited") return list.filter(p => state.visited && state.visited[p.id]);
+      if (state.view === "stamp") list = list.filter(p => state.visited && state.visited[p.id]); // 도장 찍은 곳 보기
       if (sortMode === "popular") return list.slice().sort((a, b) => (likeCounts[b.id] || 0) - (likeCounts[a.id] || 0));
       if (sortMode === "newest") return list.slice().sort((a, b) => b.id - a.id);
       if (sortMode === "oldest") return list.slice().sort((a, b) => a.id - b.id);
@@ -5393,7 +5404,7 @@
       document.getElementById("filterNoteText").textContent = q ? `"${q}" ${t("results", all.length)}` : "";
 
       if (!pagePlaces.length) {
-        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : sortMode === "visited" ? t("emptyVisited") : t("emptySearch")}</div>`;
+        sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : state.view === "stamp" ? t("emptyVisited") : t("emptySearch")}</div>`;
       } else {
         const stickers = pagePlaces.map((place, i) => {
           const [x, y, size] = slotAt(i);
@@ -5641,7 +5652,8 @@
     const heartBtn = placeId => `<span class="g-heart ${state.bookmarks.has(placeId) ? "on" : ""}" role="button" tabindex="0" data-heart="${placeId}" aria-label="Save">${HEART_SVG}<span class="n">${likeCounts[placeId] || ""}</span></span>`;
 
     function setView(view) {
-      state.view = view === "gallery" ? "gallery" : "sticker";
+      const prevView = state.view;
+      state.view = ["gallery", "stamp"].includes(view) ? view : "sticker";
       localStorage.setItem(VIEW_KEY, state.view);
       sheetPane.classList.toggle("gallery-mode", galleryOn());
       document.querySelectorAll(".view-btn").forEach(b => {
@@ -5649,7 +5661,11 @@
         b.setAttribute("aria-pressed", b.dataset.view === state.view);
       });
       if (galleryOn()) { loadGalleryPhotos(); renderGallery(); }
-      else fitSheet();
+      else {
+        // 목록 ↔ 도장 찍은 곳: 보여줄 장소가 달라서 다시 그려요
+        if (prevView !== state.view && (prevView === "stamp" || state.view === "stamp")) { state.page = 0; renderSheet(); renderMarkers(); }
+        fitSheet();
+      }
     }
     document.querySelectorAll(".view-btn").forEach(b => b.addEventListener("click", () => setView(b.dataset.view)));
 
@@ -6763,7 +6779,7 @@
       }
       saveBookmarks();
       renderMarkers();
-      if (state.activeCategory === "bookmark") renderSheet();
+      if (state.activeCategory === "bookmark" || state.view === "stamp") renderSheet();
       else {
         const sticker = sheetEl.querySelector(`.sticker[data-id="${placeId}"]`);
         if (sticker) {
@@ -7084,6 +7100,30 @@
       refreshDrawer();
     }
 
+    // 코스 추천: 시내 명소 하나를 고르고, 근처 카페 → 그 명소 → 근처 맛집 → 근처 명소 하나 더 (걸어 다닐 만한 거리)
+    function recommendCourse() {
+      const CBD = { lat: -37.8136, lng: 144.9631 };
+      const pool = state.places.filter(p => distKm(p, CBD) < 3);
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      const seeds = pool.filter(p => FAMOUS_IDS.includes(p.id) && inCat(p, "attraction"));
+      if (!seeds.length) return;
+      const seed = pick(seeds), used = new Set([seed.id]);
+      const near = (from, cat) => {
+        const all = pool.filter(p => !used.has(p.id) && inCat(p, cat)).sort((a, b) => distKm(from, a) - distKm(from, b));
+        // 너무 붙어 있지도, 멀지도 않게: 걸어서 5~10분쯤 (직선 250m ~ 650m)
+        let c = all.filter(p => { const d = distKm(from, p); return d >= 0.25 && d <= 0.65; });
+        if (!c.length) c = all.slice(0, 3);
+        const r = c.length ? pick(c) : null;
+        if (r) used.add(r.id);
+        return r;
+      };
+      const cafe = near(seed, "cafe"), food = near(seed, "food"), sight = near(food || seed, "attraction");
+      state.course = [cafe, seed, food, sight].filter(Boolean).map(p => p.id);
+      afterCourseChange();
+      fitCourse();
+      showToast(t("tCourseRec"));
+    }
+
     function toggleCoursePlace(placeId) {
       const idx = state.course.indexOf(placeId);
       if (idx === -1) {
@@ -7201,7 +7241,7 @@
 
       if (!state.course.length) {
         courseStatsEl.textContent = t("courseHint");
-        courseListEl.innerHTML = `<div class="course-empty">${t("courseEmpty")}</div>`;
+        courseListEl.innerHTML = `<div class="course-empty">${t("courseEmpty")}<button type="button" class="course-rec" id="courseRecBtn">${t("courseRec")}</button></div>`;
         return;
       }
 
@@ -7231,6 +7271,7 @@
     }
 
     courseListEl.addEventListener("click", e => {
+      if (e.target.closest("#courseRecBtn")) return recommendCourse();
       const move = e.target.closest("[data-move]");
       if (move) {
         const [i, d] = move.dataset.move.split(",").map(Number);

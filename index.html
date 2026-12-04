@@ -251,6 +251,9 @@
     .app:has(.main.gb-mode) .footer-right .sort-pill { visibility: hidden; } /* 방명록에서만 숨겨요 (갤러리에서도 정렬돼요) */
     .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
     .sheet-pane.gallery-mode .g-fpager { display: flex; }
+    /* 숫자가 바뀌어도 < > 자리가 그대로 있게: 숫자 칸 폭을 고정하고 가운데 정렬 */
+    #gfText, #gPageText { display: inline-block; min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+    .page-indicator { font-variant-numeric: tabular-nums; }
     .g-farrow { width: 26px; height: 26px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .g-farrow:hover { background: var(--soft); }
     .g-farrow:disabled { opacity: .2; cursor: default; background: none; }

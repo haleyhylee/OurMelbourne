@@ -244,6 +244,7 @@
     /* 정렬: 기본 / 인기순 / 최신순 / 오래된순 / 다녀온 곳만 */
     .sort-pill { position: absolute; left: 132px; bottom: 30px; z-index: 3; display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 8px; border: 0; border-radius: 999px; background: var(--bg); color: var(--brown); font-size: 12px; cursor: pointer; }
     .sort-pill svg { width: 13px; height: 13px; flex: none; }
+    .cuisine-pill { left: auto; right: 132px; }
     .sort-pill select { appearance: none; -webkit-appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; outline: none; }
     /* 정렬을 바꿔도 기본순과 같은 연한 모습 그대로 */
     .sort-pill { opacity: .5; }
@@ -1370,6 +1371,7 @@
       /* 아래 한 줄 가운데: ‹ 1 / 10 › */
       .page-indicator { bottom: 8px; right: 50%; transform: translateX(50%); height: 34px; display: flex; align-items: center; }
       .sort-pill { left: 6px; bottom: 13px; height: 24px; font-size: 11px; padding: 0 6px; gap: 2px; }
+      .cuisine-pill { left: auto; right: 6px; }
       .g-sub { --sub-fs: 11px; }
       .gallery .g-stack { margin-top: 16px; }
       .gallery .g-famous { margin-top: 14px; }
@@ -1530,6 +1532,19 @@
             <option value="popular" data-i18n="sortPopular">Popular</option>
             <option value="newest" data-i18n="sortNewest">Newest</option>
             <option value="oldest" data-i18n="sortOldest">Oldest</option>
+          </select>
+        </label>
+        <label class="sort-pill cuisine-pill" id="cuisinePill">
+          <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 2v4.2a1.6 1.6 0 0 0 3.2 0V2M5.1 2v12M11.8 14V2c-1.6.6-2.4 2.4-2.4 4.6v2.6h2.4"/></svg>
+          <select id="cuisineSelect" aria-label="Cuisine">
+            <option value="all" data-i18n="cuAll">All eats</option>
+            <option value="kr" data-i18n="cuKr">Korean</option>
+            <option value="jp" data-i18n="cuJp">Japanese</option>
+            <option value="cn" data-i18n="cuCn">Chinese</option>
+            <option value="asia" data-i18n="cuAsia">Asian</option>
+            <option value="it" data-i18n="cuIt">Italian</option>
+            <option value="west" data-i18n="cuWest">Western</option>
+            <option value="bar" data-i18n="cuBar">Bars</option>
           </select>
         </label>
         <div class="gallery-wrap" id="galleryWrap">
@@ -4171,7 +4186,13 @@
     // 언어 (기본 EN, 오른쪽 위 EN/KO 로 바꿔요)
     // =========================================================================
     const LANG_KEY = "melb_sketch_lang_v1";
-    let lang = localStorage.getItem(LANG_KEY) === "ko" ? "ko" : "en";
+    // 고른 적이 없으면: 브라우저 언어가 한국어거나 한국 시간대면 한국어로 시작해요
+    const savedLang = localStorage.getItem(LANG_KEY);
+    const looksKorean = () => {
+      try { if (Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Seoul") return true; } catch (e) {}
+      return (navigator.languages || [navigator.language || ""]).some(l => /^ko\b/i.test(l));
+    };
+    let lang = savedLang === "ko" || savedLang === "en" ? savedLang : (looksKorean() ? "ko" : "en");
 
     const STRINGS = {
       en: {
@@ -4190,7 +4211,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "View in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => "Nickname", pwPh: "4-digit PIN", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review", reqMark: "* required",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTag: "A local Melbourne map, made together", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tSavedFirst: "You're the first to save this ♥", tSavedNth: n => `Saved ♥ ${n} people love this place`, tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "Our photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTag: "A local Melbourne map, made together", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tSavedFirst: "You're the first to save this ♥", tSavedNth: n => `Saved ♥ ${n} people love this place`, tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", cuAll: "All eats", cuKr: "Korean", cuJp: "Japanese", cuCn: "Chinese", cuAsia: "Asian", cuIt: "Italian", cuWest: "Western", cuBar: "Bars", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "Our photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -4218,7 +4239,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄", reqMark: "* 필수",
         post: "댓글 남기기", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "OurMelbourne\u00a0에 오신\u00a0것을\u00a0환영합니다\u00a0👋", coachTag: "다같이 만드는 멜버른 로컬 지도", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹- 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tSavedFirst: "처음으로 저장했어요 ♥", tSavedNth: n => `${n}번째로 저장했어요 ♥`, tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "우리들의 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        coachTitle: "OurMelbourne\u00a0에 오신\u00a0것을\u00a0환영합니다\u00a0👋", coachTag: "다같이 만드는 멜버른 로컬 지도", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹- 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tSavedFirst: "처음으로 저장했어요 ♥", tSavedNth: n => `${n}번째로 저장했어요 ♥`, tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", cuAll: "음식 전체", cuKr: "한식", cuJp: "일식", cuCn: "중식", cuAsia: "아시안", cuIt: "이탈리안", cuWest: "양식", cuBar: "술집", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "우리들의 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -5352,10 +5373,35 @@
       if (sortMode === "oldest") return list.slice().sort((a, b) => a.id - b.id);
       return list;
     }
+    // 맛집 종류 (한식·일식·중식…): 원래 있던 곳은 직접 정해 두고, 새로 추가된 곳은 태그·설명으로 짐작해요
+    const CUISINE_IDS = {
+      jp: [88, 109, 101, 89, 119], cn: [84, 91, 90, 112],
+      asia: [5, 86, 115, 118, 98, 96, 97, 102, 120, 121], it: [6, 105, 106, 87, 104],
+      west: [99, 107, 108, 92, 110, 103, 111, 94, 100, 85], bar: [142, 113, 141, 93, 95]
+    };
+    const CUISINE_WORDS = {
+      kr: /한식|한국|korean|k-?bbq|삼겹|김치|비빔|떡볶|치킨|국밥|찌개|bibimbap|kimchi/i,
+      jp: /일식|일본|japanese|라멘|ramen|스시|sushi|이자카야|izakaya|우동|udon|돈카츠|오마카세|omakase/i,
+      cn: /중식|중국|chinese|딤섬|dim ?sum|만두|dumpling|훠궈|hot ?pot|마라|광둥|사천|북경/i,
+      asia: /태국|타이|thai|베트남|vietnam|쌀국수|pho|말레이|malaysia|인도|indian|아시안|asian|인도네시아|싱가포르/i,
+      it: /이탈리|italian|파스타|pasta|피자|pizza/i,
+      west: /양식|스테이크|steak|버거|burger|브런치|brunch|멕시|mexican|타코|그리스|greek|스페인|프렌치|french|파인다이닝/i,
+      bar: /술집|bar\b|와인바|wine|칵테일|cocktail|펍|pub|맥주|beer/i
+    };
+    const CUISINE_OF = {};
+    Object.entries(CUISINE_IDS).forEach(([c, ids]) => ids.forEach(id => (CUISINE_OF[id] = c)));
+    function cuisineOf(p) {
+      if (CUISINE_OF[p.id]) return CUISINE_OF[p.id];
+      const text = [p.name, p.engName, ...(p.tags || []), p.desc].join(" ");
+      for (const [c, re] of Object.entries(CUISINE_WORDS)) if (re.test(text)) return c;
+      return "";
+    }
+    let cuisine = "all";
     function filterPlaces() {
       let list = state.places;
       if (state.activeCategory === "bookmark") list = list.filter(p => state.bookmarks.has(p.id));
       else if (state.activeCategory !== "all") list = list.filter(p => inCat(p, state.activeCategory));
+      if (cuisine !== "all") list = list.filter(p => inCat(p, "food") && cuisineOf(p) === cuisine);
 
       const q = state.query.trim().toLowerCase();
       if (!q) return list;
@@ -5871,7 +5917,7 @@
       // 모바일: 소제목(유저 업로드·추천 명소)을 아래 정렬 버튼(인기순)과 같은 왼쪽 줄에 맞춰요
       const subs = galleryEl.querySelectorAll(".g-sub");
       subs.forEach(el => { el.style.left = ""; el.style.top = ""; });
-      const pillIco = document.querySelector("#sheetPane .sort-pill svg");
+      const pillIco = document.querySelector("#sheetPane #sortPill svg");
       if (isMobile() && pillIco && pillIco.getBoundingClientRect().width) {
         const target = pillIco.getBoundingClientRect().left;
         subs.forEach(el => { el.style.left = (target - el.firstElementChild.getBoundingClientRect().left) / scale + "px"; });
@@ -8134,6 +8180,7 @@
     // =========================================================================
     function setActiveCategory(cat) {
       state.activeCategory = cat;
+      if (cat !== "food" && cuisine !== "all") { cuisine = "all"; cuisineSelect.value = "all"; cuisinePillEl.classList.remove("on"); }
       state.page = 0;
       document.querySelectorAll("#filterBar .nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
       renderSheet();
@@ -8147,6 +8194,17 @@
     const sortPillEl = document.getElementById("sortPill"), mqPhone = matchMedia("(max-width: 820px)");
     const placeSortPill = () => mqPhone.matches ? document.getElementById("sheetPane").append(sortPillEl) : document.getElementById("openAddModalBtn").before(sortPillEl);
     placeSortPill(); mqPhone.addEventListener("change", placeSortPill);
+    // 맛집 종류: PC 는 정렬 옆, 폰은 목록 오른쪽 아래
+    const cuisineSelect = document.getElementById("cuisineSelect"), cuisinePillEl = document.getElementById("cuisinePill");
+    const placeCuisinePill = () => mqPhone.matches ? document.getElementById("sheetPane").append(cuisinePillEl) : sortPillEl.after(cuisinePillEl);
+    placeCuisinePill(); mqPhone.addEventListener("change", placeCuisinePill);
+    cuisineSelect.addEventListener("change", () => {
+      cuisine = cuisineSelect.value;
+      cuisinePillEl.classList.toggle("on", cuisine !== "all");
+      // 종류를 고르면 맛집 탭으로 같이 바꿔요
+      if (cuisine !== "all" && state.activeCategory !== "food") setActiveCategory("food");
+      else { state.page = 0; renderSheet(); renderMarkers(); if (galleryOn()) { galleryPage = 0; renderGallery(); } }
+    });
     sortSelect.addEventListener("change", () => {
       sortMode = sortSelect.value;
       localStorage.setItem("melb_sort_v1", sortMode);

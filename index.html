@@ -550,6 +550,8 @@
     }
 
     /* 저장한 곳은 핀 윗부분이 하트 모양인 하트핀 */
+    .map-pin.in-course { z-index: 4 !important; } /* 내 여정 장소는 다른 핀에 안 가려지게 */
+    .map-pin.active { z-index: 5 !important; }
     .map-pin.is-heart { z-index: 3; } /* 하트핀은 다른 핀보다 위에 (선택한 핀은 5) */
     .map-deco { pointer-events: none; z-index: 1; } /* 나무는 항상 핀 아래 */
 
@@ -5653,7 +5655,7 @@
         const cat = CATEGORIES[place.category] || CATEGORIES.attraction;
         const order = state.course.indexOf(place.id);
         const el = document.createElement("div");
-        el.className = `map-pin ${state.selectedPlaceId === place.id ? "active" : ""} ${state.bookmarks.has(place.id) ? "is-heart" : ""}`;
+        el.className = `map-pin ${state.selectedPlaceId === place.id ? "active" : ""} ${state.bookmarks.has(place.id) ? "is-heart" : ""} ${order !== -1 ? "in-course" : ""}`;
         el.innerHTML = `
           ${state.bookmarks.has(place.id) ? heartPinSvg() : pinSvg(cat.color)}
           <span class="pin-label">${escapeHtml(displayName(place))}</span>

@@ -265,7 +265,7 @@
     .g-sub-rec { top: -16px; }
     .g-sub { display: flex; align-items: flex-start; }
     .g-sub > span { display: block; line-height: 1; }
-    .g-sub svg { flex: none; width: 1em; height: 1em; margin-right: 0.3em; position: relative; top: var(--ico-dy, 0em); }
+    .g-sub svg { flex: none; width: 1em; height: 1em; margin-right: 0.3em; position: relative; top: var(--ico-dy, -0.09em); }
     .g-sub { font-size: calc(var(--sub-fs, 13px) * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
     .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
     .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }
@@ -477,7 +477,7 @@
       position: absolute;
       top: 24px;
       left: 24px;
-      z-index: 2;
+      z-index: 6; /* 지도 스티커·핀(최대 5)보다 위, 방명록(7)보다 아래 */
       pointer-events: none;
       opacity: 0.8;
     }

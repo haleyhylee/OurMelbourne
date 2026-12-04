@@ -8392,7 +8392,10 @@
       noticeClosedFor = state.selectedPlaceId;
       document.getElementById("placeNotice").classList.remove("show");
     });
-    document.getElementById("toggleCourseBtn").addEventListener("click", () => setCoursePanel(!coursePanel.classList.contains("open")));
+    document.getElementById("toggleCourseBtn").addEventListener("click", () => {
+      if (mainEl.classList.contains("gb-mode")) setGuestbook(false); // 방명록 보다가 코스를 누르면 지도로 돌아가요
+      setCoursePanel(!coursePanel.classList.contains("open"));
+    });
     document.getElementById("closeCourseBtn").addEventListener("click", () => setCoursePanel(false));
     document.getElementById("shareCourseBtn").addEventListener("click", shareCourseUrl);
     document.getElementById("nativeShareBtn").addEventListener("click", nativeShareCourse);

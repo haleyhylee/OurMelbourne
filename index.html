@@ -380,6 +380,13 @@
     /* 쾅! 찍힐 때 스티커가 눌렸다 튀어오르고, 잉크가 퍼져요 */
     .sticker.stamp-in { animation: stampThud 0.5s 0.18s ease-out; }
     @keyframes stampThud { 0% { scale: 1; } 25% { scale: 0.9; } 60% { scale: 1.06; } 100% { scale: 1; } }
+    .heart-fly, .heart-plus { position: fixed; z-index: 9999; pointer-events: none; transform: translate(-50%, -50%); }
+    .heart-fly { color: #D9415B; font-size: 15px; line-height: 1; animation: heartFly .9s cubic-bezier(.2,.7,.3,1) both; }
+    .heart-plus { color: #D9415B; font: 700 13px var(--font); animation: heartPlus 1s ease-out both; }
+    @keyframes heartFly { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3); } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) rotate(var(--rot)) scale(1); } }
+    @keyframes heartPlus { 0% { opacity: 0; transform: translate(-50%, -30%); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, calc(-50% + var(--dy))); } }
+    #drawerBookmarkBtn.pop { animation: heartBtnPop .45s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes heartBtnPop { 0% { transform: scale(1); } 35% { transform: scale(1.12); } 100% { transform: scale(1); } }
     .stamp-burst { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid #BE3A2E; pointer-events: none; z-index: 6; animation: stampBurst 0.55s ease-out both; }
     .stamp-burst.dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; border: 0; background: #BE3A2E; animation: stampDot 0.5s ease-out both; }
     @keyframes stampBurst { 0% { transform: scale(0.3); opacity: 0.9; } 100% { transform: scale(4); opacity: 0; } }
@@ -4172,7 +4179,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "View in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => "Nickname", pwPh: "4-digit PIN", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review", reqMark: "* required",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "User photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tSavedFirst: "You're the first to save this ♥", tSavedNth: n => `Saved ♥ ${n} people love this place`, tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "User photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -4200,7 +4207,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄", reqMark: "* 필수",
         post: "댓글 남기기", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "유저 업로드", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tSavedFirst: "처음으로 저장했어요 ♥", tSavedNth: n => `${n}번째로 저장했어요 ♥`, tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "유저 업로드", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -5871,7 +5878,7 @@
       const heart = e.target.closest("[data-heart]");
       if (heart) {
         const id = Number(heart.dataset.heart);
-        toggleBookmark(id);
+        toggleBookmark(id, heart);
         updateGalleryHearts(id);
         heart.classList.remove("pop"); void heart.offsetWidth; heart.classList.add("pop");
         return;
@@ -6684,7 +6691,7 @@
         </section>
       `;
 
-      document.getElementById("drawerBookmarkBtn").onclick = () => toggleBookmark(place.id);
+      document.getElementById("drawerBookmarkBtn").onclick = e => toggleBookmark(place.id, e.currentTarget);
       document.getElementById("drawerCourseBtn").onclick = () => toggleCoursePlace(place.id);
       document.getElementById("drawerShareBtn").onclick = () => sharePlace(place);
       drawerBody.querySelectorAll(".tag-bubble").forEach(b => (b.onclick = () => searchByTag(b.dataset.tag)));
@@ -6818,13 +6825,34 @@
       justStampedId = null;
     }
 
-    function toggleBookmark(placeId) {
-      if (state.bookmarks.has(placeId)) {
+    // 하트를 누르면: 버튼에서 작은 하트들이 톡톡 튀어 오르고 "+1"
+    function heartBurstAt(r) {
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const add = (cls, html, dx, dy, rot, delay) => {
+        const el = document.createElement("span");
+        el.className = cls; el.innerHTML = html;
+        el.style.cssText = `left:${cx}px;top:${cy}px;--dx:${dx}px;--dy:${dy}px;--rot:${rot}deg;animation-delay:${delay}ms`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100 + delay);
+      };
+      for (let i = 0; i < 7; i++) {
+        const a = -Math.PI / 2 + (i - 3) * 0.42 + (Math.random() - 0.5) * 0.25, d = 30 + Math.random() * 22;
+        add("heart-fly", "♥", Math.cos(a) * d, Math.sin(a) * d - 10, (Math.random() - 0.5) * 50, Math.random() * 90);
+      }
+      add("heart-plus", "+1", 0, -38, 0, 60);
+    }
+
+    function toggleBookmark(placeId, fromEl) {
+      const fromRect = fromEl && fromEl.getBoundingClientRect();
+      const adding = !state.bookmarks.has(placeId);
+      if (!adding) {
         state.bookmarks.delete(placeId);
         showToast(t("tUnsaved"));
       } else {
         state.bookmarks.add(placeId);
-        showToast(t("tSaved"));
+        if (fromRect) heartBurstAt(fromRect);
+        if (navigator.vibrate) navigator.vibrate(12);
+        if (!SERVER_ON) showToast(t("tSaved")); // 서버가 있으면 몇 번째인지 받아서 알려줘요
       }
       saveBookmarks();
       renderMarkers();
@@ -6839,13 +6867,15 @@
         }
       }
       refreshDrawer();
+      if (adding) { const db = document.getElementById("drawerBookmarkBtn"); if (db && state.selectedPlaceId === placeId) { db.classList.remove("pop"); void db.offsetWidth; db.classList.add("pop"); } }
       if (SERVER_ON) {
         const on = state.bookmarks.has(placeId);
         setServerSave(placeId, on).then(() => {
+          if (adding) { const n = likeCounts[placeId] || 1; showToast(n <= 1 ? t("tSavedFirst") : t("tSavedNth", n)); }
           refreshDrawer();
           sheetEl.querySelector(`.sticker[data-id="${placeId}"]`)?.classList.toggle("hot", isHot(placeId));
           updateGalleryHearts(placeId);
-        }).catch(err => console.warn("Save 수 저장 실패", err));
+        }).catch(err => { console.warn("Save 수 저장 실패", err); if (adding) showToast(t("tSaved")); });
       }
     }
 

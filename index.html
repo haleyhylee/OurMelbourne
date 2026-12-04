@@ -5490,8 +5490,7 @@
     // [5] 지도 (MapLibre + OpenFreeMap 벡터 타일, 시안 색감 스타일)
     // =========================================================================
     const MELBOURNE_CBD = [144.9655, -37.8143]; // [경도, 위도]
-    const FREE_TRAM_ZONE = [[144.9375, -37.8228], [144.9745, -37.8005]]; // 독랜즈 ~ 스프링 St, 플린더스 St ~ 퀸빅 마켓
-    const START_ZOOM = isMobile() ? 14 : 14.6;
+    const START_ZOOM = isMobile() ? 13.65 : 14.6;
     const COLORS = {
       paper: "#FEFCF0",
       green: "#E4E8C8",
@@ -5567,8 +5566,8 @@
       map = new maplibregl.Map({
         container: "map",
         style: MAP_STYLE,
-        // 모바일은 CBD 무료 트램존(집 모양)이 한 화면에 다 들어오게 맞춰요
-        ...(isMobile() ? { bounds: FREE_TRAM_ZONE, fitBoundsOptions: { padding: 8 } } : { center: MELBOURNE_CBD, zoom: START_ZOOM }),
+        center: isMobile() ? [144.9635, -37.8144] : MELBOURNE_CBD,
+        zoom: START_ZOOM,
         // 멜버른 + 근교 당일치기 지역까지만 보여요
         minZoom: 9,
         maxBounds: [[143.8, -38.75], [145.75, -37.45]],

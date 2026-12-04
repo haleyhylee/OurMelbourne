@@ -292,6 +292,13 @@
     .g-arrow { width: 40px; height: 40px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .g-arrow:hover { background: var(--soft); }
     .g-arrow:disabled { opacity: .2; cursor: default; background: none; }
+    /* 웹: 위쪽 사진 페이지 표시도 아래 명소 표시처럼 작게 오른쪽에 (오른쪽 끝은 JS 로 맞춰요) */
+    @media (min-width: 821px) {
+      .g-nav { justify-content: flex-end; gap: 2px; transform-origin: right center; transform: scale(var(--inv, 1)); }
+      .g-nav #gPageText { font-size: 13px; }
+      .g-nav .g-arrow { width: 26px; height: 26px; }
+      .g-nav .g-arrow svg { width: 7px; height: 12px; }
+    }
     .g-famous { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; height: 270px; }
     .g-famous .g-card { position: relative; flex: none; }
     .g-famous .g-skel { background: #EFE7D8; border-radius: 16px; animation: skel 1.2s ease-in-out infinite alternate; }
@@ -5837,6 +5844,12 @@
       galleryEl.style.setProperty("--inv", 1 / scale);
       // 모바일: 명소 1/5 를 목록 보기의 1/10 과 같은 높이에 맞춰요 (아래에서 8px + 34px 칸의 가운데)
       pager.style.position = ""; pager.style.top = ""; pager.style.right = "";
+      const nav = galleryEl.querySelector(".g-nav");
+      nav.style.marginRight = "";
+      if (!isMobile()) {
+        const d = pager.getBoundingClientRect().right - nav.getBoundingClientRect().right;
+        nav.style.marginRight = (-d / scale) + "px";
+      }
       if (isMobile()) {
         const t = document.getElementById("gfText").getBoundingClientRect();
         const target = sheetPane.getBoundingClientRect().bottom - 8 - 17;

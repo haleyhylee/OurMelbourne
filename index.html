@@ -3270,6 +3270,14 @@
           <path d="M44 50L52 32L60 48z" fill="#6B3E26"/><path d="M58 48L66 34L74 46z" fill="#7A4A2E"/>
           <rect x="60" y="50" width="16" height="11" rx="1.5" fill="#4A2A1C" transform="rotate(-18 68 55)"/><path d="M63 53l12-4M64 57l12-4M68 51l1.6 6M72 50l1.6 6" stroke="#6B3E26" stroke-width=".9" transform="rotate(-6 68 55)"/>
           <circle cx="54" cy="60" r="3" fill="#D9A84A"/><g fill="#B8884A"><circle cx="80" cy="66" r="1"/><circle cx="84" cy="62" r=".8"/><circle cx="76" cy="72" r=".8"/></g></svg>`,
+      gradi: `<svg viewBox="0 0 120 120">
+          <ellipse cx="60" cy="66" rx="56" ry="42" fill="#F6F4EF" stroke="#E0D9CE" stroke-width="1.2"/>
+          <circle cx="60" cy="64" r="42" fill="#E8C690"/><circle cx="60" cy="64" r="42" fill="none" stroke="#D9AE6E" stroke-width="2"/>
+          <circle cx="60" cy="64" r="33" fill="#D9452E"/>
+          <g fill="#5B3A29"><circle cx="24" cy="52" r="1.8"/><circle cx="34" cy="30" r="1.6"/><circle cx="62" cy="23" r="1.8"/><circle cx="92" cy="36" r="1.5"/><circle cx="100" cy="70" r="1.8"/><circle cx="84" cy="100" r="1.6"/><circle cx="46" cy="104" r="1.8"/><circle cx="22" cy="82" r="1.5"/></g>
+          <g fill="#FBF6EC"><path d="M40 50q8-6 14 0q-2 8-10 6q-6 0-4-6z"/><path d="M66 42q10-2 12 6q-4 6-12 2q-4-4 0-8z"/><path d="M44 76q6-8 14-2q0 8-8 8q-8 0-6-6z"/><path d="M70 68q10-4 14 4q-4 8-12 4q-4-4-2-8z"/><path d="M56 60q4-3 7 0q-1 4-4 4q-4 0-3-4z"/></g>
+          <g fill="#3E7A3A"><path d="M48 40q6-4 10 0q-4 5-10 0z"/><path d="M80 56q4-6 9-3q-3 6-9 3z"/><path d="M56 88q4-5 9-2q-3 5-9 2z"/><path d="M34 64q3-5 8-3q-2 5-8 3z"/><path d="M64 54q3-4 7-2q-2 4-7 2z"/></g>
+          <g fill="#F2C94C" opacity=".5"><circle cx="50" cy="66" r="1"/><circle cx="76" cy="80" r="1"/><circle cx="68" cy="36" r=".9"/></g></svg>`,
       foremostCoffee: `<svg viewBox="0 0 120 120">
           <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
           <path d="M60 0V16" stroke="#3E3A36" stroke-width="1.2"/><path d="M49 24Q49 14 60 14Q71 14 71 24z" fill="#33302D"/>
@@ -3757,7 +3765,7 @@
         tagPh: "Instagrammable, SoGood, GreatView", submitPlace: "Add to the map",
         results: n => `${n} ${n === 1 ? "place" : "places"}`,
         emptySaved: "Nothing saved yet.", emptySearch: "No places found.",
-        tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "Directions in Google Maps",
+        tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "View in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => `Nickname (or ${anonName()})`, pwPh: "4-digit PIN (to delete)", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "My Course", visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
@@ -3785,7 +3793,7 @@
         tagPh: "인스타맛집, 존맛, 뷰맛집", submitPlace: "지도에 등록하기",
         results: n => `${n}곳`,
         emptySaved: "아직 저장한 곳이 없어요.", emptySearch: "찾는 장소가 없어요.",
-        tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도로 길찾기",
+        tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => `닉네임 (비우면 ${anonName()})`, pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄",
         post: "남기기", saved: "♥ Saved", save: "♡ Save",
         tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
@@ -4144,7 +4152,7 @@
       84: "duck", 85: "paella", 86: "lobsterRoll", 87: "pasta", 88: "ramen", 89: "ramen",
       90: "dumpling", 91: "xlb", 92: "cocktail", 93: "wine", 94: "cloche", 95: "wine",
       96: "curry", 97: "noodleBowl", 98: "dumpling", 99: "taco", 100: "souvlaki", 101: "sushi",
-      102: "noodleBowl", 103: "burger", 104: "pasta", 105: "pizza", 106: "pizza", 107: "attica",
+      102: "noodleBowl", 103: "burger", 104: "pasta", 105: "pizza", 106: "gradi", 107: "attica",
       108: "vueDeMonde", 109: "sushi", 110: "steak", 111: "souvlaki", 112: "dumpling", 113: "cocktail", 114: "melonBingsu"
     };
 
@@ -5928,10 +5936,12 @@
       return null;
     }
 
+    // 구글 지도에서 그 장소를 이름으로 찾아 보여줘요 (좌표 대신)
+    const googleMapsLink = place => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((place.engName || place.name) + " " + (place.address || "Melbourne"))}`;
     async function showPlaceHours(place) {
       const el = document.getElementById("placeHours");
       if (!el) return;
-      const mapsSearch = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((place.engName || place.name) + " " + (place.address || "Melbourne"))}`;
+      const mapsSearch = googleMapsLink(place);
       const CLOCK = `<svg class="hours-clock" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M8 4.6V8l2.3 1.5" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       const line = html => `<div class="hours-line">${CLOCK}<span class="hours-text">${html}</span></div>`;
       const notListed = line(`${t("hoursNA")} · <a href="${mapsSearch}" target="_blank" rel="noopener noreferrer">${t("checkGoogle")}</a>`);
@@ -5996,7 +6006,7 @@
       const inCourse = courseOrder !== -1;
       loadServerComments(place.id);
       const comments = allComments(place.id);
-      const mapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${place.lat},${place.lng}`;
+      const mapsUrl = googleMapsLink(place);
 
       drawerIllustration.innerHTML = artFor(place);
       showPlacePhoto(place);

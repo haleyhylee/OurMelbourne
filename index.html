@@ -246,7 +246,7 @@
     .sort-pill { opacity: .5; }
     @media (hover: hover) { .sort-pill:hover { opacity: 1; } }
     .footer-right .sort-pill { position: static; height: 32px; padding: 0 12px; font-size: 13px; gap: 4px; }
-    .app:has(.sheet-pane.gallery-mode) .footer-right .sort-pill, .app:has(.main.gb-mode) .footer-right .sort-pill { visibility: hidden; }
+    .app:has(.main.gb-mode) .footer-right .sort-pill { visibility: hidden; } /* 방명록에서만 숨겨요 (갤러리에서도 정렬돼요) */
     .g-fpager { display: none; position: absolute; right: 30px; bottom: 30px; align-items: center; gap: 2px; font-size: 13px; letter-spacing: 1px; z-index: 4; }
     .sheet-pane.gallery-mode .g-fpager { display: flex; }
     .g-farrow { width: 26px; height: 26px; border: none; background: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }

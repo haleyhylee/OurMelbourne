@@ -585,16 +585,24 @@
     .course-focus .map-deco { opacity: .4; }
     .sticker, .map-pin, .legend [data-id] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
     .sticker.pressing, .map-pin.pressing > svg, .map-pin.pressing .pin-sticker { transition: scale .55s ease-in; scale: .86; }
-    /* 처음 왔을 때 지도 위 짧은 안내 (아무 데나 누르면 사라져요) */
-    .coach { position: absolute; left: 50%; top: 18px; z-index: 30; transform: translateX(-50%); width: min(310px, calc(100% - 32px)); background: #FFFDF6; border: 1.5px solid var(--brown); border-radius: 14px; padding: 14px 16px 12px; box-shadow: 0 6px 18px rgba(101,45,23,.18); color: var(--brown); font-size: 13.5px; line-height: 1.5; animation: coachIn .45s cubic-bezier(.3,1.5,.5,1) both; cursor: pointer; }
-    .coach b { font-size: 14.5px; display: block; margin-bottom: 6px; }
-    .coach ul { margin: 0; padding: 0; list-style: none; }
+    /* 처음 왔을 때 지도 위 짧은 안내: 우표처럼 톱니 테두리 (아무 데나 누르면 사라져요) */
+    .coach { position: absolute; left: 50%; top: 16px; z-index: 30; transform: translateX(-50%) rotate(-1.2deg); width: min(340px, calc(100% - 24px)); padding: 9px; cursor: pointer;
+      background: radial-gradient(circle at 50% 50%, transparent 4.6px, #CFD8C6 5.2px) -8px -8px / 16px 16px;
+      filter: drop-shadow(0 5px 10px rgba(101,45,23,.22)); animation: coachIn .5s cubic-bezier(.3,1.5,.5,1) both; color: #3E2A1E; }
+    .coach-in { position: relative; background: #CFD8C6; padding: 16px 16px 12px; font-size: 13.5px; line-height: 1.5;
+      background-image: radial-gradient(rgba(255,255,255,.18) 1px, transparent 1.2px); background-size: 4px 4px; }
+    .coach-in::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(62,42,30,.28); pointer-events: none; }
+    .coach-tag { position: absolute; right: 14px; top: 14px; width: 40px; padding: 5px 0 4px; background: #E4D3B4; text-align: center; font-weight: 600; line-height: .95; font-size: 15px; letter-spacing: .5px; color: #3E2A1E; }
+    .coach-tag small { display: block; font-size: 7px; letter-spacing: .6px; margin-top: 3px; font-weight: 600; opacity: .8; }
+    .coach b { font-size: 14.5px; display: block; margin: 2px 52px 8px 4px; line-height: 1.35; }
+    .coach ul { margin: 0; padding: 0 4px; list-style: none; }
     .coach li { display: flex; gap: 8px; margin: 3px 0; }
     .coach li span:first-child { flex: none; width: 20px; text-align: center; }
-    .coach small { display: block; margin-top: 8px; text-align: right; opacity: .6; font-size: 11.5px; }
+    .coach .coach-close { display: block; margin-top: 9px; text-align: right; opacity: .55; font-size: 11px; letter-spacing: .3px; }
+    @media (max-width: 820px) { .coach { top: 10px; } .coach-in { font-size: 12.5px; line-height: 1.42; padding: 13px 12px 10px; } .coach b { font-size: 13.5px; margin-bottom: 6px; } .coach li { gap: 6px; margin: 2px 0; } .coach li span:first-child { width: 17px; } }
     .coach.out { animation: coachOut .25s ease-in both; }
-    @keyframes coachIn { from { opacity: 0; transform: translate(-50%, -10px) scale(.94); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
-    @keyframes coachOut { to { opacity: 0; transform: translate(-50%, -8px) scale(.96); } }
+    @keyframes coachIn { from { opacity: 0; transform: translate(-50%, -12px) rotate(-6deg) scale(.92); } to { opacity: 1; transform: translateX(-50%) rotate(-1.2deg) scale(1); } }
+    @keyframes coachOut { to { opacity: 0; transform: translate(-50%, -10px) rotate(2deg) scale(.95); } }
     /* 다녀온 곳: 핀 대신 그림 스티커 */
     .map-pin.is-stamp { width: 40px; height: 40px; z-index: 3; }
     .pin-sticker { display: block; width: 40px; height: 40px; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -8006,12 +8014,13 @@
       if (!frame || document.querySelector(".coach")) return;
       const el = document.createElement("div");
       el.className = "coach"; el.setAttribute("role", "note");
-      el.innerHTML = `<b>${t("coachTitle")}</b><ul>
+      el.innerHTML = `<div class="coach-in"><div class="coach-tag">20<br>26<small>MELB</small></div>
+        <b>${t("coachTitle")}</b><ul>
         <li><span>👆</span><span>${t("coachTap")}</span></li>
         <li><span>🔖</span><span>${t("coachStamp")}</span></li>
         <li><span>🗺️</span><span>${t("coachMap")}</span></li>
         <li><span>♡</span><span>${t("coachSave")}</span></li></ul>
-        <small>${t("coachClose")}</small>`;
+        <span class="coach-close">${t("coachClose")}</span></div>`;
       frame.appendChild(el);
       const close = () => {
         try { localStorage.setItem(COACH_KEY, "1"); } catch {}

@@ -8469,12 +8469,11 @@
       };
       fitCoach();
       document.fonts?.ready.then(() => { if (back.isConnected) fitCoach(); });
-      // 컴퓨터: 지도 칸 가운데 / 모바일: 화면 가운데
+      // 컴퓨터·모바일 모두 화면 정가운데
       const place = () => {
         const pos = back.querySelector(".coach-pos");
-        const r = isMobile() ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : document.getElementById("mapFrame").getBoundingClientRect();
-        pos.style.left = r.left + r.width / 2 + "px";
-        pos.style.top = r.top + r.height / 2 + "px";
+        pos.style.left = innerWidth / 2 + "px";
+        pos.style.top = innerHeight / 2 + "px";
       };
       place(); addEventListener("resize", place);
       const close = () => {

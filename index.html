@@ -1557,9 +1557,9 @@
             <form class="gb-form" id="gbForm">
               <div class="comment-form-row">
                 <input class="input" name="author" type="text" maxlength="30" data-i18n-ph="nickOpt" placeholder="Nickname" />
-                <input class="input" name="pw" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" required />
+                <span class="req-wrap" data-req="*"><input class="input" name="pw" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" autocomplete="new-password" data-i18n-ph="pwPh" placeholder="PIN" required /></span>
               </div>
-              <textarea class="input" name="text" rows="2" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea>
+              <span class="req-wrap" data-i18n-req="reqMark" data-req="* required"><textarea class="input" name="text" rows="2" maxlength="300" data-i18n-ph="gbPh" placeholder="Leave a note" required></textarea></span>
               <button type="submit" class="btn dark" data-i18n="gbPost">Post note</button>
             </form>
             <div class="gb-foot">
@@ -4530,6 +4530,7 @@
       document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
       document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
       document.querySelectorAll("[data-i18n-title]").forEach(el => (el.title = t(el.dataset.i18nTitle)));
+      document.querySelectorAll("[data-i18n-req]").forEach(el => (el.dataset.req = t(el.dataset.i18nReq)));
       // 카테고리 탭: All → 전체, Eats → 맛집 ...
       document.querySelectorAll("#filterBar .nav-btn[data-cat]").forEach(b => {
         const c = b.dataset.cat, cat = CATEGORIES[c];

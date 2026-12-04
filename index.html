@@ -630,7 +630,7 @@
     .caret-wrap .input { padding-left: 15px; }
     .req-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
     .req-wrap > .input { flex: 1; min-width: 0; }
-    .req-wrap::after { content: attr(data-req); position: absolute; top: 4px; right: 9px; font-size: 10px; line-height: 1; font-weight: 600; color: #C0453A; pointer-events: none; }
+    .req-wrap::after { content: attr(data-req); position: absolute; top: 8px; right: 8px; font-size: 11px; line-height: 1; font-weight: 600; color: #C0453A; pointer-events: none; }
     .comment-text { resize: vertical; min-height: 78px; line-height: 1.45; }
     .btn.post-btn { background: #C0453A; border-color: #C0453A; color: #FFFFFF; font-weight: 600; }
     .btn.post-btn:hover { background: #A93A30; border-color: #A93A30; }
@@ -923,7 +923,6 @@
     .comment-form-row { display: flex; gap: 6px; }
     .comment-form-row > .input, .comment-form-row > .req-wrap { flex: 1 1 0; min-width: 0; width: 0; }
     .comment-form-row > .req-wrap { flex-grow: 1.2; }
-    .req-wrap[data-req="*"]::after { font-size: 14px; top: 5px; right: 8px; }
 
     .input {
       width: 100%;

@@ -6037,20 +6037,30 @@
       el.innerHTML = `<details><summary>${CLOCK}<span class="hours-text">${head}</span><span class="hours-toggle">${t("allHours")}<svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary><div class="hours-week">${rows}</div></details>`;
     }
 
+    // 이 장소 후기에 올라온 사진 중 가장 최근 것
+    function visitorPhoto(placeId) {
+      const c = allComments(placeId).find(c => c.photo) || (serverPhotos || []).find(p => p.placeId === placeId);
+      return c ? { url: c.photo, author: c.author, source: lang === "ko" ? "방문자 사진" : "Visitor photo" } : null;
+    }
+
     async function showPlacePhoto(place) {
-      if (bannerPhoto.dataset.placeId === String(place.id)) return; // 이미 보여주는 중
+      // 이미 보여주는 중이면 그대로 (사진이 없던 곳은 후기 사진이 새로 생겼을 수 있으니 다시 확인)
+      if (bannerPhoto.dataset.placeId === String(place.id) && bannerPhoto.dataset.noPhoto !== String(place.id)) return;
       bannerPhoto.dataset.placeId = place.id;
       drawerBanner.classList.remove("has-photo");
       bannerPhoto.removeAttribute("src");
       photoCredit.innerHTML = "";
 
-      // 1순위 위키백과, 없으면 (키가 있을 때만) 구글 장소 사진, 둘 다 없으면 스티커 그림
+      // 1순위 위키백과, 없으면 방문자가 올린 사진, 그다음 (키가 있을 때만) 구글 장소 사진, 다 없으면 스티커 그림
+      delete bannerPhoto.dataset.noPhoto;
       let photo = await fetchWikiPhoto(place);
+      if (!photo) photo = visitorPhoto(place.id);
       if (!photo && GOOGLE_MAPS_API_KEY) {
         const g = await fetchPlacePhoto(place);
         if (g) photo = { url: g.url, author: g.author, link: g.authorUri, source: "Google" };
       }
-      if (!photo || state.selectedPlaceId !== place.id) return;
+      if (!photo) { if (state.selectedPlaceId === place.id) bannerPhoto.dataset.noPhoto = place.id; return; }
+      if (state.selectedPlaceId !== place.id) return;
 
       bannerPhoto.onload = () => {
         if (state.selectedPlaceId === place.id) drawerBanner.classList.add("has-photo");

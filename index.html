@@ -8224,26 +8224,27 @@
       const stop = () => { clearTimeout(timer); timer = null; slot.classList.remove("pressing"); };
       slot.addEventListener("pointerdown", e => {
         e.preventDefault();
-        if (slot.classList.contains("done")) { // 찍힌 도장을 다시 누르면 지워져요 (다시 찍어볼 수 있게)
-          slot.classList.remove("done");
-          slot.querySelector(".stamp")?.remove();
-          back.querySelector(".slot-hint").textContent = t("coachTry");
-          back.querySelector(".coach-arrow")?.classList.remove("done");
-          back.querySelector(".coach-foot button").textContent = t("coachOk");
-          return;
-        }
         slot.classList.add("pressing");
         timer = setTimeout(() => {
-          stop(); slot.classList.add("done");
-          slot.insertAdjacentHTML("beforeend", stampSvg("stamp-in"));
+          stop();
           if (navigator.vibrate) navigator.vibrate(18);
+          if (slot.classList.contains("done")) { // 실제 장소처럼: 찍힌 도장을 다시 꾸욱 누르면 지워져요
+            slot.classList.remove("done");
+            slot.querySelector(".stamp")?.remove();
+            back.querySelector(".slot-hint").textContent = t("coachTry");
+            back.querySelector(".coach-arrow")?.classList.remove("done");
+            back.querySelector(".coach-foot button").textContent = t("coachOk");
+            return;
+          }
+          slot.classList.add("done");
+          slot.insertAdjacentHTML("beforeend", stampSvg("stamp-in"));
           stampBurst(slot.querySelector(".stamp"));
           back.querySelector(".coach-arrow")?.classList.add("done");
           back.querySelector(".coach-foot button").textContent = t("coachGo");
         }, 550);
       });
       ["pointerup", "pointercancel", "pointerleave"].forEach(ev => slot.addEventListener(ev, () => {
-        if (timer) { stop(); back.querySelector(".slot-hint").textContent = t("coachHoldMore"); }
+        if (timer) { stop(); if (!slot.classList.contains("done")) back.querySelector(".slot-hint").textContent = t("coachHoldMore"); }
       }));
       slot.addEventListener("contextmenu", e => e.preventDefault());
       back.addEventListener("click", e => { if (e.target === back) close(); }); // 바깥을 눌러도 닫혀요

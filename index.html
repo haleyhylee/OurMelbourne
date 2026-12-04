@@ -4798,6 +4798,12 @@
       state.visited = safeJsonParse(localStorage.getItem(STORAGE_KEYS.VISITED), {}) || {};
       state.home = safeJsonParse(localStorage.getItem("melb_home_v1"), null);
       state.comments = safeJsonParse(localStorage.getItem(STORAGE_KEYS.COMMENTS), null) || JSON.parse(JSON.stringify(DEFAULT_COMMENTS));
+      // 우스(114)에 태그처럼 남긴 "#카공" 후기는 지워요 (카공은 이미 태그에 있어요)
+      if (Array.isArray(state.comments[114])) {
+        const before = state.comments[114].length;
+        state.comments[114] = state.comments[114].filter(c => !/^\s*#?\s*카공\s*$/.test(c.text || ""));
+        if (state.comments[114].length !== before) localStorage.setItem(STORAGE_KEYS.COMMENTS, JSON.stringify(state.comments));
+      }
 
       const courseParam = new URLSearchParams(window.location.search).get("course");
       if (courseParam) {

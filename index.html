@@ -7806,7 +7806,7 @@
         }
       } else {
         if (map) setTimeout(() => map.resize(), 0);
-        if (galleryOn()) requestAnimationFrame(fitGallery);
+        requestAnimationFrame(() => { if (galleryOn()) fitGallery(); else fitSheet(); });
       }
     }
 

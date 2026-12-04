@@ -551,6 +551,12 @@
 
     /* 저장한 곳은 핀 윗부분이 하트 모양인 하트핀 */
     .map-pin.in-course { z-index: 4 !important; } /* 내 여정 장소는 다른 핀에 안 가려지게 */
+    .map-pin.in-course svg { transform: scale(1.3); }
+    .map-pin.in-course .pin-order { top: -15px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; border: 2px solid var(--bg); box-shadow: 0 1px 3px rgba(101,45,23,.35); }
+    .map-pin.in-course .pin-label { font-weight: 700; }
+    /* 내 여정 창을 열면 여정에 없는 핀은 흐리게 */
+    .course-focus .map-pin:not(.in-course):not(.active):not(:hover) { opacity: .3 !important; }
+    .course-focus .map-deco { opacity: .4; }
     .map-pin.active { z-index: 5 !important; }
     .map-pin.is-heart { z-index: 3; } /* 하트핀은 다른 핀보다 위에 (선택한 핀은 5) */
     .map-deco { pointer-events: none; z-index: 1; } /* 나무는 항상 핀 아래 */
@@ -5601,9 +5607,14 @@
         mapReady = true;
         map.addSource("course", { type: "geojson", data: courseGeoJson() });
         map.addLayer({
+          id: "course-casing", type: "line", source: "course",
+          layout: { "line-cap": "round", "line-join": "round" },
+          paint: { "line-color": "#FEFCF0", "line-width": 7, "line-opacity": 0.9 }
+        });
+        map.addLayer({
           id: "course-line", type: "line", source: "course",
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#652D17", "line-width": 2.5, "line-dasharray": [1.5, 2] }
+          paint: { "line-color": "#652D17", "line-width": 3.5, "line-dasharray": [1.2, 1.6] }
         });
       });
 
@@ -6558,6 +6569,7 @@
 
     function afterCourseChange() {
       saveCourse();
+      updateCourseFocus();
       renderCourseUI();
       renderCourseLine();
       renderMarkers();
@@ -6574,6 +6586,7 @@
         showToast(t("tCourseRemove"));
       }
       afterCourseChange();
+      if (idx === -1) fitCourse();
     }
 
     function moveCourseItem(index, delta) {
@@ -6721,8 +6734,48 @@
       if (item) selectPlace(Number(item.dataset.id), { fromMap: true });
     });
 
+    // 여정 장소(와 집)가 한눈에 보이게 지도를 맞춰요
+    function fitCourse() {
+      if (!map) return;
+      const pts = state.course.map(placeById).filter(Boolean).map(p => [p.lng, p.lat]);
+      if (!pts.length) return;
+      if (state.home) pts.push([state.home.lng, state.home.lat]);
+      // 지도 위를 덮고 있는 창(내 여정·장소 창)만큼 여백을 더 줘요
+      const base = isMobile() ? 40 : 60;
+      const padding = { top: base + 10, bottom: base, left: base, right: base };
+      const m = mapFrame.getBoundingClientRect();
+      [coursePanel, document.getElementById("placeDrawer")].forEach(el => {
+        if (!el || !el.classList.contains("open")) return;
+        // 열리는 중(슬라이드)이어도 다 열렸을 때 위치로 계산
+        const r = el.getBoundingClientRect(), tf = getComputedStyle(el).transform;
+        const tm = tf && tf !== "none" ? new DOMMatrix(tf) : { m41: 0, m42: 0 };
+        const o = { left: r.left - tm.m41, right: r.right - tm.m41, top: r.top - tm.m42, bottom: r.bottom - tm.m42 };
+        const w = Math.min(o.right, m.right) - Math.max(o.left, m.left);
+        const h = Math.min(o.bottom, m.bottom) - Math.max(o.top, m.top);
+        if (w <= 0 || h <= 0) return;
+        if (w > m.width * 0.6) {
+          if (o.top - m.top > m.bottom - o.bottom) padding.bottom = Math.max(padding.bottom, m.bottom - o.top + base);
+          else padding.top = Math.max(padding.top, o.bottom - m.top + base);
+        } else if (o.left - m.left > m.right - o.right) padding.right = Math.max(padding.right, m.right - o.left + base);
+        else padding.left = Math.max(padding.left, o.right - m.left + base);
+      });
+      if (padding.left + padding.right > m.width - 40 || padding.top + padding.bottom > m.height - 40) {
+        padding.left = padding.right = padding.top = padding.bottom = base; // 남는 공간이 너무 작으면 그냥 전체 기준
+      }
+      if (pts.length === 1) return map.easeTo({ center: pts[0], zoom: Math.max(map.getZoom(), 15), duration: 800 });
+      const b = pts.reduce((bb, c) => bb.extend(c), new maplibregl.LngLatBounds(pts[0], pts[0]));
+      map.fitBounds(b, { padding, maxZoom: 16, duration: 800 });
+    }
+
+    function updateCourseFocus() {
+      mapFrame.classList.toggle("course-focus", coursePanel.classList.contains("open") && state.course.length > 0);
+    }
+
     function setCoursePanel(open) {
+      const wasOpen = coursePanel.classList.contains("open");
       coursePanel.classList.toggle("open", open);
+      updateCourseFocus();
+      if (open && !wasOpen) fitCourse();
       coursePanel.classList.toggle("front", !!open); // 나중에 연 창이 위로: 장소 창이 열려 있어도 코스가 보이게
       coursePanel.setAttribute("aria-hidden", String(!open));
     }

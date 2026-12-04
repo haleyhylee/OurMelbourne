@@ -1391,7 +1391,6 @@
         <label class="sort-pill" id="sortPill">
           <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3v10M2 10.5l2.5 2.5 2.5-2.5M11.5 13V3M9 5.5L11.5 3 14 5.5"/></svg>
           <select id="sortSelect" aria-label="Sort">
-            <option value="default" data-i18n="sortDefault">Default</option>
             <option value="popular" data-i18n="sortPopular">Popular</option>
             <option value="newest" data-i18n="sortNewest">Newest</option>
             <option value="oldest" data-i18n="sortOldest">Oldest</option>
@@ -5062,7 +5061,8 @@
       return applySort(filterPlaces());
     }
     // 정렬/보기: 인기순(저장 수), 최신순(나중에 추가된 곳 먼저), 오래된순, 다녀온 곳만
-    let sortMode = localStorage.getItem("melb_sort_v1") || "default";
+    let sortMode = localStorage.getItem("melb_sort_v1") || "popular";
+    if (sortMode === "default") sortMode = "popular"; // 기본순은 인기순으로 합쳤어요 (좋아요가 같으면 원래 순서)
     function applySort(list) {
       if (sortMode === "visited") return list.filter(p => state.visited && state.visited[p.id]);
       if (sortMode === "popular") return list.slice().sort((a, b) => (likeCounts[b.id] || 0) - (likeCounts[a.id] || 0));
@@ -7496,7 +7496,7 @@
 
     const sortSelect = document.getElementById("sortSelect");
     sortSelect.value = sortMode;
-    document.getElementById("sortPill").classList.toggle("on", sortMode !== "default");
+    document.getElementById("sortPill").classList.toggle("on", sortMode !== "popular");
     // PC: 푸터(장소 추가 왼쪽) / 폰: 목록 왼쪽 아래
     const sortPillEl = document.getElementById("sortPill"), mqPhone = matchMedia("(max-width: 820px)");
     const placeSortPill = () => mqPhone.matches ? document.getElementById("sheetPane").append(sortPillEl) : document.getElementById("openAddModalBtn").before(sortPillEl);
@@ -7504,7 +7504,7 @@
     sortSelect.addEventListener("change", () => {
       sortMode = sortSelect.value;
       localStorage.setItem("melb_sort_v1", sortMode);
-      document.getElementById("sortPill").classList.toggle("on", sortMode !== "default");
+      document.getElementById("sortPill").classList.toggle("on", sortMode !== "popular");
       state.page = 0;
       renderSheet();
       renderMarkers();

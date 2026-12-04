@@ -3421,6 +3421,14 @@
           <circle cx="58.6" cy="36" r="1.9" fill="#F6D36A"/><circle cx="58.0" cy="36" r="1.9" fill="#F6D36A"/><circle cx="59.8" cy="41" r="1.9" fill="#F6D36A"/><circle cx="56.5" cy="41" r="1.9" fill="#E0B64A"/><circle cx="64.4" cy="46" r="1.9" fill="#C8372D"/><circle cx="57.4" cy="46" r="1.9" fill="#E0B64A"/><circle cx="55.9" cy="51" r="1.9" fill="#F6D36A"/><circle cx="59.6" cy="51" r="1.9" fill="#F6D36A"/><circle cx="59.6" cy="56" r="1.9" fill="#F6D36A"/><circle cx="65.8" cy="56" r="1.9" fill="#E0B64A"/><circle cx="62.5" cy="61" r="1.9" fill="#F6D36A"/><circle cx="57.9" cy="61" r="1.9" fill="#E0B64A"/><circle cx="63.7" cy="66" r="1.9" fill="#E0B64A"/><circle cx="52.7" cy="66" r="1.9" fill="#F6D36A"/><circle cx="49.0" cy="71" r="1.9" fill="#E0B64A"/><circle cx="67.8" cy="71" r="1.9" fill="#C8372D"/><circle cx="59.3" cy="76" r="1.9" fill="#F6D36A"/><circle cx="71.2" cy="76" r="1.9" fill="#C8372D"/><circle cx="66.3" cy="81" r="1.9" fill="#C8372D"/><circle cx="56.9" cy="81" r="1.9" fill="#F6D36A"/><circle cx="58.2" cy="86" r="1.9" fill="#E0B64A"/><circle cx="72.1" cy="86" r="1.9" fill="#E0B64A"/>
           <path d="M60 22l2 4.5 4.5.5-3.4 3 1 4.5-4.1-2.4-4.1 2.4 1-4.5-3.4-3 4.5-.5Z" fill="#F6C344"/>
           <path d="M32 100V88H88V100" fill="none" stroke="#D9B45A" stroke-width="2"/><path d="M36 100V86M42 100V86M48 100V86M54 100V86M60 100V86M66 100V86M72 100V86M78 100V86M84 100V86" stroke="#D9B45A" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+      werribeePark: `<svg viewBox="0 0 120 120">
+          <rect x="24" y="22" width="18" height="40" fill="#B5684E"/><rect x="22" y="18" width="22" height="6" fill="#9C5540"/>
+          <rect x="29" y="28" width="8" height="10" rx="4" fill="#5A3428"/>
+          <path d="M40 46L76 38l36 8z" fill="#7C7F86"/>
+          <rect x="14" y="46" width="98" height="44" fill="#C47A5C"/>
+          <path d="M22 90v-14a6 6 0 0 1 12 0v14M42 90v-14a6 6 0 0 1 12 0v14M62 90v-14a6 6 0 0 1 12 0v14M82 90v-14a6 6 0 0 1 12 0v14" fill="#5A3428"/>
+          <rect x="22" y="54" width="8" height="10" fill="#5A3428"/><rect x="44" y="54" width="8" height="10" fill="#5A3428"/><rect x="66" y="54" width="8" height="10" fill="#5A3428"/><rect x="88" y="54" width="8" height="10" fill="#5A3428"/>
+          <ellipse cx="60" cy="98" rx="56" ry="7" fill="#A9C28A"/></svg>`,
       foremostCoffee: `<svg viewBox="0 0 120 120">
           <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
           <path d="M60 0V16" stroke="#3E3A36" stroke-width="1.2"/><path d="M49 24Q49 14 60 14Q71 14 71 24z" fill="#33302D"/>
@@ -4105,6 +4113,7 @@
       141: "A laneway open-air bar with a palm tree and red umbrellas. Great for day drinks or Friday nights.",
       142: "A live music bar under a ceiling full of tiny lights, with jazz and soul nights.",
       143: "The ornate domed hall of a former bank. A huge Christmas tree goes up here every December.",
+      144: "A grand 1870s Italianate mansion with sweeping gardens, a little further afield. Lovely at sunset.",
       134: "The big new city library beside Queen Victoria Market, with lots of seats under floor-to-ceiling windows.",
       135: "A cosy neighbourhood library on Errol Street, good for quiet study.",
       136: "A little book-swap shelf inside Melbourne Central. Leave a book, take a book.",
@@ -4130,7 +4139,7 @@
       "기념품": "Souvenirs", "주말추천": "Weekend", "야경": "NightView", "랜드마크": "Landmark",
       "만남의장소": "MeetingSpot", "웨이팅있음": "ExpectAQueue", "타이": "Thai", "파스타": "Pasta",
       "티라미수": "Tiramisu", "예약추천": "BookAhead", "무료": "Free", "그래피티": "Graffiti",
-      "골목": "Laneway", "카페거리": "CafeStreet", "유럽느낌": "EuropeanVibes", "건축": "Architecture",
+      "골목": "Laneway", "카페거리": "CafeStreet", "유럽느낌": "EuropeanVibes", "건축": "Architecture", "정원": "Gardens", "근교여행": "DayTrip",
       "실내": "Indoor", "역사": "History", "쇼핑": "Shopping", "트램": "Tram", "버스킹": "Busking",
       "조용함": "Quiet", "미술관": "Gallery", "비오는날": "RainyDay", "피크닉": "Picnic", "종유석": "Stalactites", "런닝맨": "RunningMan", "분수": "Fountain", "분수대": "Fountain", "산책": "Walk",
       "전망": "View", "박물관": "Museum", "아이랑": "WithKids", "세계유산": "WorldHeritage",
@@ -4714,7 +4723,8 @@
       [133, "attraction", "padlock", "더 그레이트 이스케이프 칼턴", "The Great Escape Carlton", -37.8001, 144.9632, "199 Grattan St, Carlton VIC 3053", "여러 테마 방이 있는 방탈출 카페. 친구들이랑 가기 좋아요.", ["방탈출", "단체", "실내"]],
       [141, "food", "whitehart", "화이트하트 바", "Whitehart Bar", -37.8122, 144.9580, "22 Whitehart Ln, Melbourne VIC 3000", "야자수와 빨간 파라솔이 있는 골목 속 야외 바. 낮술·불금 둘 다 좋아요.", ["술집", "야외석", "골목", "불금"]],
       [142, "food", "musicRoom", "뮤직 룸", "Music Room", -37.8117, 144.9636, "Level 1/270 Lonsdale St, Melbourne VIC 3000", "천장 가득 작은 조명이 반짝이는 라이브 음악 바. 재즈·소울 공연이 열려요.", ["술집", "라이브음악", "재즈", "데이트"]],
-      [143, "attraction", "collins333", "333 콜린스 스트리트", "333 Collins Street", -37.8163, 144.9627, "333 Collins St, Melbourne VIC 3000", "옛 은행 건물의 화려한 돔 홀. 연말엔 커다란 크리스마스 트리가 세워져요.", ["크리스마스", "트리", "돔천장", "건축", "인생샷건짐", "무료입장"]]
+      [143, "attraction", "collins333", "333 콜린스 스트리트", "333 Collins Street", -37.8163, 144.9627, "333 Collins St, Melbourne VIC 3000", "옛 은행 건물의 화려한 돔 홀. 연말엔 커다란 크리스마스 트리가 세워져요.", ["크리스마스", "트리", "돔천장", "건축", "인생샷건짐", "무료입장"]],
+      [144, "attraction", "werribeePark", "웨리비 파크 맨션", "Werribee Park Mansion", -37.9306, 144.6726, "K Rd, Werribee South VIC 3030", "1870년대 이탈리아풍 대저택과 넓은 정원. 해 질 녘 노을 맛집이에요.", ["건축", "정원", "노을", "근교여행"]],
     ].map(([id, category, art, name, engName, lat, lng, address, desc, tags]) => ({ id, category, art, name, engName, lat, lng, address, desc, tags }));
 
     const DEFAULT_COMMENTS = {
@@ -5992,11 +6002,19 @@
       2: { url: "photos/lune.jpg", source: "Explore Fish Lane", link: "https://explorefishlane.com.au/the-latest/lune-croissanterie/" },
       100001: { url: "photos/convoy.jpg", source: "Mamma Knows West", link: "https://www.mammaknowswest.com.au/mammasyummies-content/convoycafe" },
       24: { url: "photos/skydeck.jpg", source: "Visit Melbourne", link: "https://kr.visitmelbourne.com/regions/melbourne/see-and-do/art-and-culture/architecture-and-design/melbourne-skydeck" },
-      50: { url: "photos/city-library.jpg", source: "Seniors in Melbourne", link: "https://seniorsinmelbourne.com.au/city-library/" }
+      50: { url: "photos/city-library.jpg", source: "Seniors in Melbourne", link: "https://seniorsinmelbourne.com.au/city-library/" },
+      67: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Hopetoun_Tea_Rooms.jpg/960px-Hopetoun_Tea_Rooms.jpg", author: "Rob Deutscher", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Hopetoun_Tea_Rooms.jpg" },   
+      91: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/%E9%94%85%E8%B4%B4_Panfried_Dumplings_-_HuTong_Dumpling_Bar_AUD10.80_for_8.jpg/960px-%E9%94%85%E8%B4%B4_Panfried_Dumplings_-_HuTong_Dumpling_Bar_AUD10.80_for_8.jpg", author: "avlxyz", license: "CC BY-SA 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:%E9%94%85%E8%B4%B4_Panfried_Dumplings_-_HuTong_Dumpling_Bar_AUD10.80_for_8.jpg" },
+      69: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Magic_%28coffee%29_at_St_Ali_South_Melbourne.jpg/960px-Magic_%28coffee%29_at_St_Ali_South_Melbourne.jpg", author: "Katherine Lim", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Magic_(coffee)_at_St_Ali_South_Melbourne.jpg" },
+      89: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Shujinko_Elizabeth_Melbourne_CBD_May_2%2C_2025_202505021120_IMG_5026.jpg/960px-Shujinko_Elizabeth_Melbourne_CBD_May_2%2C_2025_202505021120_IMG_5026.jpg", author: "ウィ貴公子", license: "CC BY-SA 4.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Shujinko_Elizabeth_Melbourne_CBD_May_2,_2025_202505021120_IMG_5026.jpg" },
+      68: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Eggs_Benedict_at_Dukes_Coffee_Roasters_in_Windsor.jpg/960px-Eggs_Benedict_at_Dukes_Coffee_Roasters_in_Windsor.jpg", author: "Katherine Lim from Melbourne, Australia", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Eggs_Benedict_at_Dukes_Coffee_Roasters_in_Windsor.jpg" },
+      129: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Westgate_Park_saltwater_lake_turns_pink_in_summer._March_2019.jpg/960px-Westgate_Park_saltwater_lake_turns_pink_in_summer._March_2019.jpg", author: "Bob T", license: "CC BY-SA 4.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Westgate_Park_saltwater_lake_turns_pink_in_summer._March_2019.jpg" },
+      107: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Attica_Melbourne.jpg/960px-Attica_Melbourne.jpg", author: "Soon Lee", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Attica_Melbourne.jpg" },
+      40: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Melbourne_School_of_Design_facade%2C_University_of_Melbourne%2C_2018.jpg/960px-Melbourne_School_of_Design_facade%2C_University_of_Melbourne%2C_2018.jpg", author: "Gracchus250", license: "CC BY-SA 4.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Melbourne_School_of_Design_facade,_University_of_Melbourne,_2018.jpg" }
     };
-
     async function fetchWikiPhoto(place) {
       if (PLACE_PHOTOS[place.id]) return PLACE_PHOTOS[place.id];
+      if (place.category === "cafe" || place.category === "food") return null; // Wikipedia mismatches small venues
       const key = `${place.id}:${place.engName || place.name}`;
       const hit = wikiCache[key];
       const DAY = 86400000;

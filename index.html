@@ -1300,6 +1300,7 @@
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
     .toast.error { background: #D9484B; color: #FFFFFF; }
+    .toast.light { background: #F7F2E1; color: var(--brown); box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(101,45,23,.12); } /* 도장 찍었어요: Course 버튼 색 */
 
     @media (prefers-reduced-motion: reduce) {
       .sticker, .sticker.hop { transition: none; animation: none; }
@@ -8276,6 +8277,7 @@
     function showToast(msg, isError) {
       const toast = document.getElementById("toast");
       toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));
+      toast.classList.toggle("light", msg === t("tVisited"));
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);

@@ -8223,8 +8223,16 @@
       let timer = null;
       const stop = () => { clearTimeout(timer); timer = null; slot.classList.remove("pressing"); };
       slot.addEventListener("pointerdown", e => {
-        if (slot.classList.contains("done")) return;
-        e.preventDefault(); slot.classList.add("pressing");
+        e.preventDefault();
+        if (slot.classList.contains("done")) { // 찍힌 도장을 다시 누르면 지워져요 (다시 찍어볼 수 있게)
+          slot.classList.remove("done");
+          slot.querySelector(".stamp")?.remove();
+          back.querySelector(".slot-hint").textContent = t("coachTry");
+          back.querySelector(".coach-arrow")?.classList.remove("done");
+          back.querySelector(".coach-foot button").textContent = t("coachOk");
+          return;
+        }
+        slot.classList.add("pressing");
         timer = setTimeout(() => {
           stop(); slot.classList.add("done");
           slot.insertAdjacentHTML("beforeend", stampSvg("stamp-in"));

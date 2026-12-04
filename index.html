@@ -1101,6 +1101,8 @@
     .made-by:hover { text-decoration: underline; }
     .visit-count { position: absolute; right: 42px; bottom: 36px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
     .visit-count[hidden] { display: none; }
+    .gb-visits { display: none; }
+    @media (max-width: 820px) { .gb-visits:not(:empty) { display: block; padding: 18px 0 6px; text-align: center; font-size: 12px; letter-spacing: 1px; color: var(--ink-sub); } }
     .made-by span { line-height: 15px; }
 
     .pill {
@@ -4588,7 +4590,7 @@
       });
       document.querySelectorAll("#newPlaceCat option").forEach(o => { const c = CATEGORIES[o.value]; if (c) o.textContent = lang === "ko" ? c.ko : c.label; });
       const vc = document.getElementById("visitCount");
-      if (vc?.dataset.total) vc.textContent = t("visits", Number(vc.dataset.today).toLocaleString(), Number(vc.dataset.total).toLocaleString());
+      if (vc?.dataset.total) { vc.textContent = t("visits", Number(vc.dataset.today).toLocaleString(), Number(vc.dataset.total).toLocaleString()); if (typeof syncGbVisits === "function") syncGbVisits(); }
       const langSwitch = document.getElementById("langSwitch");
       langSwitch.title = lang === "en" ? "한국어로 보기" : "View in English";
       langSwitch.setAttribute("aria-label", langSwitch.title);
@@ -8339,6 +8341,10 @@
       }
     }
 
+    function syncGbVisits() {
+      const vc = document.getElementById("visitCount"), gv = document.getElementById("gbVisits");
+      if (gv) gv.textContent = vc && !vc.hidden ? vc.textContent : "";
+    }
     function renderGuestbook() {
       const notes = allComments(GB_ID);
       gbList.innerHTML = notes.length
@@ -8350,6 +8356,9 @@
               ${key ? delFormHtml(key, c.author) : ""}</div>`;
           }).join("")}</div>`
         : `<div class="gb-empty">${t(SERVER_ON && !(GB_ID in serverComments) ? "searching" : "gbEmpty")}</div>`;
+      // 폰: 방명록 목록 맨 아래에 방문자 수 (컴퓨터는 왼쪽 아래에 따로 있어요)
+      gbList.insertAdjacentHTML("beforeend", `<div class="gb-visits" id="gbVisits"></div>`);
+      syncGbVisits();
       bindDeleteForms(gbList, renderGuestbook);
       autoTr(gbList);
       gbList.querySelectorAll(".report-btn").forEach(b => (b.onclick = () => reportComment(GB_ID, Number(b.dataset.id)).then(renderGuestbook)));
@@ -8535,6 +8544,7 @@
           el.dataset.total = r.total;
           el.textContent = t("visits", Number(r.today).toLocaleString(), Number(r.total).toLocaleString());
           el.hidden = false;
+          syncGbVisits();
         })
         .catch(() => {}); // 서버에 아직 log_visit 이 없으면 조용히 넘어가요
     }

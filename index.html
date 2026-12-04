@@ -6012,9 +6012,11 @@
       107: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Attica_Melbourne.jpg/960px-Attica_Melbourne.jpg", author: "Soon Lee", license: "CC BY 2.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Attica_Melbourne.jpg" },
       40: { url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Melbourne_School_of_Design_facade%2C_University_of_Melbourne%2C_2018.jpg/960px-Melbourne_School_of_Design_facade%2C_University_of_Melbourne%2C_2018.jpg", author: "Gracchus250", license: "CC BY-SA 4.0", source: "Wikimedia Commons", link: "https://commons.wikimedia.org/wiki/File:Melbourne_School_of_Design_facade,_University_of_Melbourne,_2018.jpg" }
     };
+    const WIKI_SKIP = new Set([11, 34, 38, 136, 138, 143]);
     async function fetchWikiPhoto(place) {
       if (PLACE_PHOTOS[place.id]) return PLACE_PHOTOS[place.id];
       if (place.category === "cafe" || place.category === "food") return null; // Wikipedia mismatches small venues
+      if (WIKI_SKIP.has(place.id)) return null; // Wikipedia picks a different place for these
       const key = `${place.id}:${place.engName || place.name}`;
       const hit = wikiCache[key];
       const DAY = 86400000;

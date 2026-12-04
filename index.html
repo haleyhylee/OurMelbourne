@@ -4553,9 +4553,20 @@
       return i !== -1 && EN_COMMENTS[placeId]?.[i] ? EN_COMMENTS[placeId][i] : c;
     }
 
+    // 정렬·맛집 종류 칸은 고른 글자 폭에 맞춰요 (가장 긴 항목 폭만큼 빈칸이 생기지 않게)
+    function fitPillSelects() {
+      document.querySelectorAll(".sort-pill select").forEach(sel => {
+        const opt = sel.options[sel.selectedIndex];
+        if (!opt || !sel.offsetParent) return;
+        const ctx = (fitPillSelects.c ||= document.createElement("canvas").getContext("2d"));
+        ctx.font = getComputedStyle(sel).font;
+        sel.style.width = Math.ceil(ctx.measureText(opt.textContent).width) + 1 + "px";
+      });
+    }
     function applyStaticI18n() {
       document.documentElement.lang = lang;
       document.querySelectorAll("[data-i18n]").forEach(el => (el.textContent = t(el.dataset.i18n)));
+      requestAnimationFrame(fitPillSelects);
       document.querySelectorAll("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
       document.querySelectorAll("[data-i18n-ph]").forEach(el => (el.placeholder = t(el.dataset.i18nPh)));
       document.querySelectorAll("[data-i18n-title]").forEach(el => (el.title = t(el.dataset.i18nTitle)));
@@ -8207,7 +8218,7 @@
     // =========================================================================
     function setActiveCategory(cat) {
       state.activeCategory = cat;
-      if (cat !== "food" && cuisine !== "all") { cuisine = "all"; cuisineSelect.value = "all"; cuisinePillEl.classList.remove("on"); }
+      if (cat !== "food" && cuisine !== "all") { cuisine = "all"; cuisineSelect.value = "all"; cuisinePillEl.classList.remove("on"); fitPillSelects(); }
       state.page = 0;
       document.querySelectorAll("#filterBar .nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
       renderSheet();
@@ -8224,14 +8235,16 @@
     // 맛집 종류: PC 는 목록 아래 가운데, 폰은 목록 오른쪽 아래
     const cuisineSelect = document.getElementById("cuisineSelect"), cuisinePillEl = document.getElementById("cuisinePill");
     cuisineSelect.addEventListener("change", () => {
-      cuisine = cuisineSelect.value;
+      cuisine = cuisineSelect.value; fitPillSelects();
       cuisinePillEl.classList.toggle("on", cuisine !== "all");
       // 종류를 고르면 맛집 탭으로 같이 바꿔요
       if (cuisine !== "all" && state.activeCategory !== "food") setActiveCategory("food");
       else { state.page = 0; renderSheet(); renderMarkers(); if (galleryOn()) { galleryPage = 0; renderGallery(); } }
     });
+    requestAnimationFrame(fitPillSelects); mqPhone.addEventListener("change", () => requestAnimationFrame(fitPillSelects));
+    document.fonts && document.fonts.ready.then(fitPillSelects);
     sortSelect.addEventListener("change", () => {
-      sortMode = sortSelect.value;
+      sortMode = sortSelect.value; fitPillSelects();
       localStorage.setItem("melb_sort_v1", sortMode);
       document.getElementById("sortPill").classList.toggle("on", sortMode !== "popular");
       state.page = 0;

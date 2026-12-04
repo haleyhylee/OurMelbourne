@@ -263,7 +263,9 @@
     .g-stack { position: relative; height: 330px; }
     .g-sub { position: relative; height: 0; z-index: 6; }
     .g-sub-rec { top: -16px; }
-    .g-sub svg { width: 1.05em; height: 1.05em; vertical-align: -0.17em; margin-right: 0.3em; }
+    .g-sub { display: flex; align-items: flex-start; }
+    .g-sub > span { display: block; line-height: 1; }
+    .g-sub svg { flex: none; width: 1em; height: 1em; margin-right: 0.3em; position: relative; top: var(--ico-dy, 0em); }
     .g-sub { font-size: calc(var(--sub-fs, 13px) * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
     .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
     .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }

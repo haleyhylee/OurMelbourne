@@ -263,7 +263,7 @@
     .g-stack { position: relative; height: 330px; }
     .g-sub { position: relative; height: 0; z-index: 6; }
     .g-sub-rec { top: -16px; }
-    .g-sub { font-size: calc(12px * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
+    .g-sub { font-size: calc(var(--sub-fs, 13px) * var(--inv, 1)); color: var(--ink-sub); font-family: var(--font); letter-spacing: .02em; white-space: nowrap; line-height: 1; }
     .g-card { position: absolute; border: none; padding: 11px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 3px 14px rgba(101,45,23,.13); cursor: pointer; transform: rotate(var(--rot, 0deg)); transition: transform .25s cubic-bezier(.3,1.5,.5,1), box-shadow .2s; }
     .g-card:hover, .g-card:focus-visible { transform: rotate(0deg) translateY(-6px) scale(1.03); box-shadow: 0 10px 26px rgba(101,45,23,.2); z-index: 20 !important; outline: none; }
     .g-photo { position: relative; display: block; width: 100%; height: 100%; border-radius: 9px; overflow: hidden; background: #E9E1D2; }
@@ -1034,6 +1034,8 @@
     .home-pin svg { display: block; }
     .place-home { font-size: 12px; color: var(--ink-sub); margin-top: 4px; display: flex; align-items: center; gap: 6px; }
     .course-footer { padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .course-share-row { display: flex; gap: 6px; }
+    .course-share-row .btn { flex: 1 1 0; min-width: 0; }
 
     /* ================= 푸터 ================= */
     .footer {
@@ -1337,6 +1339,7 @@
       /* 아래 한 줄 가운데: ‹ 1 / 10 › */
       .page-indicator { bottom: 8px; right: 50%; transform: translateX(50%); height: 34px; display: flex; align-items: center; }
       .sort-pill { left: 6px; bottom: 13px; height: 24px; font-size: 11px; padding: 0 6px; gap: 2px; }
+      .g-sub { --sub-fs: 11px; }
       .sort-pill svg { width: 11px; height: 11px; }
       .chevron { top: auto; bottom: 5px; transform: none; }
       /* 목록/갤러리 페이지 표시: 같은 크기, 화살표는 가운데서 64px 씩 떨어져요 */
@@ -1592,7 +1595,10 @@
           <div class="home-row" id="homeRow"></div>
           <div class="course-list" id="courseList"></div>
           <div class="course-footer">
-            <button class="btn on" id="shareCourseBtn" data-i18n="shareCourse">Copy course link</button>
+            <div class="course-share-row">
+              <button class="btn on" id="shareCourseBtn" data-i18n="shareCourse">Copy course link</button>
+              <button class="btn on" id="nativeShareBtn" data-i18n="shareNative">Share</button>
+            </div>
             <button class="btn" id="clearCourseBtn" data-i18n="clearCourse">Clear course</button>
           </div>
         </aside>
@@ -4140,7 +4146,7 @@
         home: "Home", searchPh: "", search: "Search", fullscreen: "Full screen", guestbook: "Guestbook", visits: (a, b) => `Today ${a} · Total ${b}`, gbTitle: "Guestbook", gbSub: "Ideas for the site, places we missed, or just say hi!", gbPh: "Leave a note about OurMelbourne", gbPost: "Post note", gbBack: "← Back to the map", gbFold: "Fold", gbUnfold: "Show the form", gbEmpty: "No notes yet. Be the first to say hi!", clearSearch: "Clear search",
         prev: "Previous", next: "Next", close: "Close",
         mapError: "The map couldn't load.<br/>Please check that WebGL (hardware acceleration) is enabled in your browser.",
-        shareCourse: "Copy course link", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
+        shareCourse: "Copy course link", shareNative: "Share", clearCourse: "Clear course", pickHint: "Tap a spot on the map", cancel: "Cancel", goHome: "Go to my home", tNoHome: "Set your home first", share: "Share this place", tPlaceCopied: "Link copied", viewSticker: "Sticker view", viewGallery: "Photo view", gEmpty: "No visitor photos yet.<br>Leave a review with a photo and it shows up here!", gPhotoBy: "Photo",
         fName: "Place name *", fNamePh: "e.g. Patricia Coffee Brewers", findOnMap: "Find on map", searchAgain: "Search again",
         notFound: "Couldn't find it. Please set the location yourself.", latPh: "Lat -37.8136", lngPh: "Lng 144.9631",
         pickOnMap: "Drop a pin on the map", pickDirect: "Can't find it? Drop a pin on the map", pinnedAt: "Pinned on the map", rePin: "Move pin", fCat: "Category *", fAddress: "Address", fAddressPh: "Paste the address or a Google Maps link", addrFound: "Found from the address", tAddrNotFound: "Couldn't find that address. Please drop a pin on the map", tShortLink: "That link can't be read. Please paste the address instead",
@@ -4168,7 +4174,7 @@
         home: "처음 화면으로", searchPh: "", search: "검색", fullscreen: "전체 화면", guestbook: "방명록", visits: (a, b) => `오늘 ${a} · 전체 ${b}`, gbTitle: "방명록", gbSub: "사이트에 바라는 점, 빠진 장소 추천, 인사 모두 좋아요!", gbPh: "OurMelbourne 에 한마디 남겨주세요", gbPost: "남기기", gbBack: "← 지도로 돌아가기", gbFold: "접기", gbUnfold: "펼치기", gbEmpty: "아직 쪽지가 없어요. 첫 인사를 남겨주세요!", clearSearch: "검색 지우기",
         prev: "이전", next: "다음", close: "닫기",
         mapError: "지도를 불러오지 못했어요.<br/>브라우저의 WebGL(하드웨어 가속)이 켜져 있는지 확인해 주세요.",
-        shareCourse: "코스 링크 복사하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
+        shareCourse: "코스 링크 복사하기", shareNative: "공유하기", clearCourse: "코스 비우기", pickHint: "지도에서 위치를 눌러주세요", cancel: "취소", goHome: "우리 집으로 가기", tNoHome: "먼저 집을 설정해 주세요", share: "장소 공유하기", tPlaceCopied: "링크를 복사했어요", viewSticker: "스티커로 보기", viewGallery: "사진으로 보기", gEmpty: "아직 올라온 사진이 없어요.<br>후기에 사진을 올리면 여기에 모여요!", gPhotoBy: "사진",
         fName: "장소 이름 *", fNamePh: "예: Patricia Coffee Brewers", findOnMap: "지도에서 찾기", searchAgain: "다시 찾기",
         notFound: "못 찾았어요. 위치를 직접 알려주세요.", latPh: "위도 -37.8136", lngPh: "경도 144.9631",
         pickOnMap: "지도에서 핀 찍기", pickDirect: "검색에 없나요? 지도에서 직접 핀 찍기", pinnedAt: "지도에 핀을 찍었어요", rePin: "다시 찍기", fCat: "카테고리 *", fAddress: "주소", fAddressPh: "주소나 구글 지도 링크를 붙여 넣어도 돼요", addrFound: "주소로 위치를 찾았어요", tAddrNotFound: "주소로 위치를 못 찾았어요. 지도에 핀을 찍어 주세요", tShortLink: "이 링크로는 위치를 못 읽어요. 주소를 복사해서 넣어 주세요",
@@ -4179,7 +4185,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄", reqMark: "* 필수",
         post: "댓글 남기기", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "사람들이 올린 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        coachTitle: "OurMelbourne\u00a0에 오신\u00a0걸\u00a0환영해요\u00a0👋", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "유저 업로드", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -5374,6 +5380,12 @@
     // 모바일은 아래 장소 목록이 오른쪽으로 튀어나오지 않게 13·14번과 목록을 왼쪽으로 붙여요
     const MOBILE_SHIFT = { 12: -30, 13: -30 };
     const slotAt = i => { const [x, y, sz] = SLOTS[i]; return [x + (isMobile() ? MOBILE_SHIFT[i] || 0 : 0), y, sz]; };
+    function compactSlots(n) {
+      if (n >= SLOTS.length) return SLOTS.map((_, i) => i);
+      const cx = 250, cy = 150;
+      const pick = SLOTS.map((s, i) => [i, Math.hypot(s[0] - cx, (s[1] - cy) * 1.3)]).sort((a, b) => a[1] - b[1]).slice(0, n).map(v => v[0]);
+      return pick.sort((a, b) => (Math.abs(SLOTS[a][1] - SLOTS[b][1]) > 40 ? SLOTS[a][1] - SLOTS[b][1] : SLOTS[a][0] - SLOTS[b][0]));
+    }
     const badgeAt = i => { const [x, y] = BADGES[i]; return [x + (isMobile() ? MOBILE_SHIFT[i] || 0 : 0), y]; };
 
     const sheetPane = document.getElementById("sheetPane");
@@ -5384,6 +5396,7 @@
     const filterNote = document.getElementById("filterNote");
     let previewBubble = null;
     let pagePlaces = [];
+    let usedSlots = [];
 
     function pageCount() {
       return Math.max(1, Math.ceil(getFilteredPlaces().length / PER_PAGE));
@@ -5406,9 +5419,12 @@
       if (!pagePlaces.length) {
         sheetEl.innerHTML = `<div class="sheet-empty">${state.activeCategory === "bookmark" ? t("emptySaved") : state.view === "stamp" ? t("emptyVisited") : t("emptySearch")}</div>`;
       } else {
+        // 도장 보기는 장소가 적으니까 빈칸 없이 가운데 칸부터 촘촘하게 모아요 (번호는 위→아래, 왼→오 순서)
+        const slotIdx = state.view === "stamp" ? compactSlots(pagePlaces.length) : pagePlaces.map((_, i) => i);
+        usedSlots = slotIdx;
         const stickers = pagePlaces.map((place, i) => {
-          const [x, y, size] = slotAt(i);
-          const [bx, by] = badgeAt(i);
+          const [x, y, size] = slotAt(slotIdx[i]);
+          const [bx, by] = badgeAt(slotIdx[i]);
           const active = state.selectedPlaceId === place.id;
           return `
             <button class="sticker ${active ? "active" : ""} ${state.bookmarks.has(place.id) ? "saved" : ""} ${state.visited[place.id] ? "visited" : ""} ${isHot(place.id) ? "hot" : ""}" data-id="${place.id}" data-slot="${i}"
@@ -5422,7 +5438,13 @@
             <span class="num">${i + 1}</span>${escapeHtml(displayName(place))}
           </button>`).join("");
 
-        sheetEl.innerHTML = `${stickers}<div class="legend">${legend}</div><div class="preview-bubble" id="previewBubble"></div>`;
+        // 도장 보기: 목록을 그림 바로 아래로 올려서 가운데가 휑하지 않게
+        let legendStyle = "";
+        if (state.view === "stamp") {
+          const bottom = Math.max(...slotIdx.map(k => { const [, y, sz] = slotAt(k); return y + sz / 2; }));
+          if (bottom + 30 < 334) legendStyle = ` style="top:${Math.round(bottom + 30)}px"`;
+        }
+        sheetEl.innerHTML = `${stickers}<div class="legend"${legendStyle}>${legend}</div><div class="preview-bubble" id="previewBubble"></div>`;
       }
       previewBubble = document.getElementById("previewBubble");
 
@@ -5444,21 +5466,28 @@
     function fitSheetMobile() {
       // 페이지마다 같은 자리에 오도록, 실제 그림(기울기·개수가 페이지마다 달라요) 대신 14칸 배치표로 크기와 위치를 정해요
       if (!sheetEl.querySelector(".sticker")) { sheetEl.style.transform = ""; return; }
-      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, ax0 = Infinity, ax1 = -Infinity;
-      SLOTS.forEach((_, i) => {
-        const [x, y, sz] = slotAt(i), [bx, by] = badgeAt(i);
-        ax0 = Math.min(ax0, x - sz / 2); ax1 = Math.max(ax1, x + sz / 2);
-        x0 = Math.min(x0, x - sz / 2, bx); x1 = Math.max(x1, x + sz / 2, bx + 14);
-        y0 = Math.min(y0, y - sz / 2, by); y1 = Math.max(y1, y + sz / 2, by + 12);
-      });
       const legend = sheetEl.querySelector(".legend");
-      if (legend) {
-        x0 = Math.min(x0, legend.offsetLeft); x1 = Math.max(x1, legend.offsetLeft + legend.offsetWidth);
-        y1 = Math.max(y1, legend.offsetTop + 7 * 15); // 목록은 늘 7줄 자리
-      }
-      // 눈에 보이는 건 그림이라서 그림 가운데를 화면 가운데에 두고, 목록까지 들어가게 폭을 잡아요
-      const cx = (ax0 + ax1) / 2, cy = (y0 + y1) / 2;
-      const w = 2 * Math.max(cx - x0, x1 - cx), h = y1 - y0;
+      const box = (idx, legendTop, rows) => {
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, ax0 = Infinity, ax1 = -Infinity;
+        idx.forEach(i => {
+          const [x, y, sz] = slotAt(i), [bx, by] = badgeAt(i);
+          ax0 = Math.min(ax0, x - sz / 2); ax1 = Math.max(ax1, x + sz / 2);
+          x0 = Math.min(x0, x - sz / 2, bx); x1 = Math.max(x1, x + sz / 2, bx + 14);
+          y0 = Math.min(y0, y - sz / 2, by); y1 = Math.max(y1, y + sz / 2, by + 12);
+        });
+        if (legend) {
+          x0 = Math.min(x0, legend.offsetLeft); x1 = Math.max(x1, legend.offsetLeft + legend.offsetWidth);
+          y1 = Math.max(y1, legendTop + rows * 15);
+        }
+        // 눈에 보이는 건 그림이라서 그림 가운데를 화면 가운데에 두고, 목록까지 들어가게 폭을 잡아요
+        const cx = (ax0 + ax1) / 2;
+        return { cx, cy: (y0 + y1) / 2, w: 2 * Math.max(cx - x0, x1 - cx), h: y1 - y0 };
+      };
+      // 크기는 늘 14칸 기준(목록은 7줄 자리)이라 도장 보기에서도 그림 크기가 목록 보기와 같아요
+      const full = box(SLOTS.map((_, i) => i), 334, 7);
+      const { w, h } = full;
+      // 도장 보기는 실제로 놓인 칸과 목록 줄 수로 가운데를 잡아요
+      const { cx, cy } = state.view === "stamp" && usedSlots.length && legend ? box(usedSlots, legend.offsetTop, Math.min(usedSlots.length, 7)) : full;
       const availW = sheetPane.clientWidth - 24, availH = sheetPane.clientHeight - 58;
       const scale = Math.max(0.45, Math.min(availW / w, availH / h, 1.2));
       // 시트는 가운데(260,235)를 기준으로 커지고 줄어요. 그 점이 화면에서 어디 있는지로 옮길 거리를 계산해요
@@ -7105,7 +7134,9 @@
       const CBD = { lat: -37.8136, lng: 144.9631 };
       const pool = state.places.filter(p => distKm(p, CBD) < 3);
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-      const seeds = pool.filter(p => FAMOUS_IDS.includes(p.id) && inCat(p, "attraction"));
+      const within = (a, cat) => pool.some(p => p.id !== a.id && inCat(p, cat) && distKm(a, p) <= 0.65);
+      // 걸어서 갈 카페·맛집이 근처에 있는 명소에서만 시작해요
+      const seeds = pool.filter(p => FAMOUS_IDS.includes(p.id) && inCat(p, "attraction") && within(p, "cafe") && within(p, "food"));
       if (!seeds.length) return;
       const seed = pick(seeds), used = new Set([seed.id]);
       const near = (from, cat) => {
@@ -7327,6 +7358,15 @@
       if (open && !wasOpen) fitCourse();
       coursePanel.classList.toggle("front", !!open); // 나중에 연 창이 위로: 장소 창이 열려 있어도 코스가 보이게
       coursePanel.setAttribute("aria-hidden", String(!open));
+    }
+
+    // 휴대폰 공유창(카톡·메시지 등)으로 보내요. 공유창이 없는 브라우저는 링크 복사로 대신해요
+    function nativeShareCourse() {
+      if (!state.course.length) return showToast(t("tCourseFirst"));
+      const url = `${window.location.origin}${window.location.pathname}?course=${state.course.join(",")}`;
+      const names = state.course.map(placeById).filter(Boolean).map(displayName).join(" → ");
+      if (navigator.share) navigator.share({ title: "OurMelbourne", text: names, url }).catch(() => {});
+      else shareCourseUrl();
     }
 
     function shareCourseUrl() {
@@ -8051,6 +8091,7 @@
     document.getElementById("toggleCourseBtn").addEventListener("click", () => setCoursePanel(!coursePanel.classList.contains("open")));
     document.getElementById("closeCourseBtn").addEventListener("click", () => setCoursePanel(false));
     document.getElementById("shareCourseBtn").addEventListener("click", shareCourseUrl);
+    document.getElementById("nativeShareBtn").addEventListener("click", nativeShareCourse);
     document.getElementById("clearCourseBtn").addEventListener("click", () => {
       if (!state.course.length) return;
       state.course = [];

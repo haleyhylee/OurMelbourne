@@ -1282,8 +1282,9 @@
       bottom: 96px;
       left: 50%;
       transform: translate(-50%, 20px);
-      background: var(--brown);
-      color: var(--bg);
+      background: #F7F2E1; /* 알림은 Course 버튼 색, 중요한 것(.error)만 빨간색 */
+      color: var(--brown);
+      box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(101,45,23,.12);
       padding: 10px 18px;
       border-radius: 999px;
       font-size: 13px;
@@ -1299,8 +1300,7 @@
     @media (max-width: 820px) { .toast { white-space: normal; width: max-content; border-radius: 18px; } }
 
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
-    .toast.error { background: #D9484B; color: #FFFFFF; }
-    .toast.light { background: #F7F2E1; color: var(--brown); box-shadow: 0 0 0 1px var(--line), 0 4px 14px rgba(101,45,23,.12); } /* 도장 찍었어요: Course 버튼 색 */
+    .toast.error { background: #D9484B; color: #FFFFFF; box-shadow: 0 4px 14px rgba(101,45,23,.18); }
 
     @media (prefers-reduced-motion: reduce) {
       .sticker, .sticker.hop { transition: none; animation: none; }
@@ -8277,7 +8277,6 @@
     function showToast(msg, isError) {
       const toast = document.getElementById("toast");
       toast.classList.toggle("error", isError ?? ERROR_TOASTS.some(k => t(k) === msg));
-      toast.classList.toggle("light", msg === t("tVisited"));
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimer);

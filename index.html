@@ -370,7 +370,7 @@
     .sticker .sticker-stamp { position: absolute; left: var(--sx, calc(100% - 32px)); top: var(--sy, calc(100% - 27px)); width: 45px; height: 30px; display: none; pointer-events: none; transform: rotate(-10deg); opacity: 0.88; }
     .sticker.visited .sticker-stamp { display: block; }
     /* 목록 보기: 도장 찍은 곳은 스티커를 떼어 지도에 붙인 것처럼 그림을 연하게 (도장은 그대로 진하게) */
-    .sheet-pane:not(.stamp-mode) .sticker.visited > svg:first-child { opacity: .8; }
+    .sheet-pane:not(.stamp-mode) .sticker.visited > svg:first-child { opacity: .5; }
     .sticker.visited.stamp-in .sticker-stamp, .banner-stamp.stamp-in, .coach-slot .stamp.stamp-in { animation: stampIn 0.62s cubic-bezier(0.3, 0, 0.3, 1) both; }
     @keyframes stampIn {
       0% { transform: translateY(-26px) rotate(-34deg) scale(3.2); opacity: 0; }

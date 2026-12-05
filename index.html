@@ -1840,7 +1840,7 @@
     // [0] 설정
     // =========================================================================
     // 구글 장소 검색을 쓰려면 Google Cloud 의 "Places API (New)" 키를 넣으세요. 비워두면 무료 OpenStreetMap 검색을 써요.
-    const GOOGLE_MAPS_API_KEY = "";
+    const GOOGLE_MAPS_API_KEY = "AIzaSyB02kNgLzlWvh8SVDz0I6D1X4qs6SeYHIA"; // 웹사이트 제한 걸린 공개용 키 (Places API New)
 
     // =========================================================================
     // [1] 스티커 그림 (크레용 질감은 #crayon 필터가 입혀요)
@@ -3378,38 +3378,50 @@
     const photoCredit = document.getElementById("photoCredit");
     const photoCache = new Map(); // 장소 id → 사진 정보 (페이지를 열어둔 동안만 기억)
 
-    async function fetchPlacePhoto(place) {
-      if (photoCache.has(place.id)) return photoCache.get(place.id);
-      const request = (async () => {
+    // 사람들이 추가한 장소만: 구글에서 사진·영업시간을 한 번에 가져와 이 브라우저에 14일 동안 기억해요 (요금 아끼기)
+    const G_KEY = "melb_google_v1";
+    let gCache = safeJsonParse(localStorage.getItem(G_KEY), {});
+    const gWait = new Map();
+    const G_DAYS = ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+    function googleHoursToOsm(oh) {
+      const ps = oh && oh.periods;
+      if (!ps || !ps.length) return null;
+      if (ps.length === 1 && !ps[0].close) return "24/7";
+      const hm = (h, m) => `${String(h).padStart(2, "0")}:${String(m || 0).padStart(2, "0")}`;
+      const byDay = {};
+      ps.forEach(p => { if (!p.open || !p.close) return; (byDay[p.open.day] = byDay[p.open.day] || []).push(`${hm(p.open.hour, p.open.minute)}-${hm(p.close.hour, p.close.minute)}`); });
+      const out = [1, 2, 3, 4, 5, 6, 0].map(d => `${G_DAYS[d]} ${byDay[d] ? byDay[d].sort().join(",") : "off"}`);
+      return out.join("; ");
+    }
+    function googleInfo(place) {
+      if (!GOOGLE_MAPS_API_KEY || place.id < CUSTOM_ID_START) return Promise.resolve(null);
+      const c = gCache[place.id];
+      if (c && Date.now() - c.at < 14 * 86400000) return Promise.resolve(c);
+      if (gWait.has(place.id)) return gWait.get(place.id);
+      const req = (async () => {
         const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Goog-Api-Key": GOOGLE_MAPS_API_KEY,
-            "X-Goog-FieldMask": "places.photos"
-          },
+          headers: { "Content-Type": "application/json", "X-Goog-Api-Key": GOOGLE_MAPS_API_KEY, "X-Goog-FieldMask": "places.photos,places.regularOpeningHours" },
           body: JSON.stringify({
             textQuery: `${place.engName || place.name}, ${place.address || "Melbourne"}`,
             maxResultCount: 1,
-            locationBias: { circle: { center: { latitude: place.lat, longitude: place.lng }, radius: 500 } }
+            locationBias: { circle: { center: { latitude: place.lat, longitude: place.lng }, radius: 300 } }
           })
         });
         if (!res.ok) throw new Error(`Google ${res.status}`);
-        const photo = (await res.json()).places?.[0]?.photos?.[0];
-        if (!photo) return null;
-        const author = photo.authorAttributions?.[0];
-        return {
-          url: `https://places.googleapis.com/v1/${photo.name}/media?maxWidthPx=800&key=${GOOGLE_MAPS_API_KEY}`,
-          author: author?.displayName || "",
-          authorUri: author?.uri || ""
-        };
-      })().catch(err => {
-        console.warn("장소 사진을 못 불러왔어요", err);
-        photoCache.delete(place.id);
-        return null;
-      });
-      photoCache.set(place.id, request);
-      return request;
+        const p = (await res.json()).places?.[0] || {};
+        const photo = p.photos?.[0], author = photo?.authorAttributions?.[0];
+        const info = { at: Date.now(), photo: photo ? photo.name : null, author: author?.displayName || "", authorUri: author?.uri || "", hours: googleHoursToOsm(p.regularOpeningHours) };
+        gCache[place.id] = info;
+        try { localStorage.setItem(G_KEY, JSON.stringify(gCache)); } catch {}
+        return info;
+      })().catch(err => { console.warn("구글 장소 정보를 못 불러왔어요", err); return null; }).finally(() => gWait.delete(place.id));
+      gWait.set(place.id, req);
+      return req;
+    }
+    async function fetchPlacePhoto(place) {
+      const g = await googleInfo(place);
+      return g && g.photo ? { url: `https://places.googleapis.com/v1/${g.photo}/media?maxWidthPx=800&key=${GOOGLE_MAPS_API_KEY}`, author: g.author, authorUri: g.authorUri } : null;
     }
 
     // ---- 위키백과(위키미디어) 대표 사진: 무료, 키 필요 없음 ----
@@ -3532,6 +3544,8 @@
 
     async function getOpeningHours(place) {
       if (MANUAL_HOURS[place.id]) return MANUAL_HOURS[place.id];
+      const g = await googleInfo(place);
+      if (g && g.hours) return g.hours;
       const c = hoursCache[place.id];
       const fresh = c && Date.now() - c.at < (c.oh ? 7 : 3) * 86400000;
       if (fresh) return c.oh;

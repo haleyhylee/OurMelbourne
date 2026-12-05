@@ -553,6 +553,10 @@ const FAMOUS_IDS = [1, 3, 4, 7, 8, 10, 13, 15, 16, 17, 19, 21, 23, 24, 33, 35, 3
 
 // 위키 사진 대신 직접 고른 사진을 쓰는 장소
 const PLACE_PHOTOS = {
+  100009: { url: "photos/regulars.jpg", source: "Google Maps", link: "https://share.google/mtkWKpModOc1z1IWQ" },
+  100010: { url: "photos/oko-cafe.jpg", source: "Google Maps", link: "https://share.google/FYQAVz5FnfagYS6Ha" },
+  100005: { url: "photos/secondipity.jpg", source: "Google Maps", link: "https://share.google/OFOse9fxkwSNhPcfJ" },
+  100011: { url: "photos/big-earles.jpg", source: "Mamma Knows South", link: "https://mammaknowssouth.com.au/eats-1/big-earles-roadhouse-bbq-port-melbourne" },
   100002: { url: "photos/the-flour.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/the-flour-melbourne" },
   100003: { url: "photos/phined-coffee.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/phined-coffee" },
   100004: { url: "photos/tone-coffee.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/tone-coffee-roasters" },
@@ -733,7 +737,12 @@ const MANUAL_HOURS = {
   100006: "Mo-Fr 07:00-15:00; Sa,Su 08:00-15:00", // 279
   100007: "Tu,Th-Su 08:00-16:30; We 08:00-15:30", // Passages Coffee
   100008: "Tu-Su 10:00-18:00", // Bottari
-  100009: "Mo-Su 09:00-18:00", // Regulars
+  100009: "Mo-Su 09:00-16:00", // Regulars (Broadsheet)
+  100011: "We,Th 10:00-14:00; Fr,Sa 10:00-20:00; Su 11:00-15:00", // Big Earle's (Mamma Knows South)
+  12: "24/7", // 버크 스트리트 몰 (거리)
+  87: "Mo-Th 17:30-21:30; Fr-Su 12:00-14:30,17:30-21:30", // 플로렌티노 (Broadsheet)
+  96: "Tu 18:00-22:30; We-Sa 12:00-15:00,18:00-22:30", // 통카 (Broadsheet)
+  102: "Mo-Su 11:00-15:00,17:00-22:00", // 소이 38 (Broadsheet)
   100012: "Mo-Th 12:00-21:00; Fr,Sa 12:00-24:00; Su 12:00-21:00", // Thai Town
   5: "Mo-Th,Su 11:00-23:00; Fr,Sa 11:00-23:30", // 친친
   6: "Mo-Sa 11:30-22:00", // 티포 00

@@ -231,6 +231,11 @@
     /* ---- 보기 전환 (스티커 / 사진) ---- */
     .view-toggle { position: absolute; left: 40px; bottom: 26px; display: flex; gap: 8px; z-index: 4; }
     .view-toggle.footer-views { display: none; position: static; }
+    /* 하단 보기 아이콘 위에 뜨는 안내 말풍선 */
+    .view-tip { position: fixed; z-index: 60; max-width: min(300px, calc(100vw - 20px)); display: flex; align-items: center; gap: 8px; padding: 9px 10px 9px 14px; border-radius: 14px; background: #F7F2E1; color: var(--brown); font: 13px/1.35 var(--font); box-shadow: 0 0 0 1px var(--line), 0 6px 16px rgba(101,45,23,.14); opacity: 0; transform: translateY(6px); transition: opacity .25s ease, transform .25s ease; }
+    .view-tip.show { opacity: 1; transform: none; }
+    .view-tip::after { content: ""; position: absolute; left: var(--ax, 24px); bottom: -6px; width: 12px; height: 12px; background: #F7F2E1; box-shadow: 1px 1px 0 0 var(--line); transform: translateX(-50%) rotate(45deg); }
+    .view-tip button { flex: none; border: 0; background: none; color: var(--ink-sub); font-size: 15px; line-height: 1; padding: 2px 4px; cursor: pointer; }
     .lbl-short { display: none; }
     @media (max-width: 820px) { .lbl-long { display: none; } .lbl-short { display: inline; } }
     .view-btn { width: 36px; height: 36px; border: none; background: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #C9B8A6; transition: color .15s, background .15s; }
@@ -901,6 +906,20 @@
 
     .comments-section { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
     .section-heading { font-size: 15px; margin-bottom: 10px; }
+    .section-heading-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .fix-btn { display: inline-flex; align-items: center; gap: 5px; border: 0; background: none; padding: 2px 0; color: var(--ink-sub); font: 12px var(--font); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+    .fix-btn:hover { color: var(--brown); }
+    .fix-panel { margin: 0 0 14px; padding: 12px; border-radius: 14px; background: #F7F2E1; box-shadow: 0 0 0 1px var(--line); }
+    .fix-panel[hidden] { display: none; }
+    .fix-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .fix-kinds input { position: absolute; opacity: 0; pointer-events: none; }
+    .fix-kinds span { display: inline-block; padding: 5px 11px; border-radius: 999px; background: #FFFFFF; box-shadow: 0 0 0 1px var(--line); color: var(--brown); font-size: 12.5px; cursor: pointer; }
+    .fix-kinds input:checked + span { background: var(--brown); color: var(--bg); box-shadow: none; }
+    .fix-panel textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 13px var(--font); color: var(--brown); background: #FFFFFF; resize: vertical; }
+    .fix-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+    .fix-actions button { border-radius: 999px; padding: 6px 14px; font: 600 12.5px var(--font); cursor: pointer; border: 1px solid var(--brown); }
+    .fix-cancel { background: none; color: var(--brown); }
+    .fix-send { background: var(--brown); color: var(--bg); }
     .comment-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; font-family: var(--font); }
     .comment-item { background: var(--soft); border-radius: 12px; padding: 9px 11px; font-size: 13px; line-height: 1.5; }
     .comment-meta { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-sub); margin-bottom: 2px; }
@@ -1102,6 +1121,46 @@
     .made-by:hover { text-decoration: underline; }
     .visit-count { position: absolute; right: 42px; bottom: 36px; font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
     .visit-count[hidden] { display: none; }
+    /* 관리자 들어가는 작은 아이콘: 방명록 화면 왼쪽 아래, 방문자 수와 같은 높이 */
+    .admin-btn { display: none; position: absolute; left: 42px; bottom: 33px; width: 26px; height: 26px; align-items: center; justify-content: center; border: 0; padding: 0; background: none; color: var(--brown); opacity: .28; cursor: pointer; border-radius: 8px; }
+    .admin-btn:hover { opacity: .7; }
+    .gb-mode .sheet-pane .admin-btn:not(.admin-btn-m) { display: flex; }
+    .admin-btn-m { display: none !important; }
+    @media (max-width: 820px) { .gb-mode .sheet-pane .admin-btn:not(.admin-btn-m) { display: none; } .admin-btn-m { display: flex !important; position: static; margin: 2px auto 10px; } }
+    .admin-back { position: fixed; inset: 0; z-index: 90; background: rgba(60, 30, 15, .28); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .admin-back[hidden] { display: none; }
+    .admin-panel { width: min(760px, 100%); max-height: min(86vh, 900px); overflow: auto; background: var(--bg); color: var(--brown); border-radius: 22px; padding: 20px 22px 24px; box-shadow: 0 18px 50px rgba(60, 30, 15, .25); }
+    .adm-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .adm-head h2 { margin: 0; font-size: 22px; font-weight: 400; flex: 1; }
+    .adm-close, .adm-out { border: 0; background: none; color: var(--brown); cursor: pointer; font: 13px var(--font); }
+    .adm-close { font-size: 18px; }
+    .adm-out { text-decoration: underline; text-underline-offset: 3px; color: var(--ink-sub); }
+    .adm-login p { margin: 0 0 8px; font-size: 13px; color: var(--ink-sub); }
+    .adm-login div { display: flex; gap: 6px; margin-bottom: 14px; }
+    .adm-login input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 14px var(--font); background: #FFFFFF; color: var(--brown); }
+    .adm-login button, .adm-act button { border: 1px solid var(--brown); background: var(--brown); color: var(--bg); border-radius: 999px; padding: 6px 14px; font: 600 12.5px var(--font); cursor: pointer; }
+    .adm-act button { background: none; color: var(--brown); }
+    .adm-act button.danger { border-color: #D9484B; color: #D9484B; }
+    .adm-act { display: flex; gap: 6px; flex: none; align-items: flex-start; }
+    .adm-act.end { justify-content: flex-end; margin-top: 8px; }
+    .adm-sec { border-top: 1px solid var(--line); padding: 10px 0; }
+    .adm-sec summary { cursor: pointer; font-size: 15px; list-style: none; display: flex; align-items: center; gap: 8px; }
+    .adm-sec summary::-webkit-details-marker { display: none; }
+    .adm-sec summary::before { content: "▸"; font-size: 11px; color: var(--ink-sub); transition: transform .15s; }
+    .adm-sec[open] summary::before { transform: rotate(90deg); }
+    .adm-n { font-size: 12px; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: #F7F2E1; color: var(--ink-sub); text-align: center; }
+    .adm-n.on { background: #D9484B; color: #FFFFFF; }
+    .adm-body { padding-top: 8px; }
+    .adm-row { display: flex; gap: 10px; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 13px; line-height: 1.45; }
+    .adm-main { min-width: 0; overflow-wrap: anywhere; }
+    .adm-main img { display: block; width: 72px; height: 72px; object-fit: cover; border-radius: 8px; margin-top: 4px; }
+    .adm-main code { display: block; font-size: 12px; white-space: pre-wrap; }
+    .adm-sub { color: var(--ink-sub); font-size: 12px; }
+    .adm-tag { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: #F7F2E1; box-shadow: 0 0 0 1px var(--line); }
+    .adm-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .adm-place { border: 0; background: #F7F2E1; box-shadow: 0 0 0 1px var(--line); color: var(--brown); border-radius: 999px; padding: 4px 10px; font: 12.5px var(--font); cursor: pointer; }
+    .adm-place em { font-style: normal; color: #D9484B; font-size: 11px; }
+    .adm-empty { color: var(--ink-sub); font-size: 13px; margin: 4px 0; }
     .gb-visits { display: none; }
     @media (max-width: 820px) { .gb-visits:not(:empty) { display: block; padding: 18px 0 6px; text-align: center; font-size: 12px; letter-spacing: 1px; color: var(--ink-sub); } }
     .made-by span { line-height: 15px; }
@@ -1599,6 +1658,7 @@
             </div>
           </div>
           <div class="visit-count" id="visitCount" hidden></div>
+          <button type="button" class="admin-btn" title="Admin" aria-label="Admin"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.2l6.2 2.4v4.6c0 4-2.7 6.9-6.2 8.4-3.5-1.5-6.2-4.4-6.2-8.4V4.6z"/><path d="M7.3 10l1.9 1.9 3.6-3.7"/></svg></button>
         </div>
         <div class="g-fpager" id="gFamousPager">
           <button type="button" class="g-farrow" id="gfPrev" data-i18n-title="prev" title="Previous"><svg width="7" height="12" viewBox="0 0 12 22" fill="none"><path d="M11 1L1 11l10 10" stroke="#652D17" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -4313,7 +4373,7 @@
         tip: "Tip", inCourse: n => `Stop ${n} · Remove`, addCourse: "Add to course", directions: "View in Google Maps",
         noReviews: "No reviews yet. Be the first to recommend it.", nickname: "Nickname", nickOpt: () => "Nickname", pwPh: "4-digit PIN", delComment: "Delete", tDeleted: "Deleted", tDelFail: "Nickname or password doesn't match", tPwShort: "PIN must be 4 digits", reviewPh: "A recommendation or review", reqMark: "* required",
         post: "Post", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTag: "A local Melbourne map, made together", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tSavedFirst: "You're the first to save this ♥", tSavedNth: n => `Saved ♥ ${n} people love this place`, tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", cuAll: "All eats", cuKr: "Korean", cuJp: "Japanese", cuCn: "Chinese", cuAsia: "Asian", cuIt: "Italian", cuWest: "Western", cuBar: "Bars", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "Our photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
+        coachTitle: "Welcome to OurMelbourne\u00a0👋", coachTag: "A local Melbourne map, made together", coachTap: "Tap a pin or drawing\u00a0to\u00a0open", coachTapShort: "Tap a drawing to open", coachStamp: "Been there? Hold to stamp it", coachMap: "Stamped places show as drawings", coachSave: "Save with ♡, plan a day in Course", coachNever: "Don't show again", coachOk: "Got it", coachGo: "Explore the map →", coachAdd: "Add your own places or leave reviews", coachSub: "Local spots tourists miss, collected together by people who live here", coachTry: "Hold\nhere!", coachHold: "Hold<br>me", coachHoldMore: "Longer!", coachDone: "Stamped! 🎉", tUnsaved: "Removed from Saved", tSaved: "Added to Saved", tSavedFirst: "You're the first to save this ♥", tSavedNth: n => `Saved ♥ ${n} people love this place`, tReview: "Review posted", addPhoto: "Add a photo", tPhotoFail: "Couldn't save the photo", tPhotoFormat: "Couldn't open this photo. Try another one", tReportFail: "Couldn't send the report. Try again", hoursLoading: "Checking opening hours…", hoursNA: "Hours not listed", checkGoogle: "Check on Google Maps", openNow: "Open now", closedNow: "Closed now", closedToday: "Closed today", until: x => `until ${x}`, opensAt: x => `opens ${x}`, opensDay: (d, x) => `opens ${d} ${x}`, dayOff: "Closed", today: "today", allHours: "Week", dayNames: "Mon,Tue,Wed,Thu,Fri,Sat,Sun", tNsfw: "This photo can't be posted", tPhotoWait: "One photo per minute, please", report: "Report", sortDefault: "Default", sortPopular: "Popular", sortNewest: "Newest", sortOldest: "Oldest", cuAll: "All eats", cuKr: "Korean", cuJp: "Japanese", cuCn: "Chinese", cuAsia: "Asian", cuIt: "Italian", cuWest: "Western", cuBar: "Bars", sortVisited: "Visited", emptyVisited: "No stamped places yet.", addSite: "Add Site", myCourse: "Course", myCourseShort: "Course", viewStamp: "Stamped places", gUserSub: "Our photos", gRecSub: "Recommended", courseRec: "Suggest a course", tCourseRec: "Here's a course for you", courseMore: "Suggest a place nearby", fixInfo: "Wrong info?", fix_closed: "Closed down", fix_moved: "Moved", fix_hours: "Hours are wrong", fix_info: "Something else", fixNotePh: "Tell us what changed (optional)", fixSend: "Send", tFixThanks: "Thanks! We'll check and fix it", admTitle: "Admin", admLoginHint: "Enter the admin password to see reports and errors.", admPw: "Password", admEnter: "Open", admLogout: "Log out", admBadPw: "Wrong password.", admNoSql: "Run supabase/admin.sql in Supabase first to see reports and errors.", admLoadFail: "Couldn't load from the server.", admHidden: "Reviews hidden (3+ reports)", admReported: "Reported reviews (1–2)", admFix: "Wrong info reports", admNoPhoto: "Places without a thumbnail", admAutoArt: "Added places using an auto drawing", admNoHours: "Places without saved hours (auto lookup)", admErrors: "Site errors (14 days)", admNone: "Nothing here 🎉", admRestore: "Restore", admDelete: "Delete", admDone: "Done", admClear: "Clear all", admSure: "Are you sure? This can't be undone.", admDoneToast: "Done", admAdded: "added", tipStamp: "Your stamped places are all here!", tipGallery: "See every place as photos here!", tCourseAdded: n => `Added ${n} nearby`, tCourseNone: "Nothing else nearby",  visitAsk: "Been here?", visitedOn: "Visited", tVisited: "Stamped! Visited ✓", tUnvisited: "Stamp removed", trNote: "Translated · See original", trShow: "See translation", reportConfirm: "Report this review as inappropriate? It's hidden after 3 reports.", tReported: "Thanks, reported", tHidden: "Reported and hidden",
         tCourseAdd: "Added to your course", tCourseRemove: "Removed from your course",
         courseHint: "Pick places to build a course",
         courseEmpty: "Tap a sticker, then<br/><strong>Add to course</strong>.<br/>Your stops get joined in order.",
@@ -4341,7 +4401,7 @@
         tip: "팁", inCourse: n => `코스 ${n}번 · 빼기`, addCourse: "코스에 담기", directions: "구글 지도에서 보기",
         noReviews: "아직 후기가 없어요. 첫 추천을 남겨주세요.", nickname: "닉네임", nickOpt: () => "닉네임", pwPh: "비밀번호 숫자 4자리", delComment: "삭제", tDeleted: "삭제했어요", tDelFail: "닉네임이나 비밀번호가 맞지 않아요", tPwShort: "비밀번호는 숫자 4자리예요", reviewPh: "추천이나 후기 한 줄", reqMark: "* 필수",
         post: "댓글 남기기", saved: "♥ Saved", save: "♡ Save",
-        coachTitle: "OurMelbourne\u00a0에 오신\u00a0것을\u00a0환영합니다\u00a0👋", coachTag: "다같이 만드는 멜버른 로컬 지도", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹- 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tSavedFirst: "처음으로 저장했어요 ♥", tSavedNth: n => `${n}번째로 저장했어요 ♥`, tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", cuAll: "음식 전체", cuKr: "한식", cuJp: "일식", cuCn: "중식", cuAsia: "아시안", cuIt: "이탈리안", cuWest: "양식", cuBar: "술집", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "우리들의 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
+        coachTitle: "OurMelbourne\u00a0에 오신\u00a0것을\u00a0환영합니다\u00a0👋", coachTag: "다같이 만드는 멜버른 로컬 지도", coachTap: "핀이나 그림을 누르면 장소가 열려요", coachTapShort: "그림을 누르면 장소가 열려요", coachStamp: "다녀온 곳은 길게 꾹- 누르면 도장 쾅!", coachMap: "도장 찍은 곳은 지도에 그림 스티커로 남아요", coachSave: "하트로 저장하고 내 여정으로 코스도 짜보세요", coachNever: "더 이상 열지 않기", coachOk: "확인", coachGo: "지도 보러가기 →", coachAdd: "직접 장소를 추가하거나 댓글을 남길 수 있어요", coachSub: "관광객은 잘 모르는 로컬 스팟을 다같이 모으는 멜버른 지도", coachTry: "여기\n꾸욱!", coachHold: "꾸욱", coachHoldMore: "더 길게!", coachDone: "쾅! 🎉", tUnsaved: "Saved 에서 뺐어요", tSaved: "Saved 에 담았어요", tSavedFirst: "처음으로 저장했어요 ♥", tSavedNth: n => `${n}번째로 저장했어요 ♥`, tReview: "후기를 남겼어요", addPhoto: "사진 올리기", tPhotoFail: "사진을 저장하지 못했어요", tPhotoFormat: "이 사진은 열 수 없어요. 다른 사진으로 해주세요", tReportFail: "신고를 못 보냈어요. 다시 해주세요", hoursLoading: "영업시간 확인 중…", hoursNA: "영업시간 정보 없음", checkGoogle: "구글 지도에서 보기", openNow: "영업 중", closedNow: "영업 종료", closedToday: "오늘 휴무", until: x => `${x}까지`, opensAt: x => `${x}에 열어요`, opensDay: (d, x) => `${d} ${x}에 열어요`, dayOff: "휴무", today: "오늘", allHours: "전체", dayNames: "월,화,수,목,금,토,일", tNsfw: "이 사진은 올릴 수 없어요", tPhotoWait: "사진은 1분에 1장만 올릴 수 있어요", report: "신고", sortDefault: "기본순", sortPopular: "인기순", sortNewest: "최신순", sortOldest: "오래된순", cuAll: "음식 전체", cuKr: "한식", cuJp: "일식", cuCn: "중식", cuAsia: "아시안", cuIt: "이탈리안", cuWest: "양식", cuBar: "술집", sortVisited: "다녀온 곳", emptyVisited: "아직 도장 찍은 곳이 없어요.", addSite: "장소 추가", myCourse: "내 여정", myCourseShort: "내 여정", viewStamp: "도장 찍은 곳", gUserSub: "우리들의 사진", gRecSub: "추천 명소", courseRec: "코스 추천받기", tCourseRec: "코스를 추천했어요", courseMore: "근처 장소 추천받기", fixInfo: "정보가 틀렸어요", fix_closed: "문을 닫았어요", fix_moved: "이전했어요", fix_hours: "영업시간이 달라요", fix_info: "다른 정보가 달라요", fixNotePh: "바뀐 내용을 알려주세요 (선택)", fixSend: "보내기", tFixThanks: "알려줘서 고마워요! 확인하고 고칠게요", admTitle: "관리자", admLoginHint: "관리자 비밀번호를 넣으면 신고와 오류가 보여요.", admPw: "비밀번호", admEnter: "열기", admLogout: "로그아웃", admBadPw: "비밀번호가 틀렸어요.", admNoSql: "신고·오류를 보려면 Supabase 에 supabase/admin.sql 을 먼저 실행해주세요.", admLoadFail: "서버에서 불러오지 못했어요.", admHidden: "숨겨진 후기 (신고 3번 이상)", admReported: "신고된 후기 (1~2번)", admFix: "정보가 틀렸어요 신고", admNoPhoto: "썸네일 사진 없는 장소", admAutoArt: "자동 그림을 쓰는 추가 장소", admNoHours: "영업시간 직접 입력 안 된 곳 (자동 조회)", admErrors: "사이트 오류 (최근 14일)", admNone: "없어요 🎉", admRestore: "복구", admDelete: "삭제", admDone: "처리 완료", admClear: "모두 지우기", admSure: "정말 할까요? 되돌릴 수 없어요.", admDoneToast: "처리했어요", admAdded: "추가됨", tipStamp: "도장 찍은 장소들은 여기에서 확인할 수 있어요!", tipGallery: "사진으로 모아보기는 여기에서!", tCourseAdded: n => `근처 장소를 담았어요 · ${n}`, tCourseNone: "근처에 더 추천할 곳이 없어요",  visitAsk: "다녀왔나요?", visitedOn: "다녀왔어요", tVisited: "방문 도장 쾅!", tUnvisited: "도장을 지웠어요", trNote: "번역됨 · 원문 보기", trShow: "번역 보기", reportConfirm: "이 후기를 부적절한 글로 신고할까요? 3명이 신고하면 숨겨져요.", tReported: "신고했어요", tHidden: "신고가 모여 숨겼어요",
         tCourseAdd: "코스에 담았어요", tCourseRemove: "코스에서 뺐어요",
         courseHint: "장소를 골라 코스에 담아보세요",
         courseEmpty: "스티커를 누르고<br/><strong>코스에 담기</strong>를 누르면<br/>순서대로 길이 이어져요.",
@@ -7033,7 +7093,12 @@
         </div>
 
         <section class="comments-section">
-          <div class="section-heading">Reviews</div>
+          <div class="section-heading-row"><div class="section-heading">Reviews</div><button type="button" class="fix-btn" id="fixInfoBtn"><svg width="11" height="12" viewBox="0 0 11 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 11.2V1.2M1.5 1.6h7l-1.6 2.6 1.6 2.6h-7"/></svg>${t("fixInfo")}</button></div>
+          <form class="fix-panel" id="fixPanel" data-place="${place.id}" hidden>
+            <div class="fix-kinds">${["closed", "moved", "hours", "info"].map((k, i) => `<label><input type="radio" name="fixKind" value="${k}"${i ? "" : " checked"}><span>${t("fix_" + k)}</span></label>`).join("")}</div>
+            <textarea id="fixNote" maxlength="300" rows="2" placeholder="${t("fixNotePh")}"></textarea>
+            <div class="fix-actions"><button type="button" class="fix-cancel" id="fixCancel">${t("cancel")}</button><button type="submit" class="fix-send">${t("fixSend")}</button></div>
+          </form>
           <div class="comment-list">
             ${
               comments.length
@@ -7187,6 +7252,7 @@
       } else delete state.visited[placeId];
       try { localStorage.setItem(STORAGE_KEYS.VISITED, JSON.stringify(state.visited)); } catch {}
       showToast(t(on ? "tVisited" : "tUnvisited"));
+      if (on) setTimeout(() => showViewTip("stamp", t("tipStamp"), "melb_tip_stamp_v1"), 2400);
       const sticker = sheetEl.querySelector(`.sticker[data-id="${placeId}"]`);
       if (sticker) {
         sticker.classList.toggle("visited", on);
@@ -7580,6 +7646,32 @@
       showToast(t("tCourseRec"));
     }
 
+    // 코스에 1곳 이상 담겨 있을 때: 마지막 장소 근처(걸어서 10분 안쪽)에서 하나 더 골라 이어 붙여요
+    // 코스에 아직 없는 종류(카페·맛집·명소)를 먼저, 많이 저장된 곳을 우선으로
+    function recommendNext() {
+      const pts = state.course.map(placeById).filter(Boolean);
+      const last = pts[pts.length - 1];
+      if (!last) return recommendCourse();
+      const used = new Set(state.course);
+      const order = ["cafe", "food", "attraction", "shop", "library"];
+      const have = c => pts.some(p => inCat(p, c));
+      const lastCat = order.find(c => inCat(last, c));
+      const cats = [...order.filter(c => !have(c)), ...order.filter(c => have(c) && c !== lastCat), lastCat];
+      const score = p => (likeCounts[p.id] || 0) * 2 + (FAMOUS_IDS.includes(p.id) ? 3 : 0) + Math.random() * 2;
+      for (const maxKm of [0.7, 1.2, 2.5]) {
+        for (const c of cats) {
+          const c1 = state.places.filter(p => !used.has(p.id) && inCat(p, c) && distKm(last, p) <= maxKm && distKm(last, p) >= 0.05);
+          if (!c1.length) continue;
+          const best = c1.sort((a, b) => score(b) - score(a))[0];
+          state.course.push(best.id);
+          afterCourseChange();
+          fitCourse();
+          return showToast(t("tCourseAdded", displayName(best)));
+        }
+      }
+      showToast(t("tCourseNone"));
+    }
+
     function toggleCoursePlace(placeId) {
       const idx = state.course.indexOf(placeId);
       if (idx === -1) {
@@ -7723,11 +7815,12 @@
               <button class="mini-btn" data-remove="${place.id}" title="${t("remove")}" aria-label="${t("remove")}">${LINE_ICONS.x}</button>
             </div>
           </div>${legs[idx] ? `<div class="course-leg">${legs[idx].icon} ${t("legTime", legs[idx].min)}</div>` : ""}`;
-      }).join("");
+      }).join("") + (state.course.length < 8 ? `<button type="button" class="course-rec" id="courseMoreBtn">+ ${t("courseMore")}</button>` : "");
     }
 
     courseListEl.addEventListener("click", e => {
       if (e.target.closest("#courseRecBtn")) return recommendCourse();
+      if (e.target.closest("#courseMoreBtn")) return recommendNext();
       const move = e.target.closest("[data-move]");
       if (move) {
         const [i, d] = move.dataset.move.split(",").map(Number);
@@ -8505,7 +8598,7 @@
           }).join("")}</div>`
         : `<div class="gb-empty">${t(SERVER_ON && !(GB_ID in serverComments) ? "searching" : "gbEmpty")}</div>`;
       // 폰: 방명록 목록 맨 아래에 방문자 수 (컴퓨터는 왼쪽 아래에 따로 있어요)
-      gbList.insertAdjacentHTML("beforeend", `<div class="gb-visits" id="gbVisits"></div>`);
+      gbList.insertAdjacentHTML("beforeend", `<div class="gb-visits" id="gbVisits"></div><button type="button" class="admin-btn admin-btn-m" title="Admin" aria-label="Admin"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.2l6.2 2.4v4.6c0 4-2.7 6.9-6.2 8.4-3.5-1.5-6.2-4.4-6.2-8.4V4.6z"/><path d="M7.3 10l1.9 1.9 3.6-3.7"/></svg></button>`);
       syncGbVisits();
       bindDeleteForms(gbList, renderGuestbook);
       autoTr(gbList);
@@ -8603,9 +8696,167 @@
 
 
     // ---- 처음 온 사람에게 지도 위에 짧은 안내를 한 번만 보여줘요 ----
+    // ============ 정보가 틀렸어요 ============
+    document.addEventListener("click", e => {
+      if (e.target.closest("#fixInfoBtn")) {
+        const panel = document.getElementById("fixPanel");
+        panel.hidden = !panel.hidden;
+        if (!panel.hidden) panel.querySelector("textarea").focus({ preventScroll: true });
+      } else if (e.target.closest("#fixCancel")) {
+        document.getElementById("fixPanel").hidden = true;
+      }
+    });
+    document.addEventListener("submit", async e => {
+      const form = e.target.closest("#fixPanel");
+      if (!form) return;
+      e.preventDefault();
+      const btn = form.querySelector(".fix-send");
+      if (btn.disabled) return;
+      btn.disabled = true;
+      try {
+        await sb("/rest/v1/rpc/report_place", { method: "POST", body: { p_place: Number(form.dataset.place), p_kind: form.fixKind.value, p_note: form.querySelector("textarea").value.trim(), p_client: clientId } });
+        form.hidden = true;
+        form.querySelector("textarea").value = "";
+        showToast(t("tFixThanks"));
+      } catch (err) {
+        console.warn("정보 신고 실패", err);
+        showToast(t("tReportFail"));
+      } finally { btn.disabled = false; }
+    });
+
+    // ============ 오류 기록: 방문자 화면에서 난 오류를 서버에 모아요 (한 번 방문에 최대 5개) ============
+    let errSent = 0;
+    const errSeen = new Set();
+    function logError(msg, src) {
+      msg = String(msg || "").slice(0, 500);
+      if (!SERVER_ON || errSent >= 5 || !msg || errSeen.has(msg) || /ResizeObserver|Script error\.?$/i.test(msg)) return;
+      errSeen.add(msg); errSent++;
+      fetch(SUPABASE_URL + "/rest/v1/rpc/log_error", {
+        method: "POST", headers: { apikey: SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_msg: msg, p_src: String(src || "").slice(0, 200), p_page: location.pathname + location.search, p_ua: navigator.userAgent.slice(0, 200) })
+      }).catch(() => {});
+    }
+    addEventListener("error", e => logError(e.message, `${(e.filename || "").split("/").pop()}:${e.lineno || ""}`));
+    addEventListener("unhandledrejection", e => logError(e.reason && (e.reason.stack || e.reason.message) || e.reason, "promise"));
+    // 서버 요청 실패도 기록 (404 = 아직 SQL 을 안 넣은 기능이라 빼요)
+    const _sb = sb;
+    sb = async (path, opts) => {
+      try { return await _sb(path, opts); }
+      catch (err) {
+        if (!/log_error|server 404|PGRST202/.test(String(err)) && !/rpc\/(is_admin|admin_)/.test(path)) logError(String(err).slice(0, 300), path.split("?")[0]);
+        throw err;
+      }
+    };
+
+    // ============ 관리자 페이지 ============
+    const ADMIN_KEY = "melb_admin_key_v1";
+    const adminEl = document.createElement("div");
+    adminEl.className = "admin-back";
+    adminEl.hidden = true;
+    document.body.appendChild(adminEl);
+    const adminKey = () => { try { return sessionStorage.getItem(ADMIN_KEY) || ""; } catch { return ""; } };
+    const KIND_LABEL = k => t("fix_" + k);
+    const pname = id => { const p = placeById(Number(id)); return p ? displayName(p) : (Number(id) === GB_ID ? t("gbTitle") : `#${id}`); };
+    const ago = iso => { const d = new Date(iso); return isNaN(d) ? "" : fmtDate(d.toISOString()).slice(2); };
+
+    function adminLocalLists() {
+      const all = state.places.filter(p => !isRetired(p.id));
+      const custom = all.filter(p => p.id >= CUSTOM_ID_START);
+      const noPhoto = all.filter(p => !PLACE_PHOTOS[p.id] && !visitorPhoto(p.id) && (p.id >= CUSTOM_ID_START || ["food", "cafe", "shop"].includes(p.category)));
+      const autoArt = custom.filter(p => !PLACE_ART[p.id] && !ART[p.art]);
+      const noHours = all.filter(p => ["food", "cafe", "shop"].includes(p.category) && !MANUAL_HOURS[p.id]);
+      return { noPhoto, autoArt, noHours };
+    }
+    const placeChip = p => `<button type="button" class="adm-place" data-open="${p.id}">${escapeHtml(displayName(p))}${p.id >= CUSTOM_ID_START ? ` <em>${t("admAdded")}</em>` : ""}</button>`;
+    function admSection(title, count, body, open) {
+      return `<details class="adm-sec"${open ? " open" : ""}><summary>${title} <span class="adm-n${count ? " on" : ""}">${count}</span></summary><div class="adm-body">${body || `<p class="adm-empty">${t("admNone")}</p>`}</div></details>`;
+    }
+
+    async function renderAdmin() {
+      const key = adminKey();
+      const local = adminLocalLists();
+      let server = null, serverMsg = "";
+      if (key) {
+        try { server = await sb("/rest/v1/rpc/admin_overview", { method: "POST", body: { p_key: key } }); }
+        catch (err) { serverMsg = /404|PGRST202/.test(String(err)) ? t("admNoSql") : /not admin/.test(String(err)) ? t("admBadPw") : t("admLoadFail"); if (/not admin/.test(String(err))) try { sessionStorage.removeItem(ADMIN_KEY); } catch {} }
+      }
+      const login = !server ? `<form class="adm-login" id="admLogin"><p>${serverMsg || t("admLoginHint")}</p><div><input type="password" id="admPw" placeholder="${t("admPw")}" autocomplete="current-password"><button type="submit">${t("admEnter")}</button></div></form>` : "";
+      const reported = server ? server.reported : [];
+      const reports = server ? server.place_reports : [];
+      const errors = server ? server.errors : [];
+      const hidden = reported.filter(c => c.hidden || c.n >= 3), lighter = reported.filter(c => !(c.hidden || c.n >= 3));
+      const commentRow = c => `<div class="adm-row"><div class="adm-main"><b>${escapeHtml(pname(c.place_id))}</b> · ${escapeHtml(c.author)} <span class="adm-sub">${ago(c.created_at)} · ⚑ ${c.n}</span><div>${escapeHtml(c.body)}</div>${c.photo_url ? `<img src="${escapeHtml(c.photo_url)}" alt="">` : ""}</div><div class="adm-act"><button data-act="restore_comment" data-id="${c.id}">${t("admRestore")}</button><button class="danger" data-act="delete_comment" data-id="${c.id}">${t("admDelete")}</button></div></div>`;
+      adminEl.innerHTML = `<div class="admin-panel" role="dialog" aria-label="Admin">
+        <div class="adm-head"><h2>${t("admTitle")}</h2>${server ? `<button type="button" class="adm-out" id="admOut">${t("admLogout")}</button>` : ""}<button type="button" class="adm-close" id="admClose" aria-label="${t("close")}">✕</button></div>
+        ${login}
+        ${server ? admSection(t("admHidden"), hidden.length, hidden.map(commentRow).join(""), hidden.length) : ""}
+        ${server ? admSection(t("admReported"), lighter.length, lighter.map(commentRow).join("")) : ""}
+        ${server ? admSection(t("admFix"), reports.length, reports.map(r => `<div class="adm-row"><div class="adm-main"><button type="button" class="adm-place" data-open="${r.place_id}">${escapeHtml(pname(r.place_id))}</button> <span class="adm-tag">${escapeHtml(KIND_LABEL(r.kind))}</span> <span class="adm-sub">${ago(r.created_at)}</span>${r.note ? `<div>${escapeHtml(r.note)}</div>` : ""}</div><div class="adm-act"><button data-act="resolve_report" data-id="${r.id}">${t("admDone")}</button></div></div>`).join(""), reports.length) : ""}
+        ${admSection(t("admNoPhoto"), local.noPhoto.length, `<div class="adm-chips">${local.noPhoto.map(placeChip).join("")}</div>`)}
+        ${admSection(t("admAutoArt"), local.autoArt.length, `<div class="adm-chips">${local.autoArt.map(p => placeChip(p) + `<span class="adm-sub"> → ${artKeyFor(p)}</span>`).join("")}</div>`, local.autoArt.length)}
+        ${admSection(t("admNoHours"), local.noHours.length, `<div class="adm-chips">${local.noHours.map(placeChip).join("")}</div>`)}
+        ${server ? admSection(t("admErrors"), errors.length, errors.map(e => `<div class="adm-row"><div class="adm-main"><code>${escapeHtml(e.msg)}</code><span class="adm-sub">${escapeHtml(e.src || "")} · ×${e.n} · ${ago(e.last)}</span></div></div>`).join("") + (errors.length ? `<div class="adm-act end"><button data-act="clear_errors" data-id="0">${t("admClear")}</button></div>` : ""), errors.length) : ""}
+      </div>`;
+    }
+    async function openAdmin() {
+      adminEl.hidden = false;
+      document.body.classList.add("admin-open");
+      adminEl.innerHTML = `<div class="admin-panel"><p class="adm-empty">…</p></div>`;
+      await renderAdmin();
+    }
+    function closeAdmin() { adminEl.hidden = true; document.body.classList.remove("admin-open"); }
+    adminEl.addEventListener("click", async e => {
+      if (e.target === adminEl || e.target.closest("#admClose")) return closeAdmin();
+      if (e.target.closest("#admOut")) { try { sessionStorage.removeItem(ADMIN_KEY); } catch {} return renderAdmin(); }
+      const open = e.target.closest("[data-open]");
+      if (open) { closeAdmin(); if (mainEl.classList.contains("gb-mode")) setGuestbook(false); return selectPlace(Number(open.dataset.open)); }
+      const act = e.target.closest("[data-act]");
+      if (act) {
+        if (/delete|clear/.test(act.dataset.act) && !confirm(t("admSure"))) return;
+        act.disabled = true;
+        try { await sb("/rest/v1/rpc/admin_action", { method: "POST", body: { p_key: adminKey(), p_action: act.dataset.act, p_id: Number(act.dataset.id) } }); showToast(t("admDoneToast")); }
+        catch (err) { console.warn(err); showToast(t("tReportFail")); }
+        renderAdmin();
+      }
+    });
+    adminEl.addEventListener("submit", async e => {
+      if (!e.target.closest("#admLogin")) return;
+      e.preventDefault();
+      const pw = document.getElementById("admPw").value;
+      try { sessionStorage.setItem(ADMIN_KEY, pw); } catch {}
+      renderAdmin();
+    });
+    addEventListener("keydown", e => { if (e.key === "Escape" && !adminEl.hidden) closeAdmin(); });
+    document.addEventListener("click", e => { if (e.target.closest(".admin-btn")) openAdmin(); });
+
+    // 하단 보기 아이콘(스티커·도장·갤러리) 위에 한 번만 뜨는 안내 말풍선
+    let viewTipEl = null;
+    function showViewTip(view, text, key) {
+      try { if (localStorage.getItem(key)) return; } catch {}
+      const btn = [...document.querySelectorAll(`.view-btn[data-view="${view}"]`)].find(b => b.offsetParent);
+      if (!btn || viewTipEl) return;
+      try { localStorage.setItem(key, "1"); } catch {}
+      const tip = viewTipEl = document.createElement("div");
+      tip.className = "view-tip";
+      tip.innerHTML = `<span>${escapeHtml(text)}</span><button type="button" aria-label="${t("close")}">✕</button>`;
+      document.body.appendChild(tip);
+      const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2;
+      const left = Math.max(10, Math.min(cx - 26, innerWidth - tip.offsetWidth - 10));
+      tip.style.left = left + "px";
+      tip.style.bottom = innerHeight - r.top + 10 + "px";
+      tip.style.setProperty("--ax", cx - left + "px");
+      requestAnimationFrame(() => tip.classList.add("show"));
+      const close = () => { if (viewTipEl !== tip) return; viewTipEl = null; tip.classList.remove("show"); setTimeout(() => tip.remove(), 260); };
+      tip.querySelector("button").onclick = close;
+      btn.addEventListener("click", close, { once: true });
+      setTimeout(close, 9000);
+    }
+    // 처음 온 사람에게: 갤러리 보기가 있다는 걸 한 번 알려줘요
+    function firstVisitTips() { setTimeout(() => showViewTip("gallery", t("tipGallery"), "melb_tip_gallery_v1"), 1800); }
+
     const COACH_KEY = "melb_sketch_coach_v1";
     function showCoach() {
-      try { if (localStorage.getItem(COACH_KEY)) return; } catch {}
+      try { if (localStorage.getItem(COACH_KEY)) return firstVisitTips(); } catch {}
       if (document.querySelector(".coach-back")) return;
       const back = document.createElement("div");
       back.className = "coach-back";
@@ -8650,6 +8901,7 @@
         if (back.querySelector("#coachNever").checked) { try { localStorage.setItem(COACH_KEY, "1"); } catch {} }
         removeEventListener("resize", place);
         back.classList.add("out"); setTimeout(() => back.remove(), 260);
+        firstVisitTips();
       };
       back.querySelector(".coach-foot button").addEventListener("click", close);
       // 우표 칸을 꾸욱 누르면 도장이 쾅 (체험용, 실제 장소엔 안 찍혀요)

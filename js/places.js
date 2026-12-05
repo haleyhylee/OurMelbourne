@@ -553,6 +553,7 @@ const FAMOUS_IDS = [1, 3, 4, 7, 8, 10, 13, 15, 16, 17, 19, 21, 23, 24, 33, 35, 3
 
 // 위키 사진 대신 직접 고른 사진을 쓰는 장소
 const PLACE_PHOTOS = {
+  150: { url: "photos/upstairs360.jpg", source: "Corner", link: "https://www.corner.inc/place/pQWwz3xcoyDK" },
   100009: { url: "photos/regulars.jpg", source: "Visit Victoria", link: "https://www.visitvictoria.com/regions/melbourne/eat-and-drink/cafes-and-bakeries/vv-regulars" },
   100010: { url: "photos/oko-cafe.jpg", source: "Laura Angelia", link: "https://laurangelia.com/oko-cafe-melbourne/" },
   100005: { url: "photos/secondipity.jpg", source: "Brew Atlas", link: "https://brewatlas.co/melbourne/cafes/secondipity-roasters" },

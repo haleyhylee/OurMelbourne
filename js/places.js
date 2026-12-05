@@ -532,7 +532,8 @@ const POPULAR_ORDER = [
 // 값은 이 날부터 숨겨요
 const RETIRED_PLACES = {
   100: "2022-08-01", // 가지 (Gazi) 폐업
-  96: "2027-01-01"   // 통카 (Tonka) 2026-12-31 마지막 영업
+  96: "2027-01-01",  // 통카 (Tonka) 2026-12-31 마지막 영업
+  120: "2026-12-05"  // 좀 코너 (Jom Corner) 영구 폐업
 };
 
 // 맛집 종류 (한식·일식·중식…): 원래 있던 곳은 직접 정해 두고, 새로 추가된 곳은 태그·설명으로 짐작해요
@@ -743,6 +744,9 @@ const MANUAL_HOURS = {
   100008: "Tu-Su 10:00-18:00", // Bottari
   100009: "Mo-Su 09:00-16:00", // Regulars (Broadsheet)
   100010: "Mo-Fr 07:30-17:00; Sa,Su 08:00-17:00", // Oko Cafe (Laura Angelia)
+  100005: "Mo-Fr 07:00-16:00; Sa,Su 09:00-16:00", // Secondipity (Google)
+  121: "Mo-Su 10:00-21:00", // 퍼 삭 CBD (Google)
+  67: "Mo-Fr 09:00-17:30; Sa 10:00-17:00", // 호프턴 베이크숍 임시 운영, 일 휴무 (Google)
   100011: "We,Th 10:00-14:00; Fr,Sa 10:00-20:00; Su 11:00-15:00", // Big Earle's (Mamma Knows South)
   12: "24/7", // 버크 스트리트 몰 (거리)
   87: "Mo-Th 17:30-21:30; Fr-Su 12:00-14:30,17:30-21:30", // 플로렌티노 (Broadsheet)
@@ -817,6 +821,6 @@ const MANUAL_HOURS = {
 // 문 닫거나 옮긴 곳 (2026년 12월 확인)
 const PLACE_NOTICES = {
   50: { ko: "리노베이션으로 휴관 중이에요. 예약 도서 수령·반납만 돼요.", en: "Closed for renovation. Holds pickup and returns only." },
-  67: { ko: "421 Bourke St 새 티룸은 2026년 말 오픈 예정이에요 (정확한 날짜는 아직 발표 전). 바로 옆 20-22 McKillop St 베이크숍은 지금 열려 있어요.", en: "The new tea rooms at 421 Bourke St open in late 2026 (date not announced yet). The bakeshop next door at 20-22 McKillop St is open now." },
+  67: { ko: "본관(421 Bourke St) 공사 중이라 바로 옆 골목 20-22 McKillop St 베이크숍에서 운영해요. 일요일 휴무.", en: "While the Bourke St tea rooms are renovated, it runs from the Bake Shop next door at 20-22 McKillop St. Closed Sundays." },
   96: { ko: "2026년 12월 31일(목)이 마지막 영업일이에요.", en: "Final service is Thursday 31 December 2026." },
 };

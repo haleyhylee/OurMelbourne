@@ -5623,7 +5623,9 @@
     setTimeout(showCoach, 900);
 
     // 방문자 수: 하루에 한 사람(브라우저)당 1번만 세요 (멜버른 날짜 기준)
-    if (SERVER_ON) {
+    // 검색엔진 로봇·자동 브라우저는 세지 않아요
+    const IS_BOT = navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|kakaotalk-scrap|yeti/i.test(navigator.userAgent);
+    if (SERVER_ON && !IS_BOT) {
       sb("/rest/v1/rpc/log_visit", { method: "POST", body: { p_client: clientId } })
         .then(r => {
           if (!r || r.total == null) return;

@@ -1135,6 +1135,9 @@
     .adm-close, .adm-out { border: 0; background: none; color: var(--brown); cursor: pointer; font: 13px var(--font); }
     .adm-close { font-size: 18px; }
     .adm-out { text-decoration: underline; text-underline-offset: 3px; color: var(--ink-sub); }
+    .adm-claude { display: flex; align-items: center; gap: 12px; background: #F3EADB; border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+    .adm-claude p { margin: 0; flex: 1; font-size: 13px; line-height: 1.45; color: var(--ink-sub); }
+    .adm-claude button { flex: none; border: 1px solid var(--brown); background: var(--brown); color: var(--bg); border-radius: 999px; padding: 8px 16px; font: 600 13px var(--font); cursor: pointer; }
     .adm-login p { margin: 0 0 8px; font-size: 13px; color: var(--ink-sub); }
     .adm-login div { display: flex; gap: 6px; margin-bottom: 14px; }
     .adm-login input { flex: 1; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font: 14px var(--font); background: #FFFFFF; color: var(--brown); }
@@ -1829,9 +1832,9 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <!-- 데이터는 js/ 폴더에 나눠 뒀어요 (고친 뒤엔 ?v= 값을 바꿔야 방문자 브라우저가 새 파일을 받아요) -->
-  <script src="js/art.js?v=20261205b"></script>
-  <script src="js/i18n.js?v=20261205b"></script>
-  <script src="js/places.js?v=20261205b"></script>
+  <script src="js/art.js?v=20261205c"></script>
+  <script src="js/i18n.js?v=20261205c"></script>
+  <script src="js/places.js?v=20261205c"></script>
   <script>
     // =========================================================================
     // [0] 설정
@@ -5392,6 +5395,50 @@
       return `<details class="adm-sec"${open ? " open" : ""}><summary>${title} <span class="adm-n${count ? " on" : ""}">${count}</span></summary><div class="adm-body">${body || `<p class="adm-empty">${t("admNone")}</p>`}</div></details>`;
     }
 
+    // Claude 에게 그대로 붙여넣어 부탁할 수 있게, 관리자 화면 내용을 글로 정리해요
+    let adminReportText = "";
+    function buildAdminReport(server, local) {
+      const L = [], nm = id => { const p = state.places.find(x => x.id === Number(id)); return p ? `${p.name}${p.engName && p.engName !== p.name ? ` (${p.engName})` : ""} [id ${p.id}]` : `[id ${id}]`; };
+      const when = d => d ? new Date(d).toISOString().slice(0, 10) : "";
+      const placeLine = p => `- ${nm(p.id)} · ${p.category} · ${p.address || "주소 없음"}${p.desc ? ` · 설명: ${p.desc}` : ""}`;
+      L.push("OurMelbourne 관리자 페이지 내용이야. 아래 항목들 확인해서 처리해줘.");
+      L.push("(추가된 장소는 썸네일·스티커 그림·영업시간·영어 설명 채우고, 정보 틀림 신고는 확인해서 고치고, 오류는 원인 찾아서 고쳐줘. 끝나면 main 에 배포해줘.)");
+      L.push(`정리한 때: ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC`);
+      if (server) {
+        const reports = server.place_reports || [];
+        L.push("", `## 정보가 틀렸어요 신고 (${reports.length})`);
+        reports.forEach(r => L.push(`- ${nm(r.place_id)} · ${KIND_LABEL(r.kind)}${r.note ? ` · "${r.note}"` : ""} · ${when(r.created_at)} · 신고 번호 ${r.id}`));
+        const rep = server.reported || [];
+        L.push("", `## 신고된 후기 (${rep.length})`);
+        rep.forEach(c => L.push(`- ${nm(c.place_id)} · ${c.author}: "${String(c.body || "").slice(0, 120)}" · 신고 ${c.n}번${c.hidden ? " · 숨김" : ""} · 후기 번호 ${c.id}`));
+        const errs = server.errors || [];
+        L.push("", `## 사이트 오류, 최근 14일 (${errs.length})`);
+        errs.forEach(e => L.push(`- ×${e.n} · ${e.msg}${e.src ? ` · ${e.src}` : ""} · 마지막 ${when(e.last)}`));
+      }
+      const custom = arr => arr.filter(p => p.id >= CUSTOM_ID_START);
+      const cNo = custom(local.noPhoto), cHours = custom(local.noHours);
+      const need = [...new Map([...cNo, ...local.autoArt, ...cHours].map(p => [p.id, p])).values()];
+      L.push("", `## 손봐야 할 추가 장소 (${need.length})`);
+      need.forEach(p => {
+        const miss = [cNo.includes(p) && "썸네일", local.autoArt.includes(p) && "스티커 그림", cHours.includes(p) && "영업시간"].filter(Boolean).join(", ");
+        L.push(`${placeLine(p)} · 필요: ${miss}`);
+      });
+      const bNo = local.noPhoto.filter(p => p.id < CUSTOM_ID_START), bHours = local.noHours.filter(p => p.id < CUSTOM_ID_START);
+      if (bNo.length) L.push("", `## 기본 장소 중 썸네일 없는 곳 (${bNo.length})`, bNo.map(p => nm(p.id)).join(", "));
+      if (bHours.length) L.push("", `## 기본 장소 중 영업시간 직접 입력 안 된 곳 (${bHours.length})`, bHours.map(p => nm(p.id)).join(", "));
+      return L.join("\n");
+    }
+    async function copyText(text) {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+        document.body.appendChild(ta); ta.select();
+        let ok = false; try { ok = document.execCommand("copy"); } catch {}
+        ta.remove(); return ok;
+      }
+    }
+
     async function renderAdmin() {
       const key = adminKey();
       const local = adminLocalLists();
@@ -5405,10 +5452,13 @@
       const reports = server ? server.place_reports : [];
       const errors = server ? server.errors : [];
       const hidden = reported.filter(c => c.hidden || c.n >= 3), lighter = reported.filter(c => !(c.hidden || c.n >= 3));
+      adminReportText = buildAdminReport(server, local);
+      const claudeBox = server ? `<div class="adm-claude"><p>${t("admClaudeHint")}</p><button type="button" id="admCopy">${t("admCopy")}</button></div>` : "";
       const commentRow = c => `<div class="adm-row"><div class="adm-main"><b>${escapeHtml(pname(c.place_id))}</b> · ${escapeHtml(c.author)} <span class="adm-sub">${ago(c.created_at)} · ⚑ ${c.n}</span><div>${escapeHtml(c.body)}</div>${c.photo_url ? `<img src="${escapeHtml(c.photo_url)}" alt="">` : ""}</div><div class="adm-act"><button data-act="restore_comment" data-id="${c.id}">${t("admRestore")}</button><button class="danger" data-act="delete_comment" data-id="${c.id}">${t("admDelete")}</button></div></div>`;
       adminEl.innerHTML = `<div class="admin-panel" role="dialog" aria-label="Admin">
         <div class="adm-head"><h2>${t("admTitle")}</h2>${server ? `<button type="button" class="adm-out" id="admOut">${t("admLogout")}</button>` : ""}<button type="button" class="adm-close" id="admClose" aria-label="${t("close")}">✕</button></div>
         ${login}
+        ${claudeBox}
         ${server ? admSection(t("admHidden"), hidden.length, hidden.map(commentRow).join(""), hidden.length) : ""}
         ${server ? admSection(t("admReported"), lighter.length, lighter.map(commentRow).join("")) : ""}
         ${server ? admSection(t("admFix"), reports.length, reports.map(r => `<div class="adm-row"><div class="adm-main"><button type="button" class="adm-place" data-open="${r.place_id}">${escapeHtml(pname(r.place_id))}</button> <span class="adm-tag">${escapeHtml(KIND_LABEL(r.kind))}</span> <span class="adm-sub">${ago(r.created_at)}</span>${r.note ? `<div>${escapeHtml(r.note)}</div>` : ""}</div><div class="adm-act"><button data-act="resolve_report" data-id="${r.id}">${t("admDone")}</button></div></div>`).join(""), reports.length) : ""}
@@ -5427,6 +5477,7 @@
     function closeAdmin() { adminEl.hidden = true; document.body.classList.remove("admin-open"); }
     adminEl.addEventListener("click", async e => {
       if (e.target === adminEl || e.target.closest("#admClose")) return closeAdmin();
+      if (e.target.closest("#admCopy")) return showToast(await copyText(adminReportText) ? t("admCopied") : t("admCopyFail"));
       if (e.target.closest("#admOut")) { try { sessionStorage.removeItem(ADMIN_KEY); } catch {} return renderAdmin(); }
       const open = e.target.closest("[data-open]");
       if (open) { closeAdmin(); if (mainEl.classList.contains("gb-mode")) setGuestbook(false); return selectPlace(Number(open.dataset.open)); }

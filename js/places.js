@@ -502,7 +502,7 @@ const MORE_PLACES = [
   [146, "food", "bossam", "도시락", "Dosirock", -37.8142, 144.9548, "1/280 King St, Melbourne VIC 3000", "보쌈·족발에 쟁반국수까지 있는 한식 술집. 새벽 2시까지 열어서 늦게 끝난 날 들르기 좋아요.", ["한식", "보쌈", "족발", "야식"]],
   [147, "food", "kimchiBab", "김치앤밥", "Kimchi And Bab", -37.8743, 145.0424, "7 Derby Rd, Caulfield East VIC 3145", "콜필드 역·모나시 대학 근처의 아담한 한식당. 든든한 집밥 한 끼 먹기 좋아요.", ["한식", "덮밥", "혼밥"]],
   [148, "food", "gukbap", "이선생 국밥", "Mr Lee's Gukbap", -37.813, 144.9567, "1/535 Little Lonsdale St, Melbourne VIC 3000", "뽀얀 돼지국밥과 순대를 파는 국밥집. 추운 날 뜨끈한 국물 한 그릇이 생각날 때 딱이에요.", ["한식", "국밥", "순대", "혼밥"]],
-  [149, "food", "tteokbokki", "야미야미", "Yami Yami", -37.8124, 144.9595, "Shop 3/398 Lonsdale St, Melbourne VIC 3000", "한식과 일식을 함께 파는 캐주얼 식당. 분식부터 덮밥까지 메뉴가 다양해요.", ["한식", "분식", "혼밥"]],
+  [149, "food", "tteokbokki", "야미야미", "Yami Yami", -37.88475, 145.05745, "21B Koornang Rd, Carnegie VIC 3163", "한식과 일식을 함께 파는 캐주얼 식당. 분식부터 덮밥까지 메뉴가 다양해요.", ["한식", "분식", "혼밥"]],
   [150, "food", "gamjatang", "업스테어스 360", "Upstairs360", -37.8098, 144.9605, "Level 1/360 La Trobe St, Melbourne VIC 3000", "라 트로브 거리 2층의 한식 술집. 매운 무뼈닭발·감자탕·아귀찜에 소주 한잔하기 좋아요.", ["한식", "감자탕", "닭발", "술집"]],
   [151, "food", "jjamppong", "박봉숙 시티", "ParkBongSook City", -37.8137, 144.9559, "552 Lonsdale St, Melbourne VIC 3000", "시드니에서 온 한식 주점. 차돌짬뽕과 해물파전이 유명하고 새벽 1시까지 열어요.", ["한식", "짬뽕", "파전", "술집"]],
   [152, "food", "kbbq", "서울가든", "Seoul Garden", -37.8141, 144.9387, "440 Docklands Dr, Docklands VIC 3008", "도클랜즈의 한국식 BBQ 뷔페. 고기와 반찬을 마음껏 가져다 구워 먹을 수 있어 여럿이 가기 좋아요.", ["한식", "고기", "뷔페", "단체"]],
@@ -553,9 +553,12 @@ const FAMOUS_IDS = [1, 3, 4, 7, 8, 10, 13, 15, 16, 17, 19, 21, 23, 24, 33, 35, 3
 
 // 위키 사진 대신 직접 고른 사진을 쓰는 장소
 const PLACE_PHOTOS = {
-  100009: { url: "photos/regulars.jpg", source: "Google Maps", link: "https://share.google/mtkWKpModOc1z1IWQ" },
-  100010: { url: "photos/oko-cafe.jpg", source: "Google Maps", link: "https://share.google/FYQAVz5FnfagYS6Ha" },
-  100005: { url: "photos/secondipity.jpg", source: "Google Maps", link: "https://share.google/OFOse9fxkwSNhPcfJ" },
+  100009: { url: "photos/regulars.jpg", source: "Visit Victoria", link: "https://www.visitvictoria.com/regions/melbourne/eat-and-drink/cafes-and-bakeries/vv-regulars" },
+  100010: { url: "photos/oko-cafe.jpg", source: "Laura Angelia", link: "https://laurangelia.com/oko-cafe-melbourne/" },
+  100005: { url: "photos/secondipity.jpg", source: "Brew Atlas", link: "https://brewatlas.co/melbourne/cafes/secondipity-roasters" },
+  147: { url: "photos/kimchi-and-bab.jpg", source: "Yelp", link: "https://m.yelp.com/biz/kimchi-and-bab-caulfield-east" },
+  149: { url: "photos/yami-yami.jpg", source: "MyFoodOrder", link: "https://myfoodorder.com.au/dt_listing/yami-yami-carnegie/" },
+  154: { url: "photos/guljak-rhapsody.jpg", source: "OpenTable", link: "https://www.opentable.com/r/guljak-rhapsody-kew" },
   100011: { url: "photos/big-earles.jpg", source: "Mamma Knows South", link: "https://mammaknowssouth.com.au/eats-1/big-earles-roadhouse-bbq-port-melbourne" },
   100002: { url: "photos/the-flour.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/the-flour-melbourne" },
   100003: { url: "photos/phined-coffee.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/phined-coffee" },
@@ -738,6 +741,7 @@ const MANUAL_HOURS = {
   100007: "Tu,Th-Su 08:00-16:30; We 08:00-15:30", // Passages Coffee
   100008: "Tu-Su 10:00-18:00", // Bottari
   100009: "Mo-Su 09:00-16:00", // Regulars (Broadsheet)
+  100010: "Mo-Fr 07:30-17:00; Sa,Su 08:00-17:00", // Oko Cafe (Laura Angelia)
   100011: "We,Th 10:00-14:00; Fr,Sa 10:00-20:00; Su 11:00-15:00", // Big Earle's (Mamma Knows South)
   12: "24/7", // 버크 스트리트 몰 (거리)
   87: "Mo-Th 17:30-21:30; Fr-Su 12:00-14:30,17:30-21:30", // 플로렌티노 (Broadsheet)

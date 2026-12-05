@@ -4662,7 +4662,7 @@
 
       let results = [];
       try {
-        results = GOOGLE_MAPS_API_KEY ? await searchGoogle(query) : await searchFree(query);
+        results = GOOGLE_MAPS_API_KEY ? await searchGoogle(query).catch(err => (console.warn("구글 검색 실패, 무료 검색으로", err), searchFree(query))) : await searchFree(query);
       } catch (err) {
         console.warn("장소 검색 실패", err);
       }
@@ -4737,7 +4737,7 @@
       const tries = [base, base.replace(/^\d+[a-z]?\s*\/\s*/i, ""), base.replace(/^[^,]*&[^,]*?(\b[\w' ]+\b(st|street|ln|lane|rd|road|pde|parade|ave|avenue|pl|place)\b)/i, "$1")];
       for (const q of [...new Set(tries)].filter(Boolean)) {
         try {
-          if (GOOGLE_MAPS_API_KEY) { const g = await searchGoogle(q); if (g[0]) return g[0]; continue; }
+          if (GOOGLE_MAPS_API_KEY) { const g = await searchGoogle(q).catch(() => null); if (g && g[0]) return g[0]; if (g) continue; }
           const params = new URLSearchParams({ q, format: "jsonv2", limit: "1", countrycodes: "au", viewbox: "143.8,-37.45,145.75,-38.75", bounded: "1", "accept-language": "en" });
           const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
           if (!res.ok) continue;

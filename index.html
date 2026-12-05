@@ -581,8 +581,8 @@
 
     /* 지도 핀: position 은 지도 라이브러리(absolute)에 맡겨요 */
     .map-pin { width: 18px; height: 25px; cursor: pointer; z-index: 2; }
-    .map-pin svg { display: block; transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .map-pin:hover svg, .map-pin.active svg { transform: scale(1.35); }
+    .map-pin svg { display: block; transform-origin: 50% 100%; transform: scale(var(--pk, 1)); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .map-pin:hover svg, .map-pin.active svg { transform: scale(calc(var(--pk, 1) * 1.35)); }
 
     .pin-label {
       position: absolute;
@@ -615,7 +615,7 @@
 
     /* 저장한 곳은 핀 윗부분이 하트 모양인 하트핀 */
     .map-pin.in-course { z-index: 4 !important; } /* 내 여정 장소는 다른 핀에 안 가려지게 */
-    .map-pin.in-course svg { transform: scale(1.3); }
+    .map-pin.in-course svg { transform: scale(calc(var(--pk, 1) * 1.3)); }
     .map-pin.in-course .pin-order { top: -15px; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; border-radius: 50%; font-size: 11px; font-weight: 700; border: 2px solid var(--bg); box-shadow: 0 1px 3px rgba(101,45,23,.35); }
     .map-pin.in-course .pin-label { font-weight: 700; }
     /* 내 여정 창을 열면 여정에 없는 핀은 흐리게 */
@@ -950,7 +950,8 @@
     @keyframes reviewIn { to { opacity: 1; transform: none; } }
     .review-card .rc-photo { width: 128px; height: 128px; padding: 7px; background: #FFFFFF; border-radius: 16px; box-shadow: 0 6px 18px rgba(101, 45, 23, 0.16); }
     .review-card .rc-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; display: block; }
-    .review-card .rc-bubble { background: #FFFFFF; color: var(--brown); border-radius: 14px; padding: 8px 13px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 6px 18px rgba(101, 45, 23, 0.14); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .review-card .rc-bubble { background: #FFFFFF; color: var(--brown); border-radius: 14px; padding: 8px 13px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 6px 18px rgba(101, 45, 23, 0.14); }
+    .review-card .rc-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .review-card .rc-bubble b { font-weight: 400; color: var(--ink-sub); margin-right: 4px; position: relative; top: 2px; }
     @media (max-width: 760px) { .review-float { display: none; } }
     .report-btn { border: none; background: none; padding: 0 0 0 6px; color: var(--ink-sub); opacity: 0.5; cursor: pointer; font-size: 11px; }
@@ -1519,7 +1520,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6.5" stroke="#652D17" stroke-width="1.8"/><path d="M15.5 15.5L20 20" stroke="#652D17" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <button class="icon-btn lang-switch" id="langSwitch" title="한국어로 보기" aria-label="한국어로 보기"><svg width="19" height="19" viewBox="0 0 1200 1200" fill="none" stroke="#652D17" stroke-width="87" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M375 1005A462 462 0 1 0 193 825L142 1030Q134 1066 170 1057Z"/><path d="M337 810L462 490L587 810M400 712H525"/><path d="M512 362H662V425Q662 488 612 530M787 362V687M787 487H862"/></svg></button>
+        <button class="icon-btn lang-switch" id="langSwitch" title="한국어로 보기" aria-label="한국어로 보기"><svg width="20" height="20" viewBox="300 286 600 600" fill="none" stroke="#652D17" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M337 810L462 490L587 810M400 712H525"/><path d="M512 362H662V425Q662 488 612 530M787 362V687M787 487H862"/></svg></button>
         <button class="icon-btn" id="guestbookBtn" data-i18n-title="guestbook" title="Guestbook">
           <svg width="19" height="19" viewBox="0 0 22 22" fill="none"><path d="M4.5 4.5h13a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H10l-4 3.2V16.5H4.5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" stroke="#652D17" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 9.2h8M7 12.2h5" stroke="#652D17" stroke-width="1.6" stroke-linecap="round"/></svg>
         </button>
@@ -1607,7 +1608,7 @@
         <div class="view-toggle" role="group" aria-label="View">
           <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
           <button type="button" class="view-btn" data-view="stamp" data-i18n-title="viewStamp" title="Stamped places"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.6" r="2.6"/><path d="M8.6 7.2 8.1 11h3.8l-.5-3.8"/><rect x="3.5" y="11" width="13" height="3.6" rx="1.2"/><path d="M4.5 17.6h11"/></svg></button>
-          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
+          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 2.8h7M5.2 5.5h11.6"/><rect x="3" y="8.2" width="16" height="11.6" rx="3.6"/><path d="M3.4 16.4c2.2-2.6 4.3-2.6 6.6-.6s4.4 1.6 8.6-2"/><circle cx="7.6" cy="11.6" r="1.2"/></svg></button>
         </div>
       </section>
 
@@ -1677,7 +1678,7 @@
       <div class="view-toggle footer-views" role="group" aria-label="View">
         <button type="button" class="view-btn" data-view="sticker" data-i18n-title="viewSticker" title="Sticker view"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="2" width="7" height="7" rx="3" fill="currentColor"/><rect x="2" y="11" width="7" height="7" rx="3" fill="currentColor"/><rect x="11" y="11" width="7" height="7" rx="3" fill="currentColor"/></svg></button>
         <button type="button" class="view-btn" data-view="stamp" data-i18n-title="viewStamp" title="Stamped places"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.6" r="2.6"/><path d="M8.6 7.2 8.1 11h3.8l-.5-3.8"/><rect x="3.5" y="11" width="13" height="3.6" rx="1.2"/><path d="M4.5 17.6h11"/></svg></button>
-          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9.5c2-1.6 3.8-1.6 5.6-.2M3.5 16.5l4.6-4.3 3.6 3.1 2.6-2.2 4.2 3.6"/><circle cx="14.6" cy="8.4" r="1.5"/></svg></button>
+          <button type="button" class="view-btn" data-view="gallery" data-i18n-title="viewGallery" title="Photo view"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7.5 2.8h7M5.2 5.5h11.6"/><rect x="3" y="8.2" width="16" height="11.6" rx="3.6"/><path d="M3.4 16.4c2.2-2.6 4.3-2.6 6.6-.6s4.4 1.6 8.6-2"/><circle cx="7.6" cy="11.6" r="1.2"/></svg></button>
       </div>
       <div class="footer-right">
         <button class="pill solid" id="openAddModalBtn">+&nbsp; <span data-i18n="addSite">Add Site</span></button>
@@ -1757,8 +1758,6 @@
             </div>
           </div>
         </div>
-
-        <label class="art-request"><input type="checkbox" id="artRequest" /> <span><span data-i18n="fArtReq">Ask for a hand-drawn picture</span> <span class="form-hint" data-i18n="fArtReqHint">it can take a few days</span></span></label>
 
         <button type="submit" class="btn dark" style="padding:12px;font-size:14px;" data-i18n="submitPlace">Add to the map</button>
       </form>
@@ -4799,6 +4798,7 @@
     // 사람들이 추가한 장소: 이름·설명·태그의 낱말로 어울리는 그림을 골라요 (위에서부터 먼저 맞는 것)
     const ART_GUESS = [
       [/karaoke|노래방|코인노래|\bktv\b/, "karaoke"], [/christmas|xmas|크리스마스|성탄|트리 ?점등/, "xmasTree"],
+      [/bossam|jokbal|보쌈|족발/, "bossam"], [/gukbap|국밥|순대국|sundae/, "gukbap"], [/tteok-?bokki|topokki|떡볶이|분식/, "tteokbokki"], [/gamjatang|감자탕|뼈해장국|닭발/, "gamjatang"], [/jjamppong|짬뽕|짜장|jajang|중국집/, "jjamppong"], [/bulgogi|불고기|돌솥/, "dolsotBulgogi"], [/brisket|우삼겹|차돌/, "wooSamgyup"], [/kimchi|김치|덮밥|도시락/, "kimchiBab"], [/charcoal|숯불/, "charcoalGrill"],
       [/fried chicken|\bchicken\b|치킨|닭강정|후라이드|양념치킨/, "friedChicken"], [/korean bbq|k-?bbq|삼겹|갈비|한우|숯불|고깃집|고기집/, "kbbq"],
       [/bibimbap|비빔밥|한식|korean/, "bibimbap"], [/fish (and|&|n) chips|피시 ?앤 ?칩스|피쉬 ?앤 ?칩스/, "fishChips"], [/banh ?mi|반미/, "banhMi"],
       [/hot ?pot|shabu|훠궈|샤브|마라탕/, "hotpot"], [/meat pie|\bpies?\b|미트 ?파이/, "meatPie"], [/\bpoke\b|salad|샐러드|포케|비건|vegan/, "poke"],
@@ -4851,15 +4851,26 @@
     const CATEGORY_POOL = { cafe: CAFE_POOL, food: FOOD_POOL, shop: SHOP_POOL };
     // 풍경 그림(노을·포토스팟·다리·트리)은 명소일 때만 써요. 카페·맛집·상점은 원래 그림으로
     const SCENIC = new Set(["sunset", "photoSpot", "yarraBridge", "xmasTree"]);
-    const cafePick = place => CAFE_POOL[Math.abs(Number(place.id) || 0) % CAFE_POOL.length];
+    // 카페에 어울리는 그림 (음료·빵·디저트). 그 밖의 음식 그림은 맛집(Eats)에만 써요
+    const CAFE_OK = new Set([...CAFE_POOL, "coffee", "beans", "hotChoc", "matcha", "teapot", "bubbleTea", "sourdough", "lune", "cake", "donut", "gelato", "pancakes", "bagel", "avoToast", "kayaToast", "melonBingsu", "cannoli", "pancakeCream", "croqueMadame", "rosettaCup"]);
+    const NIGHT_OK = new Set(["cocktail", "wine", "jazzBar", "club", "djDeck", "karaoke"]);
+    const FOOD_ONLY = new Set(ART_GUESS.map(([, k]) => k).filter(k => k && k[0] !== "@" && !CAFE_OK.has(k) && !NIGHT_OK.has(k) && (FOOD_POOL.includes(k) || /^(friedChicken|kbbq|bibimbap|fishChips|banhMi|hotpot|meatPie|poke|padThai|xlb|dumpling|pizza|burger|taco|ramen|sushi|noodleBowl|pasta|curry|souvlaki|paella|lobsterRoll|scallop|duck|steak|restaurant|bossam|gukbap|tteokbokki|gamjatang|jjamppong|dolsotBulgogi|wooSamgyup|kimchiBab|charcoalGrill)$/.test(k))));
+    // 같은 종류로 추가된 장소 중 몇 번째인지 → 그림을 골고루 돌려 써요 (늘 같은 장소엔 같은 그림)
+    const poolPick = (place, pool) => {
+      const rank = state.places.filter(p => p.id >= CUSTOM_ID_START && p.id < place.id && p.category === place.category && !ART[p.art]).length;
+      return pool[rank % pool.length];
+    };
+    const cafePick = place => poolPick(place, CAFE_POOL);
     function artKeyFor(place) {
       if (ART[place.art]) return place.art;
       if (place.id >= CUSTOM_ID_START) {
-        const g = guessArt(place);
+        let g = guessArt(place);
+        if (g && FOOD_ONLY.has(g) && place.category !== "food") g = null; // 음식 그림은 맛집에만
+        if (place.category === "cafe" && g && g !== "@cafe" && !CAFE_OK.has(g) && !NIGHT_OK.has(g)) g = null;
         if (g === "@cafe" || (!g && place.category === "cafe")) return cafePick(place);
         if (SCENIC.has(g) && place.category !== "attraction") return (CATEGORY_POOL[place.category] || [])[Math.abs(Number(place.id) || 0) % ((CATEGORY_POOL[place.category] || []).length || 1)] || (CATEGORIES[place.category] || CATEGORIES.attraction).art;
-        if (!g && place.category === "food") return FOOD_POOL[Math.abs(Number(place.id) || 0) % FOOD_POOL.length];
-        if (!g && place.category === "shop") return SHOP_POOL[Math.abs(Number(place.id) || 0) % SHOP_POOL.length];
+        if (!g && place.category === "food") return poolPick(place, FOOD_POOL);
+        if (!g && place.category === "shop") return poolPick(place, SHOP_POOL);
         if (g && ART[g]) return g;
       }
       return (CATEGORIES[place.category] || CATEGORIES.attraction).art;
@@ -4872,7 +4883,10 @@
       const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
       if (sat < 0.2 || l > 0.9 || l < 0.12) return hex;
       let h = d === 0 ? 0 : mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
-      h = ((h * 60 + deg) % 360 + 360) % 360;
+      h = (h * 60 + 360) % 360;
+      // 음식·카페: 커피·빵·고기 같은 갈색/베이지(주황~노랑 계열)는 그대로 두고 컵·접시·장식 색만 바꿔요 (초록 커피 방지)
+      if (avoidBlue && h >= 12 && h <= 55) return hex;
+      h = (h + deg + 360) % 360;
       // 음식·카페는 파랑·하늘·보라가 되면 맛없어 보여서 반대쪽(따뜻한 색)으로 보내요
       if (avoidBlue && h > 160 && h < 300) h = (h + 180) % 360;
       // 사이트 그림처럼 부드럽게: 채도는 낮추고 너무 어두운/밝은 건 가운데로
@@ -4892,6 +4906,7 @@
         // 직접 추가한 장소: 같은 그림을 쓰는 추가 장소 중 몇 번째인지에 따라 색을 조금씩(±35°, ±70°…) 돌려서 겹치지 않게 해요
         // 처음엔 살짝만 바꿔서 피자는 피자처럼 보이고, 같은 그림이 많아질수록 더 많이 바꿔요
         const rank = state.places.filter(p => p.id >= CUSTOM_ID_START && p.id < place.id && artKeyFor(p) === key).length;
+        if (rank === 0) return svg.replace(/(<svg[^>]*>)/, '$1<g filter="url(#crayon)">').replace(/<\/svg>\s*$/, "</g></svg>"); // 처음 쓰는 그림은 원래 색 그대로
         const step = Math.floor(rank / 2) + 1;
         const deg = ((rank % 2 ? -1 : 1) * (step * 35 + Math.floor(rank / 10) * 11) % 360 + 360) % 360;
         const food = place.category === "food" || place.category === "cafe";
@@ -5051,7 +5066,7 @@
       [51, "library", "books", "라이브러리 앳 더 독", "Library at The Dock", -37.8206, 144.9418, "107 Victoria Harbour Promenade, Docklands VIC 3008", "항구가 보이는 친환경 목조 도서관.", ["뷰맛집", "공부하기좋음", "조용함", "메이커스페이스", "3D프린터"]],
       [52, "library", "books", "베일리우 도서관", "Baillieu Library", -37.7984, 144.9594, "University of Melbourne, Parkville VIC 3010", "멜버른 대학교 중앙 도서관. 희귀본 전시가 열리기도 해요.", ["캠퍼스", "공부하기좋음"]],
       [53, "library", "books", "캐슬린 사임 도서관", "Kathleen Syme Library", -37.7997, 144.9677, "251 Faraday St, Carlton VIC 3053", "라이곤 스트리트 옆의 밝고 깔끔한 동네 도서관.", ["공부하기좋음", "조용함", "무료와이파이", "메이커스페이스", "3D프린터"]],
-      [134, "library", "openBook", "남 응가르구 도서관", "narrm ngarrgu Library", -37.8078, 144.9585, "141 Therry St, Melbourne VIC 3000", "퀸 빅토리아 마켓 옆에 새로 생긴 큰 시립 도서관. 통창 아래 자리가 넓어요.", ["공부하기좋음", "무료와이파이", "새로생김", "메이커스페이스", "3D프린터"]],
+      [134, "library", "openBook", "남 나르구 도서관", "narrm ngarrgu Library", -37.8078, 144.9585, "141 Therry St, Melbourne VIC 3000", "퀸 빅토리아 마켓 옆에 새로 생긴 큰 시립 도서관. 통창 아래 자리가 넓어요.", ["공부하기좋음", "무료와이파이", "새로생김", "메이커스페이스", "3D프린터"]],
       [135, "library", "books", "노스 멜버른 도서관", "North Melbourne Library", -37.8024, 144.9468, "66 Errol St, North Melbourne VIC 3051", "에롤 스트리트의 아늑한 동네 도서관. 조용히 공부하기 좋아요.", ["공부하기좋음", "조용함", "무료와이파이"]],
       [136, "library", "books", "리틀 라이브러리", "The Little Library (Melbourne Central)", -37.8104, 144.9634, "Melbourne Central, Cnr La Trobe & Swanston St, Melbourne VIC 3000", "멜버른 센트럴 안 작은 책 교환 서가. 책 한 권 놓고 한 권 가져가요.", ["책교환", "무료", "쇼핑하다가"]],
       [137, "attraction", "openBook", "주립 도서관 앞마당", "State Library Forecourt", -37.8102, 144.9649, "328 Swanston St, Melbourne VIC 3000", "도서관 앞 잔디 마당. 계단에 앉아 쉬거나 책 읽는 사람들로 가득해요.", ["잔디", "쉬어가기", "피크닉"]],
@@ -6269,13 +6284,18 @@
       });
 
       map.on("zoom", updateZoomClass);
+      updateZoomClass();
     } catch (err) {
       console.error(err);
       document.getElementById("mapError").style.display = "flex";
     }
 
     function updateZoomClass() {
-      if (map) mapFrame.classList.toggle("zoom-far", map.getZoom() < 16);
+      if (!map) return;
+      const z = map.getZoom();
+      mapFrame.classList.toggle("zoom-far", z < 16);
+      // 지도를 멀리 볼수록 핀도 같이 작아져요 (15 이상은 원래 크기, 멀어질수록 최소 0.5배까지)
+      mapFrame.style.setProperty("--pk", Math.max(0.5, Math.min(1, 1 - (15 - z) * 0.14)).toFixed(3));
     }
 
     const TREE_SVGS = [
@@ -6998,8 +7018,7 @@
         <div class="place-hours" id="placeHours"></div>
         ${state.home ? (() => { const leg = estimateLeg(state.home, place); return `<div class="place-home"><span style="width:14px;text-align:center">🏠</span>${t("fromHome")} · ${leg.icon} ${t("legTime", leg.min)}</div>`; })() : ""}
 
-        <p class="place-desc">${escapeHtml(descFor(place))}</p>
-        ${place.artRequest && !PLACE_ART[place.id] ? `<div class="art-pending">${t("artPending")}</div>` : ""}
+        <p class="place-desc">${place.id >= CUSTOM_ID_START && !EN_DESC[place.id] ? trHtml(place.desc || "") : escapeHtml(descFor(place))}</p>
         ${tipFor(place) ? `<div class="place-tip"><strong>${t("tip")}</strong> · ${escapeHtml(tipFor(place))}</div>` : ""}
 
         ${(place.tags || []).length ? `<div class="tag-list">${[...new Set(place.tags.map(tagLabel))].map(l => `<button class="tag-bubble" data-tag="${escapeHtml(l)}">#${escapeHtml(l)}</button>`).join("")}</div>` : ""}
@@ -7484,7 +7503,7 @@
       reviewFloat.innerHTML = items.slice().reverse().map((c, i) => `
         <div class="review-card" style="animation-delay:${0.15 + (items.length - 1 - i) * 0.08}s">
           ${c.photo ? `<div class="rc-photo"><img src="${c.photo}" alt="" /></div>` : ""}
-          <div class="rc-bubble">${trHtml(c.text)}</div>
+          <div class="rc-bubble"><div class="rc-text">${trHtml(c.text)}</div></div>
         </div>`).join("");
       autoTr(reviewFloat);
       requestAnimationFrame(() => {
@@ -8327,7 +8346,7 @@
       if (engName === name) engName = "";
       const newPlace = {
         id: maxId + 1, name, engName, category, lat, lng,
-        address: addressInput.value.trim(), desc, tip: "", tags: [...draftTags], artRequest: document.getElementById("artRequest").checked
+        address: addressInput.value.trim(), desc, tip: "", tags: [...draftTags], artRequest: false
       };
 
       let added = newPlace;

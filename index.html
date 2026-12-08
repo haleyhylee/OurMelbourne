@@ -1528,13 +1528,11 @@
       .dir-row .share-btn { width: 40px; }
     }
   </style>
-  <!-- Vercel 방문 통계: vercel.app 주소로 들어왔을 때만 켜져요 (github.io 에는 이 파일이 없어요) -->
+  <!-- Vercel Web Analytics -->
   <script>
-    if (/\.vercel\.app$/.test(location.hostname)) {
-      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-      const s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
-    }
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <!-- 크레용 질감 필터 (모든 스티커 그림에 적용) -->

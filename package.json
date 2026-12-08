@@ -1,0 +1,20 @@
+{
+  "name": "ourmelbourne",
+  "version": "1.0.0",
+  "description": "A travel guide for Melbourne lovers, on a hand-drawn map",
+  "main": "index.html",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "melbourne",
+    "travel",
+    "map",
+    "guide"
+  ],
+  "author": "haleyhylee",
+  "license": "ISC",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}

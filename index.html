@@ -1832,9 +1832,9 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <!-- 데이터는 js/ 폴더에 나눠 뒀어요 (고친 뒤엔 ?v= 값을 바꿔야 방문자 브라우저가 새 파일을 받아요) -->
-  <script src="js/art.js?v=20261208a"></script>
-  <script src="js/i18n.js?v=20261208a"></script>
-  <script src="js/places.js?v=20261208a"></script>
+  <script src="js/art.js?v=20261208c"></script>
+  <script src="js/i18n.js?v=20261208c"></script>
+  <script src="js/places.js?v=20261208c"></script>
   <script>
     // =========================================================================
     // [0] 설정
@@ -5012,14 +5012,24 @@
 
     let savingPlace = false;
     const normName = str => (str || "").toLowerCase().normalize("NFKC").replace(/^the\s+/, "").replace(/[\s'’".,·&()\-–—!?]/g, "");
+    // "Albert Park" 와 "Albert Park Lake" 처럼 흔한 꼬리말만 다른 이름도 같은 곳으로 봐요
+    const GENERIC_WORDS = /\b(lake|lakes|gardens?|reserve|park ?lands|beach|pier|cafe|café|coffee|roasters?|restaurant|bar|kitchen|eatery|bakery|melbourne|cbd|vic|victoria|australia|city|store|shop|branch)\b|(호수|공원|정원|해변|카페|커피|식당|레스토랑|베이커리|멜버른|시티점|본점|점)$/gi;
+    const coreName = str => normName((str || "").toLowerCase().replace(GENERIC_WORDS, " "));
     function findDuplicatePlace(names, lat, lng) {
       const mine = names.map(normName).filter(n => n.length >= 2);
+      const mineCore = names.map(coreName).filter(n => n.length >= 4);
       if (!mine.length) return null;
       return state.places.find(p => {
+        if (isRetired(p.id)) return false;
         const theirs = [p.name, p.engName].map(normName).filter(n => n.length >= 2);
         if (theirs.some(n => mine.includes(n))) return true;
-        const near = distanceKm(lat, lng, p.lat, p.lng) < 0.04;
-        return near && theirs.some(n => mine.some(m => n.length >= 3 && m.length >= 3 && (n.includes(m) || m.includes(n))));
+        const km = distanceKm(lat, lng, p.lat, p.lng);
+        if (km < 0.04 && theirs.some(n => mine.some(m => n.length >= 3 && m.length >= 3 && (n.includes(m) || m.includes(n))))) return true;
+        // 꼬리말을 뺀 이름이 똑같으면 명소는 3km, 가게는 300m 안이면 같은 곳. 한쪽이 다른 쪽을 품는 정도면 150m 안일 때만
+        const theirCore = [p.name, p.engName].map(coreName).filter(n => n.length >= 4);
+        const same = theirCore.some(n => mineCore.includes(n));
+        if (same && km < (p.category === "attraction" ? 3 : 0.3)) return true;
+        return km < 0.15 && theirCore.some(n => mineCore.some(m => n.includes(m) || m.includes(n)));
       }) || null;
     }
 
@@ -5402,7 +5412,8 @@
       const noPhoto = all.filter(p => !PLACE_PHOTOS[p.id] && !visitorPhoto(p.id) && (p.id >= CUSTOM_ID_START || ["food", "cafe", "shop"].includes(p.category)));
       const autoArt = custom.filter(p => !PLACE_ART[p.id] && !ART[p.art]);
       const noHours = all.filter(p => ["food", "cafe", "shop"].includes(p.category) && !MANUAL_HOURS[p.id]);
-      return { noPhoto, autoArt, noHours };
+      const customAll = state.places.filter(p => p.id >= CUSTOM_ID_START).sort((x, y) => y.id - x.id);
+      return { noPhoto, autoArt, noHours, custom: customAll };
     }
     const placeChip = p => `<button type="button" class="adm-place" data-open="${p.id}">${escapeHtml(displayName(p))}${p.id >= CUSTOM_ID_START ? ` <em>${t("admAdded")}</em>` : ""}</button>`;
     function admSection(title, count, body, open) {
@@ -5479,6 +5490,7 @@
         ${admSection(t("admNoPhoto"), local.noPhoto.length, `<div class="adm-chips">${local.noPhoto.map(placeChip).join("")}</div>`)}
         ${admSection(t("admAutoArt"), local.autoArt.length, `<div class="adm-chips">${local.autoArt.map(p => placeChip(p) + `<span class="adm-sub"> → ${artKeyFor(p)}</span>`).join("")}</div>`, local.autoArt.length)}
         ${admSection(t("admNoHours"), local.noHours.length, `<div class="adm-chips">${local.noHours.map(placeChip).join("")}</div>`)}
+        ${server ? admSection(t("admCustom"), local.custom.length, local.custom.map(p => `<div class="adm-row"><div class="adm-main"><button type="button" class="adm-place" data-open="${p.id}">${escapeHtml(displayName(p))}</button> <span class="adm-sub">${escapeHtml(p.address || "")}${isRetired(p.id) ? ` · ${t("admHiddenTag")}` : ""}</span></div><div class="adm-act"><button class="danger" data-act="delete_place" data-id="${p.id}">${t("admDelete")}</button></div></div>`).join("")) : ""}
         ${server ? admSection(t("admErrors"), errors.length, errors.map(e => `<div class="adm-row"><div class="adm-main"><code>${escapeHtml(e.msg)}</code><span class="adm-sub">${escapeHtml(e.src || "")} · ×${e.n} · ${ago(e.last)}</span></div></div>`).join("") + (errors.length ? `<div class="adm-act end"><button data-act="clear_errors" data-id="0">${t("admClear")}</button></div>` : ""), errors.length) : ""}
       </div>`;
     }

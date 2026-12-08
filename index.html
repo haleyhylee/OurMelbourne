@@ -1847,7 +1847,9 @@
     // [0] 설정
     // =========================================================================
     // 구글 장소 검색을 쓰려면 Google Cloud 의 "Places API (New)" 키를 넣으세요. 비워두면 무료 OpenStreetMap 검색을 써요.
-    const GOOGLE_MAPS_API_KEY = "AIzaSyB02kNgLzlWvh8SVDz0I6D1X4qs6SeYHIA"; // 웹사이트 제한 걸린 공개용 키 (Places API New)
+    // 구글 장소 API 는 우리 Vercel 서버(api/places.js)를 거쳐서 불러요. API 키는 서버에만 있고 이 페이지엔 없어요
+    const PLACES_API = "https://ourmelbourne.vercel.app/api/places";
+    const GOOGLE_ON = true;
 
     // =========================================================================
     // [1] 스티커 그림 (크레용 질감은 #crayon 필터가 입혀요)
@@ -3379,7 +3381,7 @@
       delete bannerPhoto.dataset.placeId;
     }
 
-    // ---- 구글 장소 사진 (GOOGLE_MAPS_API_KEY 가 있을 때만) ----
+    // ---- 구글 장소 사진 (우리 서버를 거쳐서) ----
     const drawerBanner = document.getElementById("drawerBanner");
     const bannerPhoto = document.getElementById("bannerPhoto");
     const photoCredit = document.getElementById("photoCredit");
@@ -3401,24 +3403,16 @@
       return out.join("; ");
     }
     function googleInfo(place) {
-      if (!GOOGLE_MAPS_API_KEY || place.id < CUSTOM_ID_START) return Promise.resolve(null);
+      if (!GOOGLE_ON || place.id < CUSTOM_ID_START) return Promise.resolve(null);
       const c = gCache[place.id];
       if (c && Date.now() - c.at < 14 * 86400000) return Promise.resolve(c);
       if (gWait.has(place.id)) return gWait.get(place.id);
       const req = (async () => {
-        const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "X-Goog-Api-Key": GOOGLE_MAPS_API_KEY, "X-Goog-FieldMask": "places.photos,places.regularOpeningHours" },
-          body: JSON.stringify({
-            textQuery: `${place.engName || place.name}, ${place.address || "Melbourne"}`,
-            maxResultCount: 1,
-            locationBias: { circle: { center: { latitude: place.lat, longitude: place.lng }, radius: 300 } }
-          })
-        });
-        if (!res.ok) throw new Error(`Google ${res.status}`);
-        const p = (await res.json()).places?.[0] || {};
-        const photo = p.photos?.[0], author = photo?.authorAttributions?.[0];
-        const info = { at: Date.now(), photo: photo ? photo.name : null, author: author?.displayName || "", authorUri: author?.uri || "", hours: googleHoursToOsm(p.regularOpeningHours) };
+        const qs = new URLSearchParams({ action: "info", q: `${place.engName || place.name}, ${place.address || "Melbourne"}`, lat: place.lat, lng: place.lng });
+        const res = await fetch(`${PLACES_API}?${qs}`);
+        if (!res.ok) throw new Error(`places ${res.status}`);
+        const r = await res.json();
+        const info = { at: Date.now(), photo: r.photo || null, author: r.author || "", authorUri: r.authorUri || "", hours: googleHoursToOsm(r.hours) };
         gCache[place.id] = info;
         try { localStorage.setItem(G_KEY, JSON.stringify(gCache)); } catch {}
         return info;
@@ -3428,7 +3422,7 @@
     }
     async function fetchPlacePhoto(place) {
       const g = await googleInfo(place);
-      return g && g.photo ? { url: `https://places.googleapis.com/v1/${g.photo}/media?maxWidthPx=800&key=${GOOGLE_MAPS_API_KEY}`, author: g.author, authorUri: g.authorUri } : null;
+      return g && g.photo ? { url: `${PLACES_API}?action=photo&name=${encodeURIComponent(g.photo)}`, author: g.author, authorUri: g.authorUri } : null;
     }
 
     // ---- 위키백과(위키미디어) 대표 사진: 무료, 키 필요 없음 ----
@@ -3676,7 +3670,7 @@
       delete bannerPhoto.dataset.noPhoto;
       let photo = await fetchWikiPhoto(place);
       if (!photo) photo = visitorPhoto(place.id);
-      if (!photo && GOOGLE_MAPS_API_KEY) {
+      if (!photo && GOOGLE_ON) {
         const g = await fetchPlacePhoto(place);
         if (g) photo = { url: g.url, author: g.author, link: g.authorUri, source: "Google" };
       }
@@ -4562,27 +4556,9 @@
     const resetLocationBtn = document.getElementById("resetLocationBtn");
 
     async function searchGoogle(query) {
-      const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "X-Goog-Api-Key": GOOGLE_MAPS_API_KEY,
-          "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location"
-        },
-        body: JSON.stringify({
-          textQuery: query,
-          maxResultCount: 5,
-          locationBias: { circle: { center: { latitude: -37.8136, longitude: 144.9631 }, radius: 30000 } }
-        })
-      });
-      if (!res.ok) throw new Error(`Google ${res.status}`);
-      const data = await res.json();
-      return (data.places || []).map(p => ({
-        name: p.displayName?.text || query,
-        address: p.formattedAddress || "",
-        lat: p.location.latitude,
-        lng: p.location.longitude
-      }));
+      const res = await fetch(`${PLACES_API}?${new URLSearchParams({ action: "search", q: query })}`);
+      if (!res.ok) throw new Error(`places ${res.status}`);
+      return (await res.json()).filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));
     }
 
     async function searchOsm(query) {
@@ -4669,7 +4645,7 @@
 
       let results = [];
       try {
-        results = GOOGLE_MAPS_API_KEY ? await searchGoogle(query).catch(err => (console.warn("구글 검색 실패, 무료 검색으로", err), searchFree(query))) : await searchFree(query);
+        results = GOOGLE_ON ? await searchGoogle(query).catch(err => (console.warn("구글 검색 실패, 무료 검색으로", err), searchFree(query))) : await searchFree(query);
       } catch (err) {
         console.warn("장소 검색 실패", err);
       }
@@ -4744,7 +4720,7 @@
       const tries = [base, base.replace(/^\d+[a-z]?\s*\/\s*/i, ""), base.replace(/^[^,]*&[^,]*?(\b[\w' ]+\b(st|street|ln|lane|rd|road|pde|parade|ave|avenue|pl|place)\b)/i, "$1")];
       for (const q of [...new Set(tries)].filter(Boolean)) {
         try {
-          if (GOOGLE_MAPS_API_KEY) { const g = await searchGoogle(q).catch(() => null); if (g && g[0]) return g[0]; if (g) continue; }
+          if (GOOGLE_ON) { const g = await searchGoogle(q).catch(() => null); if (g && g[0]) return g[0]; if (g) continue; }
           const params = new URLSearchParams({ q, format: "jsonv2", limit: "1", countrycodes: "au", viewbox: "143.8,-37.45,145.75,-38.75", bounded: "1", "accept-language": "en" });
           const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`);
           if (!res.ok) continue;

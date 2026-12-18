@@ -1158,6 +1158,7 @@ const ART = {
       <path d="M70 66q4-14 14-16l8-10q4 0 4 4q2 2-2 4l-6 8q2 10-8 12z" fill="#D9963E"/><path d="M92 40q-4-2-6 1M96 45q1-4-2-5" stroke="#FBF1D2" stroke-width="3" stroke-linecap="round"/>
       <path d="M78 56q3-1 5 1" stroke="#B5762A" stroke-width="1.4" fill="none" stroke-linecap="round"/>
       <rect x="98" y="86" width="12" height="12" rx="2" fill="#FBF6EC" stroke="#D9CDB7" stroke-width="1"/><rect x="100.5" y="88.5" width="4" height="4" rx=".8" fill="#F6EFC8"/><rect x="104" y="92" width="4" height="4" rx=".8" fill="#F6EFC8"/></svg>`,
+
   kbbq: `<svg viewBox="0 0 120 120">
       <ellipse cx="60" cy="104" rx="50" ry="5" fill="#E6DAC4"/>
       <path d="M44 30q-4-6 0-12M60 26q-4-6 0-12M76 30q-4-6 0-12" stroke="#D3CABB" stroke-width="2" fill="none" stroke-linecap="round"/>
@@ -2053,6 +2054,37 @@ const ART = {
       <ellipse cx="102" cy="94" rx="6" ry="3" fill="#8DB45A"/><ellipse cx="94" cy="96" rx="5" ry="2.5" fill="#A4C870"/>
       <path d="M30 42c-3-5 3-7 0-12M44 42c-3-5 3-7 0-12M80 42c-3-5 3-7 0-12" stroke="#B9AFA3" stroke-width="2" fill="none" stroke-linecap="round"/>
       <path d="M58 58l6-14 6 14z" fill="#D94A3A"/><path d="M64 44v-4" stroke="#6B5A4A" stroke-width="1.5"/></svg>`,
+  laksaBowl: `<svg viewBox="0 0 120 120">
+      <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
+      <path d="M44 30c-3-5 3-8 0-13M60 28c-3-5 3-8 0-13M76 30c-3-5 3-8 0-13" stroke="#B9AFA3" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M12 62h96c0 22-20 38-48 38S12 84 12 62z" fill="#F6F1E6"/>
+      <path d="M20 74c10 14 70 14 80 0" stroke="#3E7E9E" stroke-width="2.4" fill="none"/>
+      <path d="M30 84l4 1M44 89h4M72 89h4M86 84l-4 1" stroke="#3E7E9E" stroke-width="2" stroke-linecap="round"/>
+      <ellipse cx="60" cy="62" rx="48" ry="12" fill="#E9E2D4"/>
+      <ellipse cx="60" cy="62" rx="43" ry="9.5" fill="#E8742E"/>
+      <path d="M26 60c6 3 12-3 18 0s12 3 18 0 12-3 18 0 10 2 14 0" stroke="#F6C04E" stroke-width="2.2" fill="none"/>
+      <path d="M30 66c6 2 12-2 18 0s12 2 18 0 12-2 18 0" stroke="#F6C04E" stroke-width="2" fill="none"/>
+      <g><path d="M36 56c-6 0-9 5-6 8 3 2 8 0 10-3" stroke="#F28A6C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M78 58c6 0 9 5 6 8-3 2-8 0-10-3" stroke="#F28A6C" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
+      <ellipse cx="58" cy="60" rx="8" ry="6" fill="#FFF8EC"/><ellipse cx="58" cy="60.5" rx="4" ry="3.2" fill="#F5B53A"/>
+      <rect x="44" y="62" width="8" height="7" rx="2" fill="#D9A045"/><rect x="66" y="62" width="8" height="7" rx="2" fill="#D9A045"/>
+      <path d="M48 56l4-3M70 55l4 3M86 62l4-2" stroke="#4E8A3A" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="92" cy="59" r="2" fill="#C8352A"/>
+      <path d="M100 30l-28 34M106 34l-28 32" stroke="#3A2C24" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  bandakChicken: `<svg viewBox="0 0 120 120">
+      <ellipse cx="60" cy="102" rx="52" ry="6" fill="#E6DAC4"/>
+      <ellipse cx="60" cy="80" rx="52" ry="20" fill="#AEB6BF"/><ellipse cx="60" cy="78" rx="50" ry="18" fill="#D5DAE0"/><ellipse cx="60" cy="79" rx="43" ry="13" fill="#C4CAD1"/>
+      <path d="M22 78l10-18 30-6 34 8 4 18-20 10H34z" fill="#EBDDBE"/><path d="M62 54l34 8-6 4-30-8z" fill="#D9C79F"/>
+      <g><path d="M30 82c-4-9 4-18 14-16 9 2 12 12 6 18-5 5-16 5-20-2z" fill="#C9782E"/><path d="M48 70l10-8" stroke="#F6EBD6" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="61" r="3.2" fill="#F6EBD6"/></g>
+      <g><path d="M70 86c-6-6-2-17 8-18 10-1 15 8 11 15-4 6-14 8-19 3z" fill="#C06D26"/><path d="M86 72l10-9" stroke="#F6EBD6" stroke-width="4" stroke-linecap="round"/><circle cx="98" cy="62" r="3.2" fill="#F6EBD6"/></g>
+      <path d="M46 86c-2-10 6-18 16-16s14 12 8 18c-6 5-20 6-24-2z" fill="#D88B36"/>
+      <g fill="#A85A1E"><circle cx="36" cy="76" r="1.5"/><circle cx="44" cy="80" r="1.3"/><circle cx="56" cy="78" r="1.5"/><circle cx="62" cy="84" r="1.3"/><circle cx="76" cy="76" r="1.5"/><circle cx="82" cy="82" r="1.3"/></g>
+      <g fill="#4E8A3A"><circle cx="40" cy="79" r=".9"/><circle cx="58" cy="81" r=".9"/><circle cx="79" cy="79" r=".9"/><circle cx="52" cy="76" r=".9"/></g>
+      <circle cx="30" cy="34" r="12" fill="#F6D94A"/><circle cx="30" cy="34" r="9" fill="#FBEA8A"/>
+      <path d="M30 26v16M22 34h16M24.5 28.5l11 11M35.5 28.5l-11 11" stroke="#F6D94A" stroke-width="1.3"/>
+      <circle cx="92" cy="32" r="10" fill="#B9BFC6"/><circle cx="92" cy="32" r="7.5" fill="#6B4A2E"/>
+      <g fill="#2A1C12"><circle cx="89.5" cy="30" r="1.1"/><circle cx="94" cy="33" r="1.1"/><circle cx="91" cy="35.5" r=".9"/><circle cx="95" cy="29" r=".8"/></g>
+</svg>`,
   thaiTown: `<svg viewBox="0 0 120 120">
       <ellipse cx="60" cy="104" rx="48" ry="5" fill="#E6DAC4"/>
       <path d="M8 20c16 12 32 14 52 8s36-4 52 8" stroke="#5A4A3E" stroke-width="1.3" fill="none"/>

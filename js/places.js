@@ -14,6 +14,8 @@ const EN_DESC = {
   100009: "A tiny cafe tucked in a red-brick laneway off Little La Trobe Street, famous for its icy 'dirty' coffee.",
   100010: "A small A'Beckett Street cafe for green tea lovers, with matcha drinks done well.",
   100011: "An American roadhouse-style barbecue joint in Port Melbourne with slow-smoked meats. Expect a queue at lunch.",
+  100014: "A Penang-style hawker stall on Hardware Lane. Come for a rich curry laksa or smoky char koay teow.",
+  100015: "A tiny Korean fried chicken joint in West Melbourne run by an ex-Vue du Monde chef. Try the Smoky Lemon and Lemon Pepper.",
   100012: "A lively Thai restaurant in QV's Artemis Lane with street-food favourites under fairy lights.",
   1: "Melbourne's landmark library, home to the breathtaking octagonal domed La Trobe Reading Room. The lawn out front is a lovely spot for a coffee break.",
   2: "The bakery the New York Times called home to 'the finest croissant in the world'. Expect crisp, beautifully laminated layers.",
@@ -185,7 +187,7 @@ const EN_TIP = {
 const ALSO_CATS = { 114: ["library"], 140: ["library"], 3: ["shop"], 10: ["shop"], 11: ["shop"], 38: ["shop"], 42: ["shop"], 12: ["attraction"], 47: ["attraction"] };
 
 // 장소마다 그 장소에 맞는 그림
-const PLACE_ART = { 97: "codaScallop", 100: "pitaWrap", 145: "pitaWrap", 82: "operator25", 75: "pancakeCream", 58: "croqueMadame", 68: "dukesSign", 70: "rosettaCup", 63: "blackBurger", 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy", 100002: "flourFinancier", 100003: "phinMagic", 100004: "toneTiger", 100005: "secondipity", 100006: "onigiriCoffee", 100007: "latteArt", 100008: "bottariBundle", 100009: "regularsLane", 100010: "okoMatcha", 100011: "bbqTray", 100012: "thaiTown",
+const PLACE_ART = { 97: "codaScallop", 100: "pitaWrap", 145: "pitaWrap", 82: "operator25", 75: "pancakeCream", 58: "croqueMadame", 68: "dukesSign", 70: "rosettaCup", 63: "blackBurger", 77: "pidapipo", 83: "donutVan", 131: "ianPotter", 120: "kayaToast", 117: "sourdough", 100000: "foremostCoffee", 100001: "convoy", 100002: "flourFinancier", 100003: "phinMagic", 100004: "toneTiger", 100005: "secondipity", 100006: "onigiriCoffee", 100007: "latteArt", 100008: "bottariBundle", 100009: "regularsLane", 100010: "okoMatcha", 100011: "bbqTray", 100012: "thaiTown", 100014: "laksaBowl", 100015: "bandakChicken",
   50: "cityLib", 52: "baillieu", 53: "kathleenSyme", 134: "narrmLib", 135: "northMelbLib", 136: "littleLib", 137: "libForecourt", 138: "eastMelbLib", 139: "athenaeum",
   1: "stateLibrary", 2: "lune", 3: "market", 4: "flinders", 5: "padThai", 6: "pasta",
   7: "fedSquare", 8: "hosierLane", 9: "cafeTable", 10: "blockArcade", 11: "royalArcade", 12: "shoppingBag",
@@ -540,9 +542,9 @@ const RETIRED_PLACES = {
 // 맛집 종류 (한식·일식·중식…): 원래 있던 곳은 직접 정해 두고, 새로 추가된 곳은 태그·설명으로 짐작해요
 const CUISINE_IDS = {
   jp: [88, 109, 101, 89, 119], cn: [84, 91, 90, 112],
-  asia: [5, 86, 115, 118, 98, 96, 97, 102, 120, 121, 100012], it: [6, 105, 106, 87, 104],
+  asia: [5, 86, 115, 118, 98, 96, 97, 102, 120, 121, 100012, 100014], it: [6, 105, 106, 87, 104],
   west: [99, 107, 108, 92, 110, 103, 111, 94, 100, 85, 145, 100011], bar: [142, 113, 141, 93, 95],
-  kr: [146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 100008]
+  kr: [146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 100008, 100015]
 };
 
 // 사람들이 추가한 장소 중 위치·주소가 틀린 것 바로잡기
@@ -570,6 +572,8 @@ const PLACE_PHOTOS = {
   100006: { url: "photos/cafe-279.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/279" },
   100007: { url: "photos/passages-coffee.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/passages-coffee" },
   100008: { url: "photos/bottari.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/bottari" },
+  100014: { url: "photos/lulus.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/lulus-char-koay-teow" },
+  100015: { url: "photos/bandak-chicken.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/bandak-chicken" },
   100012: { url: "photos/thai-town.jpg", source: "What's On Melbourne", link: "https://whatson.melbourne.vic.gov.au/eat-and-drink/thai-town-melbourne" },
   125: { url: "photos/phillip-island.jpg", source: "Tourism Australia", link: "https://www.australia.com/en/places/melbourne-and-surrounds/guide-to-phillip-island.html" },
   1: { url: "photos/state-library.jpg", source: "State Library Victoria", link: "https://www.slv.vic.gov.au/visit/history-our-building" },
@@ -754,6 +758,8 @@ const MANUAL_HOURS = {
   87: "Mo-Th 17:30-21:30; Fr-Su 12:00-14:30,17:30-21:30", // 플로렌티노 (Broadsheet)
   96: "Tu 18:00-22:30; We-Sa 12:00-15:00,18:00-22:30", // 통카 (Broadsheet)
   102: "Mo-Su 11:00-15:00,17:00-22:00", // 소이 38 (Broadsheet)
+  100014: "Mo-Th 11:00-20:00; Fr,Sa 11:00-20:30; Su 10:30-15:30", // Lulu's (What's On)
+  100015: "Mo,We-Su 16:00-21:00; Tu off", // Bandak Chicken (What's On)
   100012: "Mo-Th 12:00-21:00; Fr,Sa 12:00-24:00; Su 12:00-21:00", // Thai Town
   5: "Mo-Th,Su 11:00-23:00; Fr,Sa 11:00-23:30", // 친친
   6: "Mo-Sa 11:30-22:00", // 티포 00

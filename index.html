@@ -1528,9 +1528,16 @@
       .dir-row .share-btn { width: 40px; }
     }
   </style>
-  <!-- Vercel 방문 통계: vercel.app 주소로 들어왔을 때만 켜져요 (github.io 에는 이 파일이 없어요) -->
+  <!-- Vercel 방문 통계: vercel.app 주소로 들어왔을 때만 켜져요 (github.io 에는 이 파일이 없어요)
+       사이트 주인 기기(관리자 로그인 한 번, 또는 주소 끝에 ?me=1)는 통계에서 빼요. ?me=0 이면 다시 세요 -->
   <script>
-    if (/\.vercel\.app$/.test(location.hostname)) {
+    try {
+      const me = new URLSearchParams(location.search).get("me");
+      if (me === "1") localStorage.setItem("melb_owner_v1", "1");
+      if (me === "0") localStorage.removeItem("melb_owner_v1");
+    } catch (e) {}
+    window.IS_OWNER = (() => { try { return localStorage.getItem("melb_owner_v1") === "1"; } catch (e) { return false; } })();
+    if (/\.vercel\.app$/.test(location.hostname) && !window.IS_OWNER) {
       window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
       const s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js"; document.head.appendChild(s);
     }
@@ -1839,9 +1846,9 @@
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 
   <!-- 데이터는 js/ 폴더에 나눠 뒀어요 (고친 뒤엔 ?v= 값을 바꿔야 방문자 브라우저가 새 파일을 받아요) -->
-  <script src="js/art.js?v=20261219a"></script>
-  <script src="js/i18n.js?v=20261219a"></script>
-  <script src="js/places.js?v=20261219a"></script>
+  <script src="js/art.js?v=20261219b"></script>
+  <script src="js/i18n.js?v=20261219b"></script>
+  <script src="js/places.js?v=20261219b"></script>
   <script>
     // =========================================================================
     // [0] 설정
@@ -5461,12 +5468,16 @@
       const errors = server ? server.errors : [];
       const hidden = reported.filter(c => c.hidden || c.n >= 3), lighter = reported.filter(c => !(c.hidden || c.n >= 3));
       adminReportText = buildAdminReport(server, local);
+      if (server && adminJustLoggedIn) setOwner(true); // 관리자로 로그인한 기기는 방문자 수에서 빼요
+      adminJustLoggedIn = false;
       const claudeBox = server ? `<div class="adm-claude"><p>${t("admClaudeHint")}</p><button type="button" id="admCopy">${t("admCopy")}</button></div>` : "";
+      const ownerBox = server ? `<div class="adm-claude adm-owner"><p>${t(window.IS_OWNER ? "admOwnerOn" : "admOwnerOff")}</p><button type="button" id="admOwner">${t(window.IS_OWNER ? "admOwnerCount" : "admOwnerSkip")}</button></div>` : "";
       const commentRow = c => `<div class="adm-row"><div class="adm-main"><b>${escapeHtml(pname(c.place_id))}</b> · ${escapeHtml(c.author)} <span class="adm-sub">${ago(c.created_at)} · ⚑ ${c.n}</span><div>${escapeHtml(c.body)}</div>${c.photo_url ? `<img src="${escapeHtml(c.photo_url)}" alt="">` : ""}</div><div class="adm-act"><button data-act="restore_comment" data-id="${c.id}">${t("admRestore")}</button><button class="danger" data-act="delete_comment" data-id="${c.id}">${t("admDelete")}</button></div></div>`;
       adminEl.innerHTML = `<div class="admin-panel" role="dialog" aria-label="Admin">
         <div class="adm-head"><h2>${t("admTitle")}</h2>${server ? `<button type="button" class="adm-out" id="admOut">${t("admLogout")}</button>` : ""}<button type="button" class="adm-close" id="admClose" aria-label="${t("close")}">✕</button></div>
         ${login}
         ${claudeBox}
+        ${ownerBox}
         ${server ? admSection(t("admHidden"), hidden.length, hidden.map(commentRow).join(""), hidden.length) : ""}
         ${server ? admSection(t("admReported"), lighter.length, lighter.map(commentRow).join("")) : ""}
         ${server ? admSection(t("admFix"), reports.length, reports.map(r => `<div class="adm-row"><div class="adm-main"><button type="button" class="adm-place" data-open="${r.place_id}">${escapeHtml(pname(r.place_id))}</button> <span class="adm-tag">${escapeHtml(KIND_LABEL(r.kind))}</span> <span class="adm-sub">${ago(r.created_at)}</span>${r.note ? `<div>${escapeHtml(r.note)}</div>` : ""}</div><div class="adm-act"><button data-act="resolve_report" data-id="${r.id}">${t("admDone")}</button></div></div>`).join(""), reports.length) : ""}
@@ -5476,6 +5487,11 @@
         ${server ? admSection(t("admCustom"), local.custom.length, local.custom.map(p => `<div class="adm-row"><div class="adm-main"><button type="button" class="adm-place" data-open="${p.id}">${escapeHtml(displayName(p))}</button> <span class="adm-sub">${escapeHtml(p.address || "")}${isRetired(p.id) ? ` · ${t("admHiddenTag")}` : ""}</span></div><div class="adm-act"><button class="danger" data-act="delete_place" data-id="${p.id}">${t("admDelete")}</button></div></div>`).join("")) : ""}
         ${server ? admSection(t("admErrors"), errors.length, errors.map(e => `<div class="adm-row"><div class="adm-main"><code>${escapeHtml(e.msg)}</code><span class="adm-sub">${escapeHtml(e.src || "")} · ×${e.n} · ${ago(e.last)}</span></div></div>`).join("") + (errors.length ? `<div class="adm-act end"><button data-act="clear_errors" data-id="0">${t("admClear")}</button></div>` : ""), errors.length) : ""}
       </div>`;
+    }
+    let adminJustLoggedIn = false;
+    function setOwner(on) {
+      window.IS_OWNER = on;
+      try { on ? localStorage.setItem("melb_owner_v1", "1") : localStorage.removeItem("melb_owner_v1"); } catch {}
     }
     async function openAdmin() {
       adminEl.hidden = false;
@@ -5487,6 +5503,7 @@
     adminEl.addEventListener("click", async e => {
       if (e.target === adminEl || e.target.closest("#admClose")) return closeAdmin();
       if (e.target.closest("#admCopy")) return showToast(await copyText(adminReportText) ? t("admCopied") : t("admCopyFail"));
+      if (e.target.closest("#admOwner")) { setOwner(!window.IS_OWNER); showToast(t(window.IS_OWNER ? "tOwnerOn" : "tOwnerOff")); return renderAdmin(); }
       if (e.target.closest("#admOut")) { try { sessionStorage.removeItem(ADMIN_KEY); } catch {} return renderAdmin(); }
       const open = e.target.closest("[data-open]");
       if (open) { closeAdmin(); if (mainEl.classList.contains("gb-mode")) setGuestbook(false); return selectPlace(Number(open.dataset.open)); }
@@ -5504,6 +5521,7 @@
       e.preventDefault();
       const pw = document.getElementById("admPw").value;
       try { sessionStorage.setItem(ADMIN_KEY, pw); } catch {}
+      adminJustLoggedIn = true;
       renderAdmin();
     });
     addEventListener("keydown", e => { if (e.key === "Escape" && !adminEl.hidden) closeAdmin(); });
@@ -5621,7 +5639,8 @@
     // 검색엔진 로봇·자동 브라우저는 세지 않아요
     const IS_BOT = navigator.webdriver || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|kakaotalk-scrap|yeti/i.test(navigator.userAgent);
     if (SERVER_ON && !IS_BOT) {
-      sb("/rest/v1/rpc/log_visit", { method: "POST", body: { p_client: clientId } })
+      // 사이트 주인 기기는 숫자만 받아오고 세지 않아요 (서버의 log_visit 이 이 이름을 건너뛰어요)
+      sb("/rest/v1/rpc/log_visit", { method: "POST", body: { p_client: window.IS_OWNER ? "owner-not-counted" : clientId } })
         .then(r => {
           if (!r || r.total == null) return;
           const el = document.getElementById("visitCount");
